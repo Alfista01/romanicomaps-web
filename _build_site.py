@@ -304,9 +304,11 @@ def faq_html():
 # Sin precios. Se ve solo entre DESDE y HASTA (hora de Madrid), con doble cierre: el
 # generador deja de incluirlo pasado HASTA y, mientras siga publicado, el navegador lo
 # oculta fuera de fechas (sin JavaScript no se ve nunca). Para quitarlo: PROMO = None.
-PROMO = dict(codigo="BLACKFRIDAY", campana="blackfriday", titulo="Black Friday",
-             fechas="del 27 de noviembre al 1 de diciembre",
-             desde="2026-11-27T00:00:00+01:00", hasta="2026-12-01T23:59:59+01:00")
+# Última campaña: BLACKFRIDAY (R19), del 27-nov al 1-dic de 2026; retirada el 2-dic.
+# Ejemplo para la próxima:
+#   PROMO = dict(codigo="…", campana="…", titulo="…", fechas="del … al …",
+#                desde="AAAA-MM-DDT00:00:00+01:00", hasta="AAAA-MM-DDT23:59:59+01:00")
+PROMO = None
 
 
 def bloque_promo():
