@@ -209,3 +209,5 @@ section[id]{scroll-margin-top:76px}
 .promo__pasos ol{margin:0;padding-left:22px}
 .promo__letra{max-width:720px;margin:18px auto 0;font-size:16px;font-style:italic;color:var(--tinta-2)}
 @media (max-width:600px){.promo{padding:40px 0}.promo__pasos{margin:22px auto}}
+.titular .tambem-pt{margin:6px 0 16px;font-size:clamp(16px,1.6vw,19px);letter-spacing:.01em}
+.tambem-pt a{color:inherit;text-decoration:underline;text-underline-offset:3px}

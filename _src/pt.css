@@ -1,0 +1,13 @@
+/* Solo para las páginas en portugués (/pt/). Se añade tras marca.css e interior.css. */
+.idiomas{display:flex;align-items:center;gap:4px;font-family:"Marcellus SC",serif;letter-spacing:.12em;font-size:15px}
+.idiomas a{padding:6px 8px;color:var(--tinta-2);text-decoration:none}
+.idiomas a:hover{color:var(--almagre)}
+.idiomas span{padding:6px 10px;background:var(--tinta);color:var(--pergamino-claro)}
+.botones-pt{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+.botones-pt .btn{font-size:17px}
+.cta .botones-pt{justify-content:center}
+.pt-duo{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
+@media (min-width:720px){.pt-duo{grid-template-columns:1.25fr 1fr;gap:32px}}
+.pt-figura{margin:18px 0 8px;text-align:center}
+.pt-figura img{width:100%;max-width:300px;height:auto;border:1px solid var(--linea);box-shadow:0 10px 30px rgba(35,29,21,.18)}
+#descarregar{scroll-margin-top:80px}
