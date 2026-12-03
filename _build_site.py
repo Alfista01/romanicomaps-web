@@ -124,24 +124,54 @@ PAGINAS = {
     "privacidad.html": dict(
         titulo="Política de privacidad · Románico Maps",
         descripcion="Política de privacidad de la app y la web de Románico Maps: qué datos se tratan, para qué y cómo ejercer tus derechos.",
-        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="politica_privacidad.md", cabecera="Privacidad"),
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="politica_privacidad.md", cabecera="Privacidad",
+        alternos="legal:privacidad.html"),
     "aviso-legal.html": dict(
         titulo="Aviso legal · Románico Maps",
         descripcion="Aviso legal de Románico Maps: titular del sitio y de la app, condiciones de acceso y propiedad intelectual.",
-        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="aviso_legal.md", cabecera="Aviso legal"),
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="aviso_legal.md", cabecera="Aviso legal",
+        alternos="legal:aviso-legal.html"),
     "agradecimientos.html": dict(
         titulo="Agradecimientos y fuentes · Románico Maps",
         descripcion="Fuentes y agradecimientos de Románico Maps, proyecto dedicado a la difusión del arte románico y el patrimonio románico.",
-        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="agradecimientos.md", cabecera="Agradecimientos"),
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="agradecimientos.md", cabecera="Agradecimientos",
+        alternos="legal:agradecimientos.html"),
     "condiciones-uso.html": dict(
         titulo="Condiciones de uso · Románico Maps",
         descripcion="Condiciones de uso de Románico Maps y de la suscripción Premium.",
-        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="condiciones_uso.md", cabecera="Condiciones de uso"),
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="condiciones_uso.md", cabecera="Condiciones de uso",
+        alternos="legal:condiciones-uso.html"),
+    # L8: legales en portugués (pt-PT), traducción literal de las españolas. Fuentes en _src/pt/;
+    # las genera documento_pt(). Mismo nombre de fichero bajo /pt/; las URL en español no cambian.
+    "pt/privacidad.html": dict(
+        titulo="Política de privacidade · Románico Maps", idioma="pt-PT",
+        descripcion=("Política de privacidade da aplicação e do site Románico Maps: que dados são tratados, "
+                     "para quê e como exercer os seus direitos."),
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="pt/politica_privacidad.md",
+        cabecera="Privacidade", alternos="legal:privacidad.html"),
+    "pt/aviso-legal.html": dict(
+        titulo="Aviso legal · Románico Maps", idioma="pt-PT",
+        descripcion=("Aviso legal do Románico Maps: titular do site e da aplicação, condições de acesso "
+                     "e propriedade intelectual."),
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="pt/aviso_legal.md",
+        cabecera="Aviso legal", alternos="legal:aviso-legal.html"),
+    "pt/agradecimientos.html": dict(
+        titulo="Agradecimentos e fontes · Románico Maps", idioma="pt-PT",
+        descripcion=("Fontes e agradecimentos do Románico Maps, projeto dedicado à divulgação da arte "
+                     "românica e do património românico."),
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="pt/agradecimientos.md",
+        cabecera="Agradecimentos", alternos="legal:agradecimientos.html"),
+    "pt/condiciones-uso.html": dict(
+        titulo="Condições de utilização · Románico Maps", idioma="pt-PT",
+        descripcion="Condições de utilização do Románico Maps e da subscrição Premium.",
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="pt/condiciones_uso.md",
+        cabecera="Condições de utilização", alternos="legal:condiciones-uso.html"),
 }
 
 # Paginas tematicas (generadas desde _src/paginas/, con bloque de descarga y enlaces cruzados).
 TEMATICAS = [a for a, p in PAGINAS.items() if "cuerpo" in p]
-LEGALES = [a for a, p in PAGINAS.items() if "fuente" in p]
+LEGALES = [a for a, p in PAGINAS.items() if "fuente" in p and p.get("idioma", "es") == "es"]
+LEGALES_PT = [a for a, p in PAGINAS.items() if "fuente" in p and p.get("idioma", "es").startswith("pt")]   # L8
 # L6: estas cuatro URLs las enlazan la app (1.7.14+), el paywall de RevenueCat,
 # el EULA de App Store Connect y el estado de operador de Play Console.
 # No se pueden borrar ni renombrar sin cambiar esos cuatro sitios.
@@ -153,6 +183,8 @@ URLS_LEGALES = ("condiciones-uso.html", "privacidad.html", "aviso-legal.html", "
 ALTERNOS = {
     "portada": {"es": "index.html", "pt-PT": "pt/index.html", "x-default": "index.html"},
 }
+# L8: cada legal en español con su hermana en /pt/.
+ALTERNOS.update({f"legal:{a}": {"es": a, "pt-PT": f"pt/{a}", "x-default": a} for a in URLS_LEGALES})
 
 
 # --- Utilidades ----------------------------------------------------------------
@@ -398,6 +430,11 @@ def pagina_interior(archivo, cuerpo_html, robots="index, follow", con_descarga=F
     p = PAGINAS[archivo]
     css = marca.css() + (SRC / "interior.css").read_text(encoding="utf-8")
     ld = webpage_ld(archivo) if "nombre" in p else ""
+    selector = ""
+    if p.get("alternos"):   # L8: selector ES | PT en las legales con versión portuguesa
+        css += (SRC / "idiomas.css").read_text(encoding="utf-8")
+        selector = ('  <nav class="idiomas" aria-label="Idioma"><span aria-current="page">ES</span>'
+                    f'<a href="{ALTERNOS[p["alternos"]]["pt-PT"]}" hreflang="pt-PT" lang="pt-PT">PT</a></nav>\n')
     bloque = ""
     if con_descarga:
         otras = "".join(f'<a href="{a}">{esc(PAGINAS[a]["etiqueta"])}</a>' for a in TEMATICAS if a != archivo)
@@ -408,6 +445,7 @@ def pagina_interior(archivo, cuerpo_html, robots="index, follow", con_descarga=F
     return (cabecera(archivo, f"{marca.FUENTES}\n{ld}<style>\n{css}</style>", robots) + "</head>\n<body>\n"
             '<header class="cabecera"><div class="env barra">\n'
             f'  <a class="marca" href="./"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
+            + selector +
             '  <a class="btn btn--almagre" href="./#descargar">Descargar</a>\n</div></header>\n'
             f'<main class="env doc">\n{cuerpo_html}\n{bloque}</main>\n'
             + pie_interior() + "</body></html>\n")
@@ -492,9 +530,6 @@ def paginas_campana():
 PT_IOS = f"https://apps.apple.com/pt/app/id{marca.APP_ID}?pt={APP_STORE_PT}&ct=web_portugal"
 PT_PLAY = (f"{marca.PLAY_URL}&hl=pt_PT&referrer="
            "utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal")
-# Pie: páginas legales. Mientras no haya versión portuguesa (L8), enlazan las españolas.
-LEGAIS_PT = {"condiciones-uso.html": "Termos de utilização", "privacidad.html": "Privacidade",
-             "aviso-legal.html": "Aviso legal", "agradecimientos.html": "Agradecimentos"}
 
 
 def botones_pt(sangria=""):
@@ -505,21 +540,30 @@ def botones_pt(sangria=""):
 
 
 def pagina_pt():
-    archivo = "pt/index.html"
-    css = marca.css() + (SRC / "interior.css").read_text(encoding="utf-8") + (SRC / "pt.css").read_text(encoding="utf-8")
     cuerpo = sin_comentario_inicial((SRC / "paginas" / "pt-index.html").read_text(encoding="utf-8")).strip()
     cuerpo = rellenar(cuerpo, {"BOTOES": botones_pt("  ")}, "pt-index.html")
-    leg = "".join(f'\n    <a href="{a}">{esc(t)}</a>' for a, t in LEGAIS_PT.items())
-    doc = (cabecera(archivo, f"{marca.FUENTES}\n{webpage_ld(archivo)}<style>\n{css}</style>") + "</head>\n<body>\n"
+    return documento_pt("pt/index.html", cuerpo, (SRC / "pt.css").read_text(encoding="utf-8"))
+
+
+def documento_pt(archivo, cuerpo_html, css_extra=""):
+    """Página en portugués (portada /pt/ y legales L8): cabecera, selector ES | PT y pie en pt-PT."""
+    p = PAGINAS[archivo]
+    css = (marca.css() + (SRC / "interior.css").read_text(encoding="utf-8")
+           + (SRC / "idiomas.css").read_text(encoding="utf-8") + css_extra)
+    es = ALTERNOS[p["alternos"]]["es"]
+    es = "./" if es == "index.html" else es
+    ld = webpage_ld(archivo) if "nombre" in p else ""
+    leg = "".join(f'\n    <a href="{a}">{esc(PAGINAS[a]["cabecera"])}</a>' for a in LEGALES_PT)
+    doc = (cabecera(archivo, f"{marca.FUENTES}\n{ld}<style>\n{css}</style>") + "</head>\n<body>\n"
            '<header class="cabecera"><div class="env barra">\n'
            f'  <a class="marca" href="pt/"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
-           '  <nav class="idiomas" aria-label="Idioma"><a href="./" hreflang="es" lang="es">ES</a>'
+           f'  <nav class="idiomas" aria-label="Idioma"><a href="{es}" hreflang="es" lang="es">ES</a>'
            '<span aria-current="page">PT</span></nav>\n'
            '  <a class="btn btn--almagre" href="pt/#descarregar">Descarregar</a>\n</div></header>\n'
-           f'<main class="env doc">\n{cuerpo}\n</main>\n'
+           f'<main class="env doc">\n{cuerpo_html}\n</main>\n'
            '<footer class="pie"><div class="env">\n'
            '  <nav aria-label="Idioma">\n    <a href="pt/">Início</a>\n'
-           '    <a href="./" hreflang="es" lang="es">Versión en español</a>\n  </nav>\n'
+           f'    <a href="{es}" hreflang="es" lang="es">Versión en español</a>\n  </nav>\n'
            f'  <nav aria-label="Informação legal">{leg}\n  </nav>\n'
            f'  <p>© {HOY.year} Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>\n</div></footer>\n'
            "</body></html>\n")
@@ -564,7 +608,8 @@ def construir():
     for archivo, p in list(PAGINAS.items()):
         if "fuente" in p:
             md = (SRC / p["fuente"]).read_text(encoding="utf-8")
-            salida[archivo] = pagina_interior(archivo, md2html(md))
+            hacer = documento_pt if p.get("idioma", "es").startswith("pt") else pagina_interior   # L8
+            salida[archivo] = hacer(archivo, md2html(md))
         elif "cuerpo" in p:
             cuerpo = sin_comentario_inicial((SRC / p["cuerpo"]).read_text(encoding="utf-8")).strip()
             salida[archivo] = pagina_interior(archivo, cuerpo, con_descarga=True)

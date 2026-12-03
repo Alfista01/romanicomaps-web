@@ -1,8 +1,4 @@
 /* Solo para las páginas en portugués (/pt/). Se añade tras marca.css e interior.css. */
-.idiomas{display:flex;align-items:center;gap:4px;font-family:"Marcellus SC",serif;letter-spacing:.12em;font-size:15px}
-.idiomas a{padding:6px 8px;color:var(--tinta-2);text-decoration:none}
-.idiomas a:hover{color:var(--almagre)}
-.idiomas span{padding:6px 10px;background:var(--tinta);color:var(--pergamino-claro)}
 .botones-pt{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
 .botones-pt .btn{font-size:17px}
 .cta .botones-pt{justify-content:center}

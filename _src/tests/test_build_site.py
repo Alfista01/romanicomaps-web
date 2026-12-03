@@ -199,7 +199,21 @@ class TestPortadaPortugues(unittest.TestCase):
     def test_en_el_sitemap(self):
         self.assertIn("<loc>https://romanicomaps.com/pt/</loc>", self.salida["sitemap.xml"])
 
-    def test_legales_en_espanol_sin_cambios(self):
+    def test_l8_legales_en_portugues_con_selector(self):
         for archivo in MOD.URLS_LEGALES:
-            self.assertIn('<html lang="es">', self.salida[archivo])
-            self.assertNotIn("hreflang", self.salida[archivo])
+            es, pt = self.salida[archivo], self.salida[f"pt/{archivo}"]
+            # Las URL en español no cambian (L6) y siguen en español.
+            self.assertIn(f'<link rel="canonical" href="https://romanicomaps.com/{archivo}">', es)
+            self.assertIn('<html lang="es">', es)
+            self.assertIn('<html lang="pt-PT">', pt)
+            self.assertIn(f'<link rel="canonical" href="https://romanicomaps.com/pt/{archivo}">', pt)
+            # Selector en los dos sentidos.
+            self.assertIn(f'<a href="pt/{archivo}" hreflang="pt-PT" lang="pt-PT">PT</a>', es)
+            self.assertIn(f'<a href="{archivo}" hreflang="es" lang="es">ES</a>', pt)
+            for doc in (es, pt):
+                self.assertIn(f'hreflang="pt-PT" href="https://romanicomaps.com/pt/{archivo}"', doc)
+                self.assertIn(f'hreflang="es" href="https://romanicomaps.com/{archivo}"', doc)
+
+    def test_portada_pt_enlaza_las_legales_en_portugues(self):
+        for archivo in MOD.URLS_LEGALES:
+            self.assertIn(f'<a href="pt/{archivo}">', self.pt)

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="UTF-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de privacidade · Románico Maps</title>
+<meta name="description" content="Política de privacidade da aplicação e do site Románico Maps: que dados são tratados, para quê e como exercer os seus direitos.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://romanicomaps.com/pt/privacidad.html">
+<link rel="alternate" hreflang="es" href="https://romanicomaps.com/privacidad.html">
+<link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/privacidad.html">
+<link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/privacidad.html">
+<meta name="theme-color" content="#F1EADB">
+<link rel="icon" href="logo_romanico_maps.png">
+<link rel="apple-touch-icon" href="logo_romanico_maps.png">
+<meta property="og:site_name" content="Románico Maps">
+<meta property="og:title" content="Política de privacidade · Románico Maps">
+<meta property="og:description" content="Política de privacidade da aplicação e do site Románico Maps: que dados são tratados, para quê e como exercer os seus direitos.">
+<meta property="og:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://romanicomaps.com/pt/privacidad.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Política de privacidade · Románico Maps">
+<meta name="twitter:description" content="Política de privacidade da aplicação e do site Románico Maps: que dados são tratados, para quê e como exercer os seus direitos.">
+<meta name="twitter:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">
+<meta name="apple-itunes-app" content="app-id=6759716898">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Identidad común de romanicomaps.com (estilo «Códice»).
+   La usan la portada (_build_site.py) y las fichas de cada iglesia
+   (_fichas/generar_fichas_web.py, que la copia en /i/estilo.css).
+   Cambiar aquí cambia ambas: no dupliques estos valores en otro sitio. */
+:root{--pergamino:#F1EADB;--pergamino-claro:#F8F3E8;--pergamino-oscuro:#E8DEC8;--piedra:#D9CCAF;
+  --linea:#CDBF9F;--tinta:#231D15;--tinta-2:#4F4535;--almagre:#9B3A2E;--almagre-claro:#E3A08F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--pergamino);color:var(--tinta);font-family:"EB Garamond",Georgia,serif;
+  font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--almagre)}a:hover{color:#6E2219}
+:focus-visible{outline:3px solid var(--almagre);outline-offset:3px}
+img{max-width:100%}
+h1,h2,h3{font-weight:400;margin:0}
+
+/* Logo + nombre */
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tinta)}
+.marca img{width:42px;height:42px;border-radius:10px;display:block}
+.marca span{font-family:"Marcellus SC",serif;font-size:22px;letter-spacing:.05em;white-space:nowrap}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;
+  text-decoration:none;font-family:"Marcellus SC",serif;font-size:18px;letter-spacing:.04em}
+.btn:hover{filter:brightness(1.12)}
+.btn--tinta{background:var(--tinta);color:var(--pergamino-claro)}
+.btn--tinta:hover{color:var(--pergamino-claro)}
+.btn--almagre{background:var(--almagre);color:var(--pergamino-claro)}
+.btn--almagre:hover{color:var(--pergamino-claro)}
+.btn--linea{border:1.5px solid var(--tinta);color:var(--tinta)}
+
+/* Arco de medio punto: el motivo de las fotos */
+.arco{border-radius:999px 999px 0 0;overflow:hidden}
+.arco img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Insignias oficiales de las tiendas, en un marco claro para que no se pierdan */
+.marco-tiendas{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;
+  padding:16px 22px;background:rgba(248,243,232,.97);border:1px solid var(--linea);text-shadow:none}
+.insignia{display:block;line-height:0}
+.insignia img{display:block;height:48px;width:auto}
+.insignia:hover{filter:brightness(1.15)}
+@media (max-width:760px){
+  .marco-tiendas{padding:12px 14px;gap:12px}
+  .insignia img{height:44px}
+}
+/* Páginas interiores (legales y temáticas). Va DESPUÉS de marca.css. */
+.env{max-width:780px;margin:0 auto;padding:0 20px}
+.cabecera{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--linea);background:var(--pergamino)}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
+.marca img{width:38px;height:38px}
+.marca span{font-size:20px}
+.barra .btn{min-height:44px;padding:0 18px;font-size:16px}
+.doc{padding-top:40px;padding-bottom:24px}
+.rubrica{margin:0;font-family:"Marcellus SC",serif;letter-spacing:.24em;font-size:15px;color:var(--almagre)}
+.doc h1{margin:10px 0 18px;font-size:clamp(34px,6vw,52px);line-height:1.08}
+.doc h2{margin:38px 0 10px;font-size:clamp(25px,3.6vw,32px);line-height:1.15}
+.doc h3{margin:26px 0 6px;font-size:22px;color:var(--tinta-2)}
+.doc p{margin:12px 0;font-size:19px;line-height:1.6}
+.doc ul,.doc ol{margin:10px 0 10px 24px;padding:0}.doc li{margin:6px 0;font-size:19px;line-height:1.55}
+.doc hr{border:none;border-top:1px solid var(--linea);margin:30px 0}
+.doc em{color:var(--tinta-2)}
+.doc strong{font-weight:600}
+.cta{margin:40px 0 0;padding:34px 22px;background:var(--pergamino-oscuro);text-align:center}
+.cta h2{margin:0;font-size:30px;line-height:1.1}
+.cta h2 em{color:var(--almagre)}
+.cta p{margin:10px auto 0;color:var(--tinta-2);font-size:18px;max-width:460px}
+.cta .marco-tiendas{margin-top:22px}
+.relacionadas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:34px 0 0;
+  border-top:1.5px solid var(--tinta);border-bottom:1.5px solid var(--tinta)}
+.relacionadas a{padding:16px 12px;color:var(--tinta);text-decoration:none;font-size:20px;border-right:1px solid var(--linea)}
+.relacionadas a:last-child{border-right:none}
+.relacionadas a:hover{color:var(--almagre)}
+.nl-frame{display:block;width:100%;max-width:560px;border:1px solid var(--linea);background:#fff;margin:22px 0 0}
+.nl-legal{font-size:16px;color:var(--tinta-2)}
+.pie{margin-top:44px;padding:24px 0 36px;border-top:1px solid var(--linea);font-size:16px;color:var(--tinta-2)}
+.pie nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+.pie nav + nav{margin-top:10px}
+.pie p{margin:14px 0 0;text-align:center;font-size:14px}
+@media(max-width:560px){
+  .marca span{font-size:18px}.barra .btn{padding:0 14px;font-size:15px}
+  .cta{padding:28px 12px}.cta .insignia img{height:40px}
+  .relacionadas a{border-right:none;border-bottom:1px solid var(--linea)}
+  .relacionadas a:last-child{border-bottom:none}
+}
+@media(max-width:360px){.marca span{font-size:16px}.marca img{width:32px;height:32px}}
+/* Selector de idioma ES | PT (portada /pt/ y páginas legales con versión portuguesa, L8). */
+.idiomas{display:flex;align-items:center;gap:4px;font-family:"Marcellus SC",serif;letter-spacing:.12em;font-size:15px}
+.idiomas a{padding:6px 8px;color:var(--tinta-2);text-decoration:none}
+.idiomas a:hover{color:var(--almagre)}
+.idiomas span{padding:6px 10px;background:var(--tinta);color:var(--pergamino-claro)}
+</style></head>
+<body>
+<header class="cabecera"><div class="env barra">
+  <a class="marca" href="pt/"><img src="logo_romanico_maps.png" alt="" width="38" height="38"><span>Románico Maps</span></a>
+  <nav class="idiomas" aria-label="Idioma"><a href="privacidad.html" hreflang="es" lang="es">ES</a><span aria-current="page">PT</span></nav>
+  <a class="btn btn--almagre" href="pt/#descarregar">Descarregar</a>
+</div></header>
+<main class="env doc">
+<h1>Política de privacidade</h1>
+<p><strong>Responsável pelo tratamento:</strong></p>
+<p><strong>GATE2K MANAGEMENT SOLUTIONS S.L.N.E.</strong></p>
+<p>CIF: ESB85649077</p>
+<p>Sede: C/ Lanzarote 15, 28231 Las Rozas de Madrid, Madrid, Espanha</p>
+<p>Correio eletrónico de contacto: <a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a></p>
+<h2>Dados que recolhemos</h2>
+<p>A aplicação <strong>Románico Maps</strong> recolhe os seguintes tipos de dados:</p>
+<h3>Dados de registo e autenticação</h3>
+<ul><li>Correio eletrónico e credenciais de acesso (utilizadores registados).</li><li>Nome (opcional, fornecido pelo utilizador ou pelo fornecedor de identidade social).</li><li>Fornecedor de autenticação utilizado (correio eletrónico, Google ou Apple).</li></ul>
+<h3>Dados técnicos do dispositivo (todos os utilizadores, incluindo anónimos)</h3>
+<p>Ao instalar e utilizar a aplicação pela primeira vez, são registados automaticamente os seguintes dados técnicos do dispositivo, associados a um identificador anónimo único (UUID):</p>
+<ul><li><strong>Plataforma:</strong> iOS ou Android.</li><li><strong>Versão da aplicação</strong> no momento da primeira utilização e em cada atualização.</li><li><strong>Idioma do dispositivo</strong> (código de duas letras, p. ex. "es", "en").</li><li><strong>Província de origem:</strong> província aproximada inferida a partir da localização do dispositivo (sem precisão de rua nem morada exata).</li><li><strong>Última província:</strong> província a partir da qual a aplicação foi utilizada mais recentemente.</li></ul>
+<p>Estes dados são utilizados exclusivamente para fins estatísticos agregados (conhecer o perfil geográfico dos utilizadores e o desempenho das versões) e <strong>não são partilhados com terceiros para fins comerciais</strong>.</p>
+<h3>Dados de atividade (utilizadores registados)</h3>
+<ul><li>Comentários, avaliações e fotografias fornecidos voluntariamente pelo utilizador nas fichas das igrejas.</li><li>Marcadores de igrejas favoritas.</li></ul>
+<h3>Dados de utilização anónimos</h3>
+<ul><li>Número de sessões, pesquisas realizadas e fichas consultadas (contadores numéricos sem conteúdo).</li></ul>
+<h2>Finalidade do tratamento</h2>
+<p>Os dados recolhidos são utilizados exclusivamente para:</p>
+<ul><li>Permitir o registo, a autenticação e a manutenção da conta de utilizador.</li><li>Gerir o conteúdo colaborativo (comentários, avaliações, fotos e favoritos).</li><li>Analisar estatisticamente a utilização da App para fins de melhoria do serviço.</li><li>Enviar comunicações relacionadas com a utilização da aplicação (suporte, notificações).</li><li>Enviar a newsletter do Románico Maps a quem o aceite expressamente. A base é o consentimento, que pode ser retirado a qualquer momento através da ligação de cancelamento incluída em cada envio.</li></ul>
+<h2>Fundamento jurídico do tratamento</h2>
+<p>O tratamento dos dados é realizado com base no <strong>consentimento do utilizador</strong> (art. 6.º, n.º 1, alínea a), do RGPD) e no <strong>interesse legítimo</strong> do responsável na melhoria do serviço (art. 6.º, n.º 1, alínea f), do RGPD) para os dados técnicos anónimos.</p>
+<h2>Conservação dos dados</h2>
+<p>Os dados pessoais serão conservados enquanto o utilizador mantiver a sua conta ativa ou até que solicite a sua eliminação.</p>
+<p>Os dados técnicos anónimos (plataforma, idioma, província) são conservados enquanto o identificador do dispositivo estiver ativo.</p>
+<h2>Comunicação e transferência de dados</h2>
+<p>Não serão comunicados dados pessoais a terceiros, salvo <strong>obrigação legal</strong>.</p>
+<p>A aplicação utiliza os seguintes serviços de terceiros, que podem tratar dados de acordo com as suas próprias políticas, sempre com as garantias do <strong>RGPD</strong>:</p>
+<ul><li><strong>Airtable</strong> (armazenamento de dados de utilizadores, comentários e favoritos) — política em airtable.com/privacy</li><li><strong>Supabase</strong> (autenticação e armazenamento de fotografias) — política em supabase.com/privacy</li><li><strong>Google Firebase</strong> (distribuição da app e configuração remota) — política em firebase.google.com/support/privacy</li><li><strong>RevenueCat</strong> (gestão de subscrições) — política em revenuecat.com/privacy</li><li><strong>Mapbox</strong> (mapas e geocodificação) — política em mapbox.com/privacy</li><li><strong>Brevo</strong> (envio de correios eletrónicos e newsletter) — política em brevo.com/legal/privacypolicy</li><li><strong>Google AdMob</strong> (publicidade apresentada apenas aos utilizadores da Versão Gratuita da App) — política em policies.google.com/privacy</li></ul>
+<h2>Direitos dos utilizadores</h2>
+<p>Os utilizadores podem exercer os seus direitos de <strong>acesso, retificação, apagamento, limitação, portabilidade e oposição</strong> mediante pedido escrito para o correio eletrónico indicado acima.</p>
+<p>Em particular, qualquer utilizador pode solicitar a <strong>eliminação de todos os seus dados</strong> (incluindo os dados técnicos do dispositivo) enviando um correio eletrónico com o assunto "Supresión de datos".</p>
+<p>Têm também o direito de apresentar uma reclamação junto da <strong>Agência Espanhola de Proteção de Dados (AEPD)</strong> — aepd.es.</p>
+<h2>Segurança</h2>
+<p>A <strong>GATE2K MANAGEMENT SOLUTIONS S.L.N.E.</strong> adota as medidas técnicas e organizativas necessárias para garantir a <strong>segurança e confidencialidade</strong> dos dados tratados, incluindo a cifragem das comunicações e o controlo de acesso aos sistemas de armazenamento.</p>
+<h2>Conteúdo e propriedade intelectual</h2>
+<p>Os textos e imagens disponíveis no <strong>Románico Maps</strong> provêm de <strong>fontes públicas</strong>.</p>
+<p>Os conteúdos gerados por IA são disponibilizados para fins <strong>informativos e divulgativos</strong>, sem pretensão de exatidão académica absoluta.</p>
+<p>As imagens apresentadas pertencem aos respetivos autores e são utilizadas ao abrigo de <strong>licenças ou condições de utilização pública</strong>.</p>
+<p>Se alguma entidade ou autor considerar que existe violação de direitos, pode contactar-nos através do correio eletrónico indicado para solicitar a sua <strong>revisão ou remoção</strong>.</p>
+<hr>
+<p><em>Última atualização: março de 2026</em></p>
+</main>
+<footer class="pie"><div class="env">
+  <nav aria-label="Idioma">
+    <a href="pt/">Início</a>
+    <a href="privacidad.html" hreflang="es" lang="es">Versión en español</a>
+  </nav>
+  <nav aria-label="Informação legal">
+    <a href="pt/privacidad.html">Privacidade</a>
+    <a href="pt/aviso-legal.html">Aviso legal</a>
+    <a href="pt/agradecimientos.html">Agradecimentos</a>
+    <a href="pt/condiciones-uso.html">Condições de utilização</a>
+  </nav>
+  <p>© 2026 Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>
+</div></footer>
+</body></html>
