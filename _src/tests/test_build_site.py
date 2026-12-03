@@ -171,3 +171,35 @@ class TestEnlacesCampana(unittest.TestCase):
     def test_nombre_de_campana_no_valido(self):
         self.assertIsNone(MOD.RE_CAMPANA.match("Pasión con espacios"))
         self.assertIsNotNone(MOD.RE_CAMPANA.match("romanico-espana"))
+
+
+class TestPortadaPortugues(unittest.TestCase):
+    """CMO-PT2: portada en portugués de Portugal en /pt/."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.salida = MOD.construir()
+        cls.pt = cls.salida["pt/index.html"]
+
+    def test_idioma_canonical_y_base(self):
+        self.assertIn('<html lang="pt-PT">', self.pt)
+        self.assertIn('<link rel="canonical" href="https://romanicomaps.com/pt/">', self.pt)
+        self.assertIn('<base href="/">', self.pt)
+        self.assertIn('content="pt_PT"', self.pt)
+
+    def test_hreflang_reciproco(self):
+        for doc in (self.pt, self.salida["index.html"]):
+            self.assertIn('<link rel="alternate" hreflang="es" href="https://romanicomaps.com/">', doc)
+            self.assertIn('<link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/">', doc)
+
+    def test_botones_con_campana_portugal(self):
+        self.assertIn("apps.apple.com/pt/app/id6759716898?pt=128264524&amp;ct=web_portugal", self.pt)
+        self.assertIn("hl=pt_PT&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal", self.pt)
+
+    def test_en_el_sitemap(self):
+        self.assertIn("<loc>https://romanicomaps.com/pt/</loc>", self.salida["sitemap.xml"])
+
+    def test_legales_en_espanol_sin_cambios(self):
+        for archivo in MOD.URLS_LEGALES:
+            self.assertIn('<html lang="es">', self.salida[archivo])
+            self.assertNotIn("hreflang", self.salida[archivo])

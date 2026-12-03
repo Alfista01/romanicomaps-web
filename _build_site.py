@@ -93,7 +93,13 @@ PAGINAS = {
         titulo="Románico Maps | Mapa del románico en España",
         descripcion=(f"{CIFRA[0].upper() + CIFRA[1:]} iglesias, ermitas y monasterios románicos geolocalizados, con su datación, "
                      "historia y estado de conservación. Gratis en iPhone y Android."),
-        og_tipo="website", prioridad="1.0", frecuencia="monthly"),
+        og_tipo="website", prioridad="1.0", frecuencia="monthly", alternos="portada"),
+    # CMO-PT2: portada en portugués (pt-PT). Contenido en _src/paginas/pt-index.html; la genera pagina_pt().
+    "pt/index.html": dict(
+        titulo="Románico Maps · Igrejas românicas de Portugal e Espanha", nombre="Románico Maps em português",
+        descripcion=("Quase 7.000 igrejas românicas de Espanha e 184 de Portugal num só mapa, com ficha, "
+                     "fotografias e como lá chegar. Aplicação gratuita para iPhone e Android."),
+        idioma="pt-PT", og_tipo="website", prioridad="0.9", frecuencia="monthly", alternos="portada"),
     # Tematicas: contenido en _src/paginas/<fichero>; aqui solo su SEO.
     "mapa-romanico-espana.html": dict(
         titulo="Mapa del románico en España | Románico Maps", nombre="Mapa del románico en España",
@@ -140,6 +146,13 @@ LEGALES = [a for a, p in PAGINAS.items() if "fuente" in p]
 # el EULA de App Store Connect y el estado de operador de Play Console.
 # No se pueden borrar ni renombrar sin cambiar esos cuatro sitios.
 URLS_LEGALES = ("condiciones-uso.html", "privacidad.html", "aviso-legal.html", "agradecimientos.html")
+
+
+# hreflang (CMO-PT2): grupos de páginas equivalentes en cada idioma. Una página con
+# alternos="<grupo>" enlaza a todas las de su grupo (Google exige que sea recíproco).
+ALTERNOS = {
+    "portada": {"es": "index.html", "pt-PT": "pt/index.html", "x-default": "index.html"},
+}
 
 
 # --- Utilidades ----------------------------------------------------------------
@@ -236,14 +249,18 @@ def cabecera(archivo, extra="", robots="index, follow"):
     url = url_de(archivo)
     imagen = f"{DOMINIO}/{IMAGEN_SOCIAL}"
     t, d = esc(p["titulo"]), esc(p["descripcion"])
+    idioma = p.get("idioma", "es")
+    locale = "pt_PT" if idioma.startswith("pt") else "es_ES"
+    alternos = "".join(f'<link rel="alternate" hreflang="{h}" href="{url_de(a)}">\n'
+                       for h, a in ALTERNOS.get(p.get("alternos"), {}).items())
     return f"""<!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8">
+<html lang="{idioma}"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{t}</title>
 <meta name="description" content="{d}">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#F1EADB">
+{alternos}<meta name="theme-color" content="#F1EADB">
 <link rel="icon" href="{LOGO}">
 <link rel="apple-touch-icon" href="{LOGO}">
 <meta property="og:site_name" content="{esc(NOMBRE)}">
@@ -254,7 +271,7 @@ def cabecera(archivo, extra="", robots="index, follow"):
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="{p['og_tipo']}">
-<meta property="og:locale" content="es_ES">
+<meta property="og:locale" content="{locale}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
@@ -361,7 +378,7 @@ def portada():
 def webpage_ld(archivo):
     p, url = PAGINAS[archivo], url_de(archivo)
     datos = {"@context": "https://schema.org", "@type": "WebPage", "@id": f"{url}#webpage", "url": url,
-             "name": p["nombre"], "description": p["descripcion"], "inLanguage": "es",
+             "name": p["nombre"], "description": p["descripcion"], "inLanguage": p.get("idioma", "es"),
              "isPartOf": {"@id": f"{DOMINIO}/#website"}}
     texto = json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/ld+json">\n{texto}\n</script>\n'
@@ -469,6 +486,47 @@ def paginas_campana():
     return salida
 
 
+# --- CMO-PT2: portada en portugués /pt/ ---------------------------------------------------
+# Botones con la campaña «portugal» (convención R5, textos del CMO). Las insignias oficiales
+# del repositorio están en español: aquí van botones de texto en portugués.
+PT_IOS = f"https://apps.apple.com/pt/app/id{marca.APP_ID}?pt={APP_STORE_PT}&ct=web_portugal"
+PT_PLAY = (f"{marca.PLAY_URL}&hl=pt_PT&referrer="
+           "utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal")
+# Pie: páginas legales. Mientras no haya versión portuguesa (L8), enlazan las españolas.
+LEGAIS_PT = {"condiciones-uso.html": "Termos de utilização", "privacidad.html": "Privacidade",
+             "aviso-legal.html": "Aviso legal", "agradecimientos.html": "Agradecimentos"}
+
+
+def botones_pt(sangria=""):
+    return (f'{sangria}<div class="botones-pt">\n'
+            f'{sangria}  <a class="btn btn--tinta" href="{esc(PT_IOS)}">Descarregar na App Store</a>\n'
+            f'{sangria}  <a class="btn btn--tinta" href="{esc(PT_PLAY)}">Disponível no Google Play</a>\n'
+            f'{sangria}</div>')
+
+
+def pagina_pt():
+    archivo = "pt/index.html"
+    css = marca.css() + (SRC / "interior.css").read_text(encoding="utf-8") + (SRC / "pt.css").read_text(encoding="utf-8")
+    cuerpo = sin_comentario_inicial((SRC / "paginas" / "pt-index.html").read_text(encoding="utf-8")).strip()
+    cuerpo = rellenar(cuerpo, {"BOTOES": botones_pt("  ")}, "pt-index.html")
+    leg = "".join(f'\n    <a href="{a}">{esc(t)}</a>' for a, t in LEGAIS_PT.items())
+    doc = (cabecera(archivo, f"{marca.FUENTES}\n{webpage_ld(archivo)}<style>\n{css}</style>") + "</head>\n<body>\n"
+           '<header class="cabecera"><div class="env barra">\n'
+           f'  <a class="marca" href="pt/"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
+           '  <nav class="idiomas" aria-label="Idioma"><a href="./" hreflang="es" lang="es">ES</a>'
+           '<span aria-current="page">PT</span></nav>\n'
+           '  <a class="btn btn--almagre" href="pt/#descarregar">Descarregar</a>\n</div></header>\n'
+           f'<main class="env doc">\n{cuerpo}\n</main>\n'
+           '<footer class="pie"><div class="env">\n'
+           '  <nav aria-label="Idioma">\n    <a href="pt/">Início</a>\n'
+           '    <a href="./" hreflang="es" lang="es">Versión en español</a>\n  </nav>\n'
+           f'  <nav aria-label="Informação legal">{leg}\n  </nav>\n'
+           f'  <p>© {HOY.year} Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>\n</div></footer>\n'
+           "</body></html>\n")
+    # Página anidada: <base> para que logo, estilos y enlaces relativos apunten a la raíz (como /g/).
+    return doc.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
+
+
 # --- sitemap.xml y robots.txt ------------------------------------------------------------
 def lastmods_actuales():
     """Fecha de cada URL en el sitemap publicado (por ruta, con o sin www)."""
@@ -477,7 +535,7 @@ def lastmods_actuales():
         return {}
     pares = re.findall(r"<loc>https?://(?:www\.)?romanicomaps\.com/([^<]*)</loc>\s*<lastmod>([^<]+)</lastmod>",
                        f.read_text(encoding="utf-8"))
-    return {ruta or "index.html": fecha for ruta, fecha in pares}
+    return {(ruta + "index.html" if ruta.endswith("/") or not ruta else ruta): fecha for ruta, fecha in pares}
 
 
 def sitemap(salida):
@@ -513,6 +571,7 @@ def construir():
     if NEWSLETTER_WEB:
         salida.update(paginas_newsletter())
     salida.update(paginas_campana())   # R15
+    salida["pt/index.html"] = pagina_pt()   # CMO-PT2
     salida["sitemap.xml"] = sitemap(salida)
     salida["robots.txt"] = robots()
     salida["CNAME"] = "romanicomaps.com"
@@ -528,8 +587,12 @@ def comprobar_pagina(archivo, doc, existe):
     """Errores de SEO basico y de enlaces locales de una pagina HTML."""
     e = []
     url = url_de(archivo)
-    if '<html lang="es">' not in doc:
-        e.append("falta lang=es")
+    idioma = PAGINAS.get(archivo, {}).get("idioma", "es")
+    if f'<html lang="{idioma}">' not in doc:
+        e.append(f"falta lang={idioma}")
+    for h, a in ALTERNOS.get(PAGINAS.get(archivo, {}).get("alternos"), {}).items():
+        if f'<link rel="alternate" hreflang="{h}" href="{url_de(a)}">' not in doc:
+            e.append(f"falta hreflang {h}")
     if len(re.findall(r"<title>[^<]+</title>", doc)) != 1:
         e.append("debe tener exactamente un <title>")
     desc = _meta(doc, "name", "description")
@@ -565,6 +628,8 @@ def comprobar_pagina(archivo, doc, existe):
         if re.match(r"^(https?:|mailto:|tel:|data:|#|\./?$|/$)", ref):
             continue
         ruta = ref.split("#")[0].split("?")[0]
+        if ruta.endswith("/"):
+            ruta += "index.html"   # p. ej. pt/ → pt/index.html
         if ruta and not existe(ruta):
             e.append(f"enlace o recurso local inexistente: {ref}")
     return [f"{archivo}: {x}" for x in e]
