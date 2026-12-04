@@ -98,7 +98,14 @@
    "hasta": "2026-12-03T22:40:34Z",
    "cambiados": 186,
    "bajas": 0
+  },
+  {
+   "fichero": "cambios-20261204T224031Z.json",
+   "desde": "2026-12-03T22:40:34Z",
+   "hasta": "2026-12-04T22:40:31Z",
+   "cambiados": 185,
+   "bajas": 0
   }
  ],
- "generado": "2026-12-03T22:40:34Z"
+ "generado": "2026-12-04T22:40:31Z"
 }
