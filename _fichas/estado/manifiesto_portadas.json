@@ -89400,6 +89400,19 @@
   "upscaled": true,
   "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/7442-1aaf33d71b9ab70d.jpg"
  },
+ "7443": {
+  "bytes": 106386,
+  "final": "624x850",
+  "hash": "400fb3770b254461",
+  "objectPath": "portadas/7443-e6c924bf643aaca4.jpg",
+  "origen": "624x850",
+  "sourceAttachmentId": "attWRCKriIy1iz597",
+  "sourceFilename": "Huesca-Ayerbe-Virgen con el Niño (Nuestra Señora de Casbas)-Icon_Map.jpx",
+  "sourceFingerprint": "e6c924bf643aaca4",
+  "sourceSize": 205978,
+  "upscaled": false,
+  "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/7443-e6c924bf643aaca4.jpg"
+ },
  "745": {
   "bytes": 99110,
   "final": "565x850",
