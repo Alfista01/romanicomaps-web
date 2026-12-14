@@ -63,7 +63,7 @@ A aplicação utiliza os seguintes serviços de terceiros, que podem tratar dado
 - **Mapbox** (mapas e geocodificação) — política em mapbox.com/privacy
 - **Brevo** (envio de correios eletrónicos e newsletter) — política em brevo.com/legal/privacypolicy
 - **Google AdMob** (publicidade apresentada apenas aos utilizadores da Versão Gratuita da App) — política em policies.google.com/privacy
-- **Meta Platforms Ireland** (medição das campanhas do Románico Maps no Facebook e no Instagram: abertura da App, registo, fichas consultadas e adesão ao Premium). Apenas se o aceitar no aviso de privacidade e anúncios da App; pode retirá-lo a qualquer momento em «Cuenta › Privacidad y anuncios» — política em facebook.com/privacy/policy
+- **Meta Platforms Ireland** (medição das campanhas do Románico Maps no Facebook e no Instagram: abertura da App, registo, fichas consultadas e adesão ao Premium). Apenas se o aceitar no aviso de privacidade e anúncios da App; pode retirá-lo a qualquer momento em «Cuenta › Privacidad y anuncios» (a App mostra este menu em espanhol) — política em facebook.com/privacy/policy
 
 ## Direitos dos utilizadores
 
