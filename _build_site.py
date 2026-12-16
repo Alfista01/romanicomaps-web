@@ -141,6 +141,17 @@ PAGINAS = {
         descripcion="Condiciones de uso de Románico Maps y de la suscripción Premium.",
         og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="condiciones_uso.md", cabecera="Condiciones de uso",
         alternos="legal:condiciones-uso.html"),
+    # R21-b: política de cookies (texto de Antonio revisado en Codex; se enlaza desde el aviso y el pie).
+    "cookies.html": dict(
+        titulo="Política de cookies · Románico Maps",
+        descripcion="Qué cookies usa romanicomaps.com, para qué sirven y cómo aceptarlas, rechazarlas o retirar el consentimiento.",
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="politica_cookies.md", cabecera="Cookies",
+        alternos="legal:cookies.html"),
+    "pt/cookies.html": dict(
+        titulo="Política de cookies · Románico Maps", idioma="pt-PT",
+        descripcion="Que cookies utiliza romanicomaps.com, para que servem e como aceitá-los, recusá-los ou retirar o consentimento.",
+        og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="pt/politica_cookies.md",
+        cabecera="Cookies", alternos="legal:cookies.html"),
     # L8: legales en portugués (pt-PT), traducción literal de las españolas. Fuentes en _src/pt/;
     # las genera documento_pt(). Mismo nombre de fichero bajo /pt/; las URL en español no cambian.
     "pt/privacidad.html": dict(
@@ -184,7 +195,8 @@ ALTERNOS = {
     "portada": {"es": "index.html", "pt-PT": "pt/index.html", "x-default": "index.html"},
 }
 # L8: cada legal en español con su hermana en /pt/.
-ALTERNOS.update({f"legal:{a}": {"es": a, "pt-PT": f"pt/{a}", "x-default": a} for a in URLS_LEGALES})
+ALTERNOS.update({f"legal:{a}": {"es": a, "pt-PT": f"pt/{a}", "x-default": a}
+                 for a in URLS_LEGALES + ("cookies.html",)})
 
 
 # --- Utilidades ----------------------------------------------------------------
@@ -228,6 +240,7 @@ def sin_comentario_inicial(texto):
 
 
 def inline(t):
+    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
     t = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', t)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'\*([^*]+)\*', r'<em>\1</em>', t)
@@ -250,8 +263,25 @@ def md2html(md):
             out.append("<ol>" + "".join(f"<li>{inline(x)}</li>" for x in ol) + "</ol>")
             ol = []
 
+    tabla = []
+
+    def flush_tabla():
+        """Tabla Markdown sencilla (R21-b): cabecera, separador |---| y filas."""
+        nonlocal tabla
+        if tabla:
+            filas = [[inline(c.strip()) for c in f.strip().strip("|").split("|")]
+                     for f in tabla if not re.match(r"^\|[\s:|-]+\|$", f.strip())]
+            cab, cuerpo = filas[0], filas[1:]
+            out.append('<div class="tabla"><table><thead><tr>' + "".join(f"<th>{c}</th>" for c in cab)
+                       + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in f) + "</tr>"
+                                                        for f in cuerpo) + "</tbody></table></div>")
+            tabla = []
+
     for raw in md.splitlines():
         line = raw.rstrip()
+        if line.lstrip().startswith("|"):
+            flush_ul(); flush_ol(); tabla.append(line); continue
+        flush_tabla()
         if not line.strip():
             flush_ul(); flush_ol(); continue
         if line.startswith("### "):
@@ -268,7 +298,7 @@ def md2html(md):
         if m:
             flush_ul(); ol.append(m.group(1)); continue
         flush_ul(); flush_ol(); out.append(f"<p>{inline(line)}</p>")
-    flush_ul(); flush_ol()
+    flush_ul(); flush_ol(); flush_tabla()
     return "\n".join(out)
 
 
@@ -683,6 +713,7 @@ def comprobar_pagina(archivo, doc, existe):
 def comprobar(salida):
     """Lista de errores (vacia = todo bien)."""
     def existe(ruta):
+        ruta = ruta.lstrip("/")   # R21-b: rutas absolutas del sitio (/fuentes/, /consentimiento.js)
         return ruta in salida or (RAIZ / ruta).exists()
 
     errores = []

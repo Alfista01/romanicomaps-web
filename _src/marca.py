@@ -21,10 +21,20 @@ LOGO = "logo_romanico_maps.png"            # en la raíz del sitio
 # Cifra del catálogo tal como se anuncia en la web (portada y fichas).
 CIFRA_IGLESIAS = "casi 7.000"
 
-FUENTES = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
-           '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-           '<link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&'
-           'family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">')
+# R21 / R21-b / píxel de Meta (R22). Los identificadores van aquí (configuración), no en
+# el código: consentimiento.js los lee de window.RM_CFG. Con un valor vacío no se carga esa etiqueta.
+GOOGLE_ADS_ID = "AW-18609108582"                                  # cuenta 625-574-7735
+GOOGLE_ADS_CONVERSION = "AW-18609108582/msyDCLv94cMdEObswalF"     # «Clic a tienda (web)»
+META_PIXEL_ID = "1934118181274623"
+
+# Cabecera común de todas las páginas (portada, temáticas, legales, /pt/, /g/ y fichas /i/):
+# - tipografías alojadas en el propio sitio (R21-b: sin Google Fonts; fuentes/fuentes.css);
+# - aviso de cookies y medición, que no carga nada de terceros hasta que se acepta (consentimiento.js).
+FUENTES = ('<link href="/fuentes/fuentes.css" rel="stylesheet">'
+           '<script>window.RM_CFG={'
+           f'googleAds:"{GOOGLE_ADS_ID}",googleAdsConversion:"{GOOGLE_ADS_CONVERSION}",metaPixel:"{META_PIXEL_ID}"'
+           '};</script>'
+           '<script src="/consentimiento.js" defer></script>')
 
 # Insignias oficiales (Apple Marketing Tools y Google Play, en español), sin modificar.
 INSIGNIA_APPLE = "img/tiendas/app-store-es.svg"
