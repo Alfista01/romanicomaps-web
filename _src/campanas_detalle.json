@@ -1,0 +1,19 @@
+{
+  "_nota": "CMO-FB1 (16-dic-2026): campañas de /g/ con etiquetas propias. Las que no están aquí usan las de R15 (facebook / grupo / <campaña>, ct fb_grupo_<campaña>). Claves: utm_* para Google Play y la web, ct para App Store, imagen (1200x630, en img/), ordenador=web lleva el ordenador a la portada con las mismas etiquetas, idioma es|en.",
+  "camino-peregrinos": {
+    "utm_source": "facebook", "utm_medium": "grupos", "utm_campaign": "camino_dic26", "utm_content": "es_peregrinos",
+    "ct": "fbg_camino26_es_peregrinos", "imagen": "img/og-camino-santiago.jpg", "ordenador": "web", "idioma": "es"
+  },
+  "camino-romanico": {
+    "utm_source": "facebook", "utm_medium": "grupos", "utm_campaign": "camino_dic26", "utm_content": "es_romanico",
+    "ct": "fbg_camino26_es_romanico", "imagen": "img/og-camino-santiago.jpg", "ordenador": "web", "idioma": "es"
+  },
+  "camino-viajes": {
+    "utm_source": "facebook", "utm_medium": "grupos", "utm_campaign": "camino_dic26", "utm_content": "es_viajes",
+    "ct": "fbg_camino26_es_viajes", "imagen": "img/og-camino-santiago.jpg", "ordenador": "web", "idioma": "es"
+  },
+  "camino-en": {
+    "utm_source": "facebook", "utm_medium": "grupos", "utm_campaign": "camino_dic26", "utm_content": "en_peregrinos",
+    "ct": "fbg_camino26_en_peregrinos", "imagen": "img/og-camino-santiago-en.jpg", "ordenador": "web", "idioma": "en"
+  }
+}

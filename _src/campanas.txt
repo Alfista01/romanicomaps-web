@@ -6,3 +6,8 @@ norte
 romanico-espana
 mundo-romanico
 arte-romanico
+# CMO-FB1 (16-dic-2026): Camino de Santiago en grupos de Facebook; etiquetas e imagen en campanas_detalle.json
+camino-peregrinos
+camino-romanico
+camino-viajes
+camino-en
