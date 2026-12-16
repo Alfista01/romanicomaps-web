@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Moderación · Románico Maps</title>
+<link href="/fuentes/fuentes.css" rel="stylesheet">
+<style>
+:root{--tinta:#231D15;--papel:#F7F1E6;--oro:#B8862B;--rojo:#9B2D20;--verde:#2F6B3A;--gris:#6d6457;--borde:rgba(35,29,21,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.45 "EB Garamond",Georgia,serif}
+header{position:sticky;top:0;z-index:5;background:var(--tinta);color:#F4EBDA;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header h1{font:400 20px "Marcellus SC",Georgia,serif;margin:0;flex:1 1 auto}
+header .yo{font-size:14px;opacity:.85}
+button,select,input,textarea{font:inherit}
+.btn{border:1px solid var(--tinta);background:#fff;color:var(--tinta);border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn.ok{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.no{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.btn.sub{background:var(--oro);border-color:var(--oro);color:#fff}
+.btn.claro{background:transparent;color:#F4EBDA;border-color:#F4EBDA}
+.btn[disabled]{opacity:.5;cursor:wait}
+main{max-width:980px;margin:0 auto;padding:14px}
+.pestanas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.pestanas button{border:1px solid var(--borde);background:#fff;border-radius:16px;padding:4px 12px;cursor:pointer}
+.pestanas button.activa{background:var(--tinta);color:#fff}
+.tarjeta{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.cab{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:15px;color:var(--gris)}
+.cab strong{color:var(--tinta);font-size:17px}
+.etq{display:inline-block;border-radius:10px;padding:0 8px;font-size:13px;background:#eee}
+.etq.Pendiente{background:#f3e3b8}.etq.Aprobado{background:#cfe6d2}.etq.Rechazado{background:#f1cdc8}.etq.Subsanado{background:#e3d9f1}
+.texto{white-space:pre-wrap;margin:8px 0;font-size:18px}
+.padre{border-left:3px solid var(--borde);padding:2px 10px;margin:6px 0;color:var(--gris);font-size:15px}
+.fotos{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.foto{position:relative;width:150px}
+.foto img{width:150px;height:150px;object-fit:cover;border-radius:6px;cursor:zoom-in;display:block;background:#eee}
+.foto label{font-size:13px;display:block}
+.foto.fuera img{opacity:.35}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.panel{margin-top:8px;padding:8px;border:1px dashed var(--borde);border-radius:8px;display:none}
+.panel.visible{display:block}
+.panel textarea{width:100%;min-height:90px}
+.panel input,.panel select{width:100%;margin:4px 0}
+.nota{font-size:14px;color:var(--gris)}
+.aviso{padding:10px 12px;border-radius:8px;margin:10px 0;background:#f3e3b8}
+.aviso.error{background:#f1cdc8}
+#login{max-width:420px;margin:40px auto;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:18px}
+#login input{width:100%;margin:6px 0 10px;padding:8px}
+#visor{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:20}
+#visor img{max-width:96vw;max-height:92vh}
+#visor.visible{display:flex}
+a{color:#7a4f12}
+</style>
+</head>
+<body>
+<header>
+  <h1>Moderación · Románico Maps</h1>
+  <span class="yo" id="yo"></span>
+  <button class="btn claro" id="salir" hidden>Salir</button>
+</header>
+<main>
+  <section id="login" hidden>
+    <h2 style="margin-top:0">Entrar</h2>
+    <p class="nota">Con la cuenta de Románico Maps de un moderador.</p>
+    <label>Correo<input type="email" id="email" autocomplete="username"></label>
+    <label>Contraseña<input type="password" id="clave" autocomplete="current-password"></label>
+    <div class="acciones">
+      <button class="btn ok" id="entrar">Entrar con contraseña</button>
+      <button class="btn" id="enlace">Enviarme un enlace</button>
+    </div>
+    <div id="msgLogin"></div>
+  </section>
+  <section id="app" hidden>
+    <div class="pestanas" id="pestanas"></div>
+    <div id="msg"></div>
+    <div id="lista"></div>
+  </section>
+</main>
+<div id="visor"><img alt=""></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/moderacion/comun.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.RM_ADMIN;
+  var MOTIVOS = ['Enlace externo', 'Contenido ofensivo', 'Contenido violento', 'Contenido sexual',
+                 'Foto con contenido inadecuado', 'Foto que no es de la iglesia', 'Información incorrecta', 'Otro'];
+  var ESTADOS = ['Pendiente', 'Aprobado', 'Subsanado', 'Rechazado', 'todos'];
+  var estado = 'Pendiente';
+  var $ = C.$, esc = C.esc, fecha = C.fecha, aviso = C.aviso;
+
+  async function cargar() {
+    aviso('msg', 'Cargando…');
+    try {
+      var d = await C.proxy('moderacion.listar', { estado: estado, limite: estado === 'Pendiente' ? 300 : 100 });
+      pintarPestanas(d.resumen || {});
+      aviso('msg', d.items.length ? '' : 'No hay comentarios en «' + estado + '».');
+      $('lista').innerHTML = d.items.map(tarjeta).join('');
+      d.items.forEach(function (it) { conectar(it); });
+    } catch (e) { aviso('msg', 'No se pudo cargar: ' + e.message, true); }
+  }
+
+  function pintarPestanas(r) {
+    var total = 0; Object.keys(r).forEach(function (k) { total += r[k]; });
+    $('pestanas').innerHTML = ESTADOS.map(function (e) {
+      var n = e === 'todos' ? total : (r[e] || 0);
+      return '<button data-e="' + e + '" class="' + (e === estado ? 'activa' : '') + '">' + (e === 'todos' ? 'Todos' : e) + ' (' + n + ')</button>';
+    }).join('');
+    Array.prototype.forEach.call($('pestanas').querySelectorAll('button'), function (b) {
+      b.onclick = function () { estado = b.getAttribute('data-e'); cargar(); };
+    });
+  }
+
+  function tarjeta(it) {
+    var ficha = it.iglesia_id_code ? '<a href="/i/' + esc(it.iglesia_id_code) + '/" target="_blank" rel="noopener">ficha</a>' : '';
+    var mapa = it.iglesia_lat ? ' · <a target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + esc(it.iglesia_lat) + ',' + esc(it.iglesia_lon) + '">mapa</a>' : '';
+    var fotos = (it.fotos || []).map(function (f) {
+      return '<div class="foto' + (f.estado === 'rechazada' ? ' fuera' : '') + '" data-f="' + esc(f.id) + '">' +
+        '<img loading="lazy" src="' + esc(f.url || '') + '" alt="' + esc(f.titulo || '') + '">' +
+        (f.titulo ? '<span class="nota">' + esc(f.titulo) + '</span>' : '') +
+        '<label><input type="checkbox" class="fueraFoto"' + (f.estado === 'rechazada' ? ' checked' : '') + '> No publicar</label></div>';
+    }).join('');
+    var opciones = MOTIVOS.map(function (m) { return '<option>' + esc(m) + '</option>'; }).join('');
+    return '<article class="tarjeta" id="c-' + esc(it.id) + '" data-visto="' + esc(it.modificado_en) + '">' +
+      '<div class="cab"><strong>' + esc(it.iglesia_nombre || it.iglesia_id_unico) + '</strong>' +
+      '<span>' + esc([it.iglesia_ciudad, it.iglesia_provincia].filter(Boolean).join(', ')) + '</span>' +
+      '<span>' + ficha + mapa + '</span>' +
+      '<span class="etq ' + esc(it.estado) + '">' + esc(it.estado) + '</span>' +
+      '<span>' + esc(it.tipo || '') + '</span><span>nº ' + esc(it.numero) + '</span></div>' +
+      '<div class="cab"><span>' + esc(it.usuario_nombre || '') + ' &lt;' + esc(it.usuario_email || '') + '&gt;</span>' +
+      '<span>' + fecha(it.creado_en) + '</span></div>' +
+      (it.padre_texto ? '<div class="padre">Responde a: ' + esc(it.padre_texto) + '</div>' : '') +
+      (it.texto ? '<div class="texto">' + esc(it.texto) + '</div>' : '') +
+      (fotos ? '<div class="fotos">' + fotos + '</div>' : '') +
+      (it.moderador ? '<div class="nota">Moderado por ' + esc(it.moderador) + (it.fecha_moderacion ? ' · ' + fecha(it.fecha_moderacion) : '') +
+        (it.motivo_rechazo ? ' · Motivo: ' + esc(it.motivo_rechazo) : '') + (it.correccion_aplicada ? ' · Corrección: ' + esc(it.correccion_aplicada) : '') + '</div>' : '') +
+      '<div class="acciones">' +
+        '<button class="btn ok" data-a="aprobar">Aprobar</button>' +
+        '<button class="btn no" data-a="verRechazo">Rechazar…</button>' +
+        '<button class="btn sub" data-a="verSubsanar">Corregir y publicar…</button>' +
+        (it.estado !== 'Pendiente' ? '<button class="btn" data-a="pendiente">Volver a pendiente</button>' : '') +
+      '</div>' +
+      '<div class="panel rechazo"><label>Motivo<select class="motivo">' + opciones + '</select></label>' +
+        '<input class="otro" placeholder="Motivo (si es «Otro»)"><button class="btn no" data-a="rechazar">Rechazar</button></div>' +
+      '<div class="panel subsanar"><label>Texto publicado<textarea class="nuevoTexto">' + esc(it.texto || '') + '</textarea></label>' +
+        '<input class="correccion" placeholder="Qué se ha corregido (obligatorio)"><button class="btn sub" data-a="subsanar">Publicar corregido</button></div>' +
+      '</article>';
+  }
+
+  function conectar(it) {
+    var art = $('c-' + it.id);
+    Array.prototype.forEach.call(art.querySelectorAll('.foto img'), function (img) {
+      img.onclick = function () { $('visor').querySelector('img').src = img.src; $('visor').classList.add('visible'); };
+    });
+    Array.prototype.forEach.call(art.querySelectorAll('.fueraFoto'), function (c) {
+      c.onchange = function () { c.closest('.foto').classList.toggle('fuera', c.checked); };
+    });
+    Array.prototype.forEach.call(art.querySelectorAll('button[data-a]'), function (b) {
+      b.onclick = function () { accion(it, art, b.getAttribute('data-a'), b); };
+    });
+  }
+
+  async function accion(it, art, a, boton) {
+    if (a === 'verRechazo') { art.querySelector('.rechazo').classList.toggle('visible'); return; }
+    if (a === 'verSubsanar') { art.querySelector('.subsanar').classList.toggle('visible'); return; }
+    var p = { id: it.id, accion: a, visto_en: art.getAttribute('data-visto') };
+    p.fotosRechazadas = Array.prototype.filter.call(art.querySelectorAll('.foto'), function (f) {
+      return f.querySelector('.fueraFoto').checked; }).map(function (f) { return f.getAttribute('data-f'); });
+    if (a === 'rechazar') {
+      var m = art.querySelector('.motivo').value;
+      p.motivo = m === 'Otro' ? art.querySelector('.otro').value.trim() : m;
+      if (!p.motivo) { C.alertaEn(art, 'Escribe el motivo.'); return; }
+    }
+    if (a === 'subsanar') {
+      p.texto = art.querySelector('.nuevoTexto').value;
+      p.correccion = art.querySelector('.correccion').value.trim();
+      if (!p.correccion) { C.alertaEn(art, 'Indica qué se ha corregido.'); return; }
+    }
+    boton.disabled = true;
+    try {
+      var r = await C.proxy('moderacion.decidir', p);
+      art.innerHTML = '<div class="nota">nº ' + esc(it.numero) + ' → ' + esc(r.estado) + ' (' + esc(r.moderador) + ')</div>';
+      setTimeout(function () { if (estado !== 'todos') art.remove(); }, 1500);
+    } catch (e) { C.alertaEn(art, e.message); boton.disabled = false; }
+  }
+
+  $('visor').onclick = function () { $('visor').classList.remove('visible'); };
+  C.iniciar('moderacion.yo', cargar);
+})();
+</script>
+</body>
+</html>
