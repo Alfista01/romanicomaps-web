@@ -309,10 +309,10 @@ FUENTES_PORTADA = marca.FUENTES
 def cabecera(archivo, extra="", robots="index, follow"):
     p = PAGINAS[archivo]
     url = url_de(archivo)
-    imagen = f"{DOMINIO}/{IMAGEN_SOCIAL}"
+    imagen = f"{DOMINIO}/{p.get('imagen', IMAGEN_SOCIAL)}"   # CMO-FB1: tarjeta propia por página
     t, d = esc(p["titulo"]), esc(p["descripcion"])
     idioma = p.get("idioma", "es")
-    locale = "pt_PT" if idioma.startswith("pt") else "es_ES"
+    locale = "pt_PT" if idioma.startswith("pt") else "en_GB" if idioma.startswith("en") else "es_ES"
     alternos = "".join(f'<link rel="alternate" hreflang="{h}" href="{url_de(a)}">\n'
                        for h, a in ALTERNOS.get(p.get("alternos"), {}).items())
     return f"""<!DOCTYPE html>
@@ -518,12 +518,28 @@ def campanas():
     return nombres
 
 
-def enlaces_campana(c):
-    """(iOS, Android) con la campaña: ct + pt para App Store Connect; utm para Google Play."""
-    ct = f"fb_grupo_{c}"
+def detalle_campanas():
+    """CMO-FB1: etiquetas, tarjeta e idioma propios de algunas campañas (_src/campanas_detalle.json)."""
+    f = SRC / "campanas_detalle.json"
+    d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    return {k: v for k, v in d.items() if not k.startswith("_")}
+
+
+UTM = ("utm_source", "utm_medium", "utm_campaign", "utm_content")
+
+
+def enlaces_campana(c, det=None):
+    """(iOS, Android, web) con la campaña: ct + pt para App Store Connect; utm para Google Play
+    y la web. Sin detalle, las etiquetas de R15 (facebook / grupo / <campaña>)."""
+    det = det or {}
+    ct = det.get("ct") or f"fb_grupo_{c}"
+    if len(ct) > 40:
+        raise SystemExit(f"campaña {c}: ct de más de 40 caracteres ({ct})")
+    utm = {k: det[k] for k in UTM if det.get(k)} or dict(utm_source="facebook", utm_medium="grupo", utm_campaign=c)
     ios = f"https://apps.apple.com/app/apple-store/id{marca.APP_ID}?pt={APP_STORE_PT}&ct={ct}&mt=8"
-    android = marca.url_play(utm_source="facebook", utm_medium="grupo", utm_campaign=c)
-    return ios, android
+    android = marca.url_play(**utm)
+    web = f"{DOMINIO}/?" + "&".join(f"{k}={v}" for k, v in utm.items())
+    return ios, android, web
 
 
 def paginas_campana():
@@ -532,22 +548,51 @@ def paginas_campana():
     ordenador → los dos botones). Fuera del sitemap y con noindex."""
     salida = {}
     titulo = f"Románico Maps · Casi 7.000 iglesias románicas en tu bolsillo"
+    detalles = detalle_campanas()
+    sobran = sorted(set(detalles) - set(campanas()))
+    if sobran:
+        raise SystemExit(f"_src/campanas_detalle.json: campañas que no están en campanas.txt: {sobran}")
     for c in campanas():
         archivo = f"g/{c}/index.html"
-        PAGINAS[archivo] = dict(
-            titulo=titulo, cabecera="Descargar", og_tipo="website", sitemap=False,
-            descripcion=(f"Descarga gratis Románico Maps: el mapa de las {CIFRA} iglesias románicas "
-                         "de la Península, con fotos, fichas y cómo llegar."))
-        ios, android = enlaces_campana(c)
+        det = detalles.get(c, {})
+        en = det.get("idioma") == "en"
+        camino = c.startswith("camino-")
+        if camino and en:
+            t, desc = ("Románico Maps · The Camino de Santiago on the map",
+                       "The Camino de Santiago on the map: every route with its stages and distances, and the "
+                       "Romanesque churches nearby. Free for iPhone and Android.")
+            h1, texto, conoce = ("The Camino de Santiago on the map",
+                                 "Every route of the Camino de Santiago with its stages and distances, and the "
+                                 "Romanesque churches along the way. Free for iPhone and Android (the app is in Spanish).",
+                                 "Discover Románico Maps")
+        elif camino:
+            t, desc = ("Románico Maps · El Camino de Santiago, en el mapa",
+                       "El Camino de Santiago en el mapa: cada tramo con su etapa y sus kilómetros, y las "
+                       "iglesias románicas cercanas. Gratis para iPhone y Android.")
+            h1, texto, conoce = ("El Camino de Santiago, en el mapa",
+                                 "Cada tramo del Camino de Santiago con su etapa y sus kilómetros, y las iglesias "
+                                 "románicas que te vas a encontrar. Gratis para iPhone y Android.",
+                                 "Conoce Románico Maps")
+        else:
+            t, desc = (titulo, f"Descarga gratis Románico Maps: el mapa de las {CIFRA} iglesias románicas "
+                                "de la Península, con fotos, fichas y cómo llegar.")
+            h1, texto, conoce = ("Románico Maps", "Casi 7.000 iglesias románicas en tu bolsillo: mapa, fotos, "
+                                 "fichas y cómo llegar. Gratis para iPhone y Android.", "Conoce Románico Maps")
+        PAGINAS[archivo] = dict(titulo=t, cabecera="Descargar", og_tipo="website", sitemap=False, descripcion=desc)
+        if det.get("imagen"):
+            PAGINAS[archivo]["imagen"] = det["imagen"]
+        if en:
+            PAGINAS[archivo]["idioma"] = "en"
+        ios, android, web = enlaces_campana(c, det)
+        resto = f"else location.replace({json.dumps(web)});" if det.get("ordenador") == "web" else ""
         js = (f"<script>(function(){{var u=navigator.userAgent||'';"
               f"if(/bot|crawl|spider|facebookexternalhit|Facebot/i.test(u))return;"
               f"var ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);"
               f"if(ios)location.replace({json.dumps(ios)});"
-              f"else if(/Android/i.test(u))location.replace({json.dumps(android)});}})();</script>")
-        cuerpo = (f"<h1>Románico Maps</h1>\n<p>Casi 7.000 iglesias románicas en tu bolsillo: mapa, fotos, "
-                  f"fichas y cómo llegar. Gratis para iPhone y Android.</p>\n"
+              f"else if(/Android/i.test(u))location.replace({json.dumps(android)});{resto}}})();</script>")
+        cuerpo = (f"<h1>{esc(h1)}</h1>\n<p>{esc(texto)}</p>\n"
                   f'{marca.insignias(play_url=android, app_url=ios, sangria="")}\n'
-                  f'<p><a href="./">Conoce Románico Maps</a></p>\n{js}')
+                  f'<p><a href="{esc(web) if det else "./"}">{esc(conoce)}</a></p>\n{js}')
         doc = pagina_interior(archivo, cuerpo, robots="noindex, follow")
         # Página anidada: <base> para que logo, estilos y enlaces relativos apunten a la raíz.
         salida[archivo] = doc.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
