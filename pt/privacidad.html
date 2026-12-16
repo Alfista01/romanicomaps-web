@@ -26,7 +26,7 @@
 <meta name="twitter:description" content="Política de privacidade da aplicação e do site Románico Maps: que dados são tratados, para quê e como exercer os seus direitos.">
 <meta name="twitter:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">
 <meta name="apple-itunes-app" content="app-id=6759716898">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="/fuentes/fuentes.css" rel="stylesheet"><script>window.RM_CFG={googleAds:"AW-18609108582",googleAdsConversion:"AW-18609108582/msyDCLv94cMdEObswalF",metaPixel:"1934118181274623"};</script><script src="/consentimiento.js" defer></script>
 <style>
 /* Identidad común de romanicomaps.com (estilo «Códice»).
    La usan la portada (_build_site.py) y las fichas de cada iglesia
@@ -112,6 +112,13 @@ h1,h2,h3{font-weight:400;margin:0}
   .relacionadas a:last-child{border-bottom:none}
 }
 @media(max-width:360px){.marca span{font-size:16px}.marca img{width:32px;height:32px}}
+
+/* R21-b: tablas de los textos legales (política de cookies). En móvil se desplazan en horizontal. */
+.tabla{overflow-x:auto;margin:1.2em 0}
+.tabla table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92em}
+.tabla th,.tabla td{border:1px solid rgba(35,29,21,.22);padding:.5em .6em;text-align:left;vertical-align:top}
+.tabla th{background:rgba(35,29,21,.06);font-weight:600}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
 /* Selector de idioma ES | PT (portada /pt/ y páginas legales con versión portuguesa, L8). */
 .idiomas{display:flex;align-items:center;gap:4px;font-family:"Marcellus SC",serif;letter-spacing:.12em;font-size:15px}
 .idiomas a{padding:6px 8px;color:var(--tinta-2);text-decoration:none}
@@ -152,9 +159,12 @@ h1,h2,h3{font-weight:400;margin:0}
 <p>Os dados pessoais serão conservados enquanto o utilizador mantiver a sua conta ativa ou até que solicite a sua eliminação.</p>
 <p>Os dados técnicos anónimos (plataforma, idioma, província) são conservados enquanto o identificador do dispositivo estiver ativo.</p>
 <h2>Comunicação e transferência de dados</h2>
-<p>Não serão comunicados dados pessoais a terceiros, salvo <strong>obrigação legal</strong>.</p>
+<p>Não vendemos dados pessoais. Só são comunicados a terceiros por <strong>obrigação legal</strong> ou aos prestadores indicados a seguir, que os tratam para nos prestar o seu serviço ou, no caso da medição de campanhas, com o seu consentimento.</p>
 <p>A aplicação utiliza os seguintes serviços de terceiros, que podem tratar dados de acordo com as suas próprias políticas, sempre com as garantias do <strong>RGPD</strong>:</p>
 <ul><li><strong>Airtable</strong> (armazenamento de dados de utilizadores, comentários e favoritos) — política em airtable.com/privacy</li><li><strong>Supabase</strong> (autenticação e armazenamento de fotografias) — política em supabase.com/privacy</li><li><strong>Google Firebase</strong> (distribuição da app e configuração remota) — política em firebase.google.com/support/privacy</li><li><strong>RevenueCat</strong> (gestão de subscrições) — política em revenuecat.com/privacy</li><li><strong>Mapbox</strong> (mapas e geocodificação) — política em mapbox.com/privacy</li><li><strong>Brevo</strong> (envio de correios eletrónicos e newsletter) — política em brevo.com/legal/privacypolicy</li><li><strong>Google AdMob</strong> (publicidade apresentada apenas aos utilizadores da Versão Gratuita da App) — política em policies.google.com/privacy</li><li><strong>Meta Platforms Ireland</strong> (medição das campanhas do Románico Maps no Facebook e no Instagram: abertura da App, registo, fichas consultadas e adesão ao Premium). Apenas se o aceitar no aviso de privacidade e anúncios da App; pode retirá-lo a qualquer momento em «Cuenta › Privacidad y anuncios» (a App mostra este menu em espanhol) — política em facebook.com/privacy/policy</li></ul>
+<h2>Medição de campanhas no site</h2>
+<p>Se aceitar os cookies de medição de campanhas em romanicomaps.com, utilizamos o <strong>Google Ads</strong>, da Google Ireland Limited, e o <strong>píxel da Meta</strong>, da Meta Platforms Ireland Limited, para relacionar os cliques nos nossos anúncios com os cliques nos botões de descarga da aplicação. Esta medição não confirma, por si só, a instalação da aplicação. São tratados dados técnicos da ligação e do navegador, endereços de página e identificadores de clique e de cookies, juntamente com os eventos de clique nos botões de descarga. Também conservamos durante a sessão a referência da campanha para a incluir na ligação da loja. O fundamento jurídico é o seu consentimento, nos termos do artigo 6.º, n.º 1, alínea a), do RGPD. Pode recusar esta medição ou retirar o seu consentimento a qualquer momento em «Configurar cookies», sem perder o acesso ao site nem às ligações de descarga. A retirada não afeta a licitude do tratamento anterior nem elimina automaticamente os dados já enviados. Consulte o inventário e os prazos do armazenamento no navegador na nossa <a href="https://romanicomaps.com/pt/cookies.html">Política de cookies</a>, as informações da Google sobre <a href="https://policies.google.com/technologies/partner-sites">utilização de dados</a>, <a href="https://policies.google.com/technologies/retention">conservação</a> e <a href="https://policies.google.com/privacy/frameworks">transferências internacionais</a>, e as da Meta na sua <a href="https://www.facebook.com/privacy/policy">política de privacidade</a>.</p>
+<p>Os tipos de letra do site são servidos a partir do próprio domínio romanicomaps.com: o site não se liga ao Google Fonts.</p>
 <h2>Direitos dos utilizadores</h2>
 <p>Os utilizadores podem exercer os seus direitos de <strong>acesso, retificação, apagamento, limitação, portabilidade e oposição</strong> mediante pedido escrito para o correio eletrónico indicado acima.</p>
 <p>Em particular, qualquer utilizador pode solicitar a <strong>eliminação de todos os seus dados</strong> (incluindo os dados técnicos do dispositivo) enviando um correio eletrónico com o assunto "Supresión de datos".</p>
@@ -167,7 +177,7 @@ h1,h2,h3{font-weight:400;margin:0}
 <p>As imagens apresentadas pertencem aos respetivos autores e são utilizadas ao abrigo de <strong>licenças ou condições de utilização pública</strong>.</p>
 <p>Se alguma entidade ou autor considerar que existe violação de direitos, pode contactar-nos através do correio eletrónico indicado para solicitar a sua <strong>revisão ou remoção</strong>.</p>
 <hr>
-<p><em>Última atualização: março de 2026</em></p>
+<p><em>Última atualização: dezembro de 2026</em></p>
 </main>
 <footer class="pie"><div class="env">
   <nav aria-label="Idioma">
@@ -175,6 +185,7 @@ h1,h2,h3{font-weight:400;margin:0}
     <a href="privacidad.html" hreflang="es" lang="es">Versión en español</a>
   </nav>
   <nav aria-label="Informação legal">
+    <a href="pt/cookies.html">Cookies</a>
     <a href="pt/privacidad.html">Privacidade</a>
     <a href="pt/aviso-legal.html">Aviso legal</a>
     <a href="pt/agradecimientos.html">Agradecimentos</a>

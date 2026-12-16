@@ -38,3 +38,10 @@
   .relacionadas a:last-child{border-bottom:none}
 }
 @media(max-width:360px){.marca span{font-size:16px}.marca img{width:32px;height:32px}}
+
+/* R21-b: tablas de los textos legales (política de cookies). En móvil se desplazan en horizontal. */
+.tabla{overflow-x:auto;margin:1.2em 0}
+.tabla table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92em}
+.tabla th,.tabla td{border:1px solid rgba(35,29,21,.22);padding:.5em .6em;text-align:left;vertical-align:top}
+.tabla th{background:rgba(35,29,21,.06);font-weight:600}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}

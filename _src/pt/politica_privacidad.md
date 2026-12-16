@@ -53,7 +53,7 @@ Os dados técnicos anónimos (plataforma, idioma, província) são conservados e
 
 ## Comunicação e transferência de dados
 
-Não serão comunicados dados pessoais a terceiros, salvo **obrigação legal**.
+Não vendemos dados pessoais. Só são comunicados a terceiros por **obrigação legal** ou aos prestadores indicados a seguir, que os tratam para nos prestar o seu serviço ou, no caso da medição de campanhas, com o seu consentimento.
 A aplicação utiliza os seguintes serviços de terceiros, que podem tratar dados de acordo com as suas próprias políticas, sempre com as garantias do **RGPD**:
 
 - **Airtable** (armazenamento de dados de utilizadores, comentários e favoritos) — política em airtable.com/privacy
@@ -64,6 +64,12 @@ A aplicação utiliza os seguintes serviços de terceiros, que podem tratar dado
 - **Brevo** (envio de correios eletrónicos e newsletter) — política em brevo.com/legal/privacypolicy
 - **Google AdMob** (publicidade apresentada apenas aos utilizadores da Versão Gratuita da App) — política em policies.google.com/privacy
 - **Meta Platforms Ireland** (medição das campanhas do Románico Maps no Facebook e no Instagram: abertura da App, registo, fichas consultadas e adesão ao Premium). Apenas se o aceitar no aviso de privacidade e anúncios da App; pode retirá-lo a qualquer momento em «Cuenta › Privacidad y anuncios» (a App mostra este menu em espanhol) — política em facebook.com/privacy/policy
+
+## Medição de campanhas no site
+
+Se aceitar os cookies de medição de campanhas em romanicomaps.com, utilizamos o **Google Ads**, da Google Ireland Limited, e o **píxel da Meta**, da Meta Platforms Ireland Limited, para relacionar os cliques nos nossos anúncios com os cliques nos botões de descarga da aplicação. Esta medição não confirma, por si só, a instalação da aplicação. São tratados dados técnicos da ligação e do navegador, endereços de página e identificadores de clique e de cookies, juntamente com os eventos de clique nos botões de descarga. Também conservamos durante a sessão a referência da campanha para a incluir na ligação da loja. O fundamento jurídico é o seu consentimento, nos termos do artigo 6.º, n.º 1, alínea a), do RGPD. Pode recusar esta medição ou retirar o seu consentimento a qualquer momento em «Configurar cookies», sem perder o acesso ao site nem às ligações de descarga. A retirada não afeta a licitude do tratamento anterior nem elimina automaticamente os dados já enviados. Consulte o inventário e os prazos do armazenamento no navegador na nossa [Política de cookies](https://romanicomaps.com/pt/cookies.html), as informações da Google sobre [utilização de dados](https://policies.google.com/technologies/partner-sites), [conservação](https://policies.google.com/technologies/retention) e [transferências internacionais](https://policies.google.com/privacy/frameworks), e as da Meta na sua [política de privacidade](https://www.facebook.com/privacy/policy).
+
+Os tipos de letra do site são servidos a partir do próprio domínio romanicomaps.com: o site não se liga ao Google Fonts.
 
 ## Direitos dos utilizadores
 
@@ -84,4 +90,4 @@ As imagens apresentadas pertencem aos respetivos autores e são utilizadas ao ab
 Se alguma entidade ou autor considerar que existe violação de direitos, pode contactar-nos através do correio eletrónico indicado para solicitar a sua **revisão ou remoção**.
 
 ---
-*Última atualização: março de 2026*
+*Última atualização: dezembro de 2026*
