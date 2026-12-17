@@ -91,8 +91,8 @@ FAQ = [
 PAGINAS = {
     "index.html": dict(
         titulo="Románico Maps | Mapa del románico en España",
-        descripcion=(f"{CIFRA[0].upper() + CIFRA[1:]} iglesias, ermitas y monasterios románicos geolocalizados, con su datación, "
-                     "historia y estado de conservación. Gratis en iPhone y Android."),
+        descripcion=(f"{CIFRA[0].upper() + CIFRA[1:]} iglesias y monasterios románicos geolocalizados y el Camino de Santiago "
+                     "en el mapa, con datación, historia y estado. Gratis en iPhone y Android."),
         og_tipo="website", prioridad="1.0", frecuencia="monthly", alternos="portada"),
     # CMO-PT2: portada en portugués (pt-PT). Contenido en _src/paginas/pt-index.html; la genera pagina_pt().
     "pt/index.html": dict(

@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Románico Maps | Mapa del románico en España</title>
-<meta name="description" content="Casi 7.000 iglesias, ermitas y monasterios románicos geolocalizados, con su datación, historia y estado de conservación. Gratis en iPhone y Android.">
+<meta name="description" content="Casi 7.000 iglesias y monasterios románicos geolocalizados y el Camino de Santiago en el mapa, con datación, historia y estado. Gratis en iPhone y Android.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://romanicomaps.com/">
 <link rel="alternate" hreflang="es" href="https://romanicomaps.com/">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="logo_romanico_maps.png">
 <meta property="og:site_name" content="Románico Maps">
 <meta property="og:title" content="Románico Maps | Mapa del románico en España">
-<meta property="og:description" content="Casi 7.000 iglesias, ermitas y monasterios románicos geolocalizados, con su datación, historia y estado de conservación. Gratis en iPhone y Android.">
+<meta property="og:description" content="Casi 7.000 iglesias y monasterios románicos geolocalizados y el Camino de Santiago en el mapa, con datación, historia y estado. Gratis en iPhone y Android.">
 <meta property="og:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Románico Maps | Mapa del románico en España">
-<meta name="twitter:description" content="Casi 7.000 iglesias, ermitas y monasterios románicos geolocalizados, con su datación, historia y estado de conservación. Gratis en iPhone y Android.">
+<meta name="twitter:description" content="Casi 7.000 iglesias y monasterios románicos geolocalizados y el Camino de Santiago en el mapa, con datación, historia y estado. Gratis en iPhone y Android.">
 <meta name="twitter:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">
 <meta name="apple-itunes-app" content="app-id=6759716898">
 <link rel="preload" as="image" href="img/beato-silos-dragon.webp">
@@ -397,6 +397,25 @@ section[id]{scroll-margin-top:76px}
 @media (max-width:600px){.promo{padding:40px 0}.promo__pasos{margin:22px auto}}
 .titular .tambem-pt{margin:6px 0 16px;font-size:clamp(16px,1.6vw,19px);letter-spacing:.01em}
 .tambem-pt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* R26 · Camino de Santiago (17-dic-2026) */
+.camino{padding:64px 0;background:var(--pergamino-claro);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);scroll-margin-top:80px}
+.camino__env{display:flex;align-items:center;gap:56px;justify-content:center}
+.camino__texto{flex:1 1 520px;max-width:620px}
+.camino h2{font-size:clamp(34px,4.4vw,54px);line-height:1.06;margin:14px 0 0}
+.camino h2 em{color:var(--almagre)}
+.camino__entrada{font-size:20px;line-height:1.55;margin:22px 0 26px}
+.camino__fichas{margin-top:22px;font-size:17px;font-style:italic;color:var(--tinta-2)}
+.camino__fichas a{color:var(--almagre)}
+.camino__captura{flex:0 0 280px;margin:0;text-align:center}
+.camino__captura img{display:block;width:100%;height:auto;border-radius:26px;border:8px solid var(--tinta);box-shadow:0 18px 40px rgba(40,25,10,.22)}
+.camino__captura figcaption{font-size:12px;color:var(--tinta-2);margin-top:10px}
+@media (max-width:760px){
+  .camino{padding:48px 0}
+  .camino__env{flex-direction:column;gap:32px}
+  .camino__entrada{font-size:18px}
+  .camino__captura{flex:none;width:min(240px,64vw)}
+}
 </style></head>
 <body>
 <header class="cabecera">
@@ -431,6 +450,7 @@ section[id]{scroll-margin-top:76px}
       <p class="lema">La guía visual definitiva de las iglesias románicas de la Península Ibérica</p>
       <h1>Mil años te esperan<br><em>a la vuelta de la carretera.</em></h1>
       <p class="tambem-pt" lang="pt-PT"><a href="pt/" hreflang="pt-PT">🇵🇹 Também em português: igrejas românicas de Portugal →</a></p>
+      <p class="tambem-pt"><a href="#camino-de-santiago">Novedad: el Camino de Santiago, en tu mapa ↓</a></p>
       <p class="entradilla">Casi 7.000 iglesias, ermitas y monasterios románicos en un mapa de bolsillo. Con su datación, su historia, su estado de conservación, sus restos románicos… y el camino hasta su puerta.</p>
       <div class="marco-tiendas">
         <a class="insignia" href="https://apps.apple.com/app/id6759716898?ct=web"><img src="img/tiendas/app-store-es.svg" alt="Descárgalo en el App Store" width="144" height="48"></a>
@@ -439,6 +459,26 @@ section[id]{scroll-margin-top:76px}
     </div>
   </div>
   <p class="credito">Beato de Silos, c. 1100 · La mujer y el dragón, f. 147v–148 · British Library, Add MS 11695</p>
+</section>
+<!-- R26 (17-dic-2026, Antonio): bloque del Camino de Santiago, justo debajo del primer bloque.
+     Destino de los anuncios de Google Ads y Meta del Camino de Santiago. Siempre «Camino de Santiago», en singular. -->
+<section id="camino-de-santiago" class="camino" aria-labelledby="camino-titulo">
+  <div class="wrap camino__env">
+    <div class="camino__texto">
+      <p class="rubrica">Novedad</p>
+      <h2 id="camino-titulo">El Camino de Santiago, <em>en tu mapa</em></h2>
+      <p class="camino__entrada">El Camino de Santiago, ahora en el mapa de Románico Maps. Enciéndelo con el botón de la vieira, toca un tramo para ver la etapa y sus kilómetros, y descubre las iglesias románicas que salen a tu paso: más de 1.000 a menos de un kilómetro del Camino de Santiago.</p>
+      <div class="marco-tiendas">
+        <a class="insignia" href="https://apps.apple.com/app/id6759716898?ct=web"><img src="img/tiendas/app-store-es.svg" alt="Descárgalo en el App Store" width="144" height="48"></a>
+        <a class="insignia" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;referrer=utm_source%3Dweb%26utm_medium%3Dboton"><img src="img/tiendas/google-play-es.png" alt="Disponible en Google Play" width="162" height="48"></a>
+      </div>
+      <p class="camino__fichas">En el Camino Francés, por ejemplo: <a href="i/4900/navarra-muruzabal-ermita-de-santa-maria-de-eunate/">Santa María de Eunate</a> · <a href="i/4925/navarra-puente-la-reina-gares-iglesia-de-santiago/">Santiago de Puente la Reina</a></p>
+    </div>
+    <figure class="camino__captura">
+      <img src="img/camino/mapa-vieira-camino-de-santiago.webp" alt="La app Románico Maps con el Camino de Santiago encendido sobre el mapa del norte de España y el botón de la vieira" width="540" height="1062" loading="lazy">
+      <figcaption>Trazado del Camino de Santiago © IGN-CNIG / FEAACS (CC BY 4.0)</figcaption>
+    </figure>
+  </div>
 </section>
 
 
