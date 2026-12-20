@@ -17,11 +17,16 @@
   var VERSION = '2026-12-16';           // cambia si cambian finalidades o proveedores: se vuelve a preguntar
   var DOCE_MESES = 365 * 24 * 3600 * 1000;
   var CLAVE = 'rm_cookies', ORIGEN = 'rm_origen';
-  var PT = (document.documentElement.lang || '').toLowerCase().indexOf('pt') === 0;
+  var LANG = (document.documentElement.lang || '').toLowerCase();
+  var PT = LANG.indexOf('pt') === 0, EN = LANG.indexOf('en') === 0;   // ES · PT · EN (20-dic-2026)
   var T = PT ? {
-    texto: 'Com o seu consentimento, utilizamos cookies para medir que campanhas da Google e da Meta trazem descargas da aplicação. Se recusar, o site e as descargas funcionam igual.',
+    texto: 'Com o seu consentimento, utilizamos cookies para medir que campanhas da Google e da Meta trazem descarregamentos da aplicação. Se recusar, o site e os descarregamentos funcionam igual.',
     aceptar: 'Aceitar', rechazar: 'Recusar', politica: 'Política de cookies', configurar: 'Configurar cookies',
     estadoSi: 'Escolha atual: aceite.', estadoNo: 'Escolha atual: recusada.', url: '/pt/cookies.html'
+  } : EN ? {
+    texto: 'With your consent, we use cookies to measure which Google and Meta campaigns bring app downloads. If you reject them, the website and downloads work just the same.',
+    aceptar: 'Accept', rechazar: 'Reject', politica: 'Cookie policy', configurar: 'Cookie settings',
+    estadoSi: 'Current choice: accepted.', estadoNo: 'Current choice: rejected.', url: '/en/cookies.html'
   } : {
     texto: 'Si nos das permiso, usamos cookies para medir qué campañas de Google y Meta traen descargas de la app. Si las rechazas, la web y las descargas funcionan igual.',
     aceptar: 'Aceptar', rechazar: 'Rechazar', politica: 'Política de cookies', configurar: 'Configurar cookies',

@@ -96,8 +96,15 @@ class TestSitio(unittest.TestCase):
             doc = self.salida[archivo]
             self.assertIn(f'<link rel="canonical" href="https://romanicomaps.com/{archivo}">', doc)
             self.assertIn('"@type": "WebPage"', doc)
-            self.assertIn("img/tiendas/app-store-es.svg", doc)
-        self.assertEqual(len(MOD.TEMATICAS), 4)
+            if MOD.PAGINAS[archivo].get("idioma", "es") == "es":
+                self.assertIn("img/tiendas/app-store-es.svg", doc)
+            else:   # /pt/ y /en/: botones de tienda en texto (las insignias oficiales están en español)
+                self.assertIn('class="insignia-texto"', doc)
+        self.assertEqual(len(MOD.TEMATICAS), 12)   # 4 temáticas × 3 idiomas (20-dic-2026)
+
+    def test_portadas_pt_en_misma_estructura_que_la_espanola(self):
+        roto = dict(self.salida, **{"en/index.html": self.salida["en/index.html"].replace("<h3>", "<p>", 1)})
+        self.assertTrue(any("misma estructura" in e for e in MOD.comprobar(roto)))
 
     def test_detecta_estilo_antiguo(self):
         roto = dict(self.salida, **{"privacidad.html": self.salida["privacidad.html"].replace("--pergamino", "--piedra-2")})

@@ -83,3 +83,18 @@ fichas trabaja sobre `main`.
   enlaces a las dos tiendas; ninguna marca `{{…}}` sin rellenar.
 - `sitemap.xml` con todas las páginas y `robots.txt` con los dos sitemaps y
   sin `Disallow`.
+
+## Web multilingüe (ES · PT · EN) — 20-dic-2026
+
+Decisión de Antonio: «la página debe ser multilenguaje, y deben ser exactas en los 3 idiomas».
+
+- Español en la raíz; portugués de Portugal en `/pt/` e inglés en `/en/`, **con los mismos nombres de fichero**
+  (`pt/privacidad.html`, `en/rutas-romanicas.html`…). Todas enlazadas entre sí con `hreflang` (grupos de `ALTERNOS`).
+- Portada: `_src/portada.html` (ES), `_src/portada.pt.html` y `_src/portada.en.html`. FAQ en `FAQ`, `FAQ_PT` y `FAQ_EN`.
+- Temáticas: `_src/paginas/*.html` (ES), `_src/paginas/pt/` y `_src/paginas/en/`; su SEO en `TRAD_TEMATICAS`.
+- Legales: `_src/*.md` (ES), `_src/pt/` y `_src/en/`; el SEO en inglés en `LEGALES_EN_SEO`. Prevalece la española.
+- Textos comunes de cabecera y pie por idioma: `UI`. Aviso de cookies: `consentimiento.js` (según `<html lang>`).
+- **Si cambia un texto en español, se cambia en los tres.** El generador se niega a escribir si la portada en
+  portugués o en inglés no tiene la misma estructura que la española (secciones, títulos, listas, imágenes, enlaces).
+- `/pt/` y `/en/` llevan botones de tienda en texto (`_src/insignias-texto.css`): las insignias oficiales del
+  repositorio están en español. Campañas: `web_portugal*` / `portugal` y `web_en*` / `english` (`enlaces_tienda`).

@@ -7,6 +7,7 @@
 <link rel="canonical" href="https://romanicomaps.com/cookies.html">
 <link rel="alternate" hreflang="es" href="https://romanicomaps.com/cookies.html">
 <link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/cookies.html">
+<link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/cookies.html">
 <link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/cookies.html">
 <meta name="theme-color" content="#F1EADB">
 <link rel="icon" href="logo_romanico_maps.png">
@@ -118,16 +119,24 @@ h1,h2,h3{font-weight:400;margin:0}
 .tabla th,.tabla td{border:1px solid rgba(35,29,21,.22);padding:.5em .6em;text-align:left;vertical-align:top}
 .tabla th{background:rgba(35,29,21,.06);font-weight:600}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
-/* Selector de idioma ES | PT (portada /pt/ y páginas legales con versión portuguesa, L8). */
+/* Selector de idioma ES · PT · EN (páginas interiores con versiones en otros idiomas: legales y temáticas). */
 .idiomas{display:flex;align-items:center;gap:4px;font-family:"Marcellus SC",serif;letter-spacing:.12em;font-size:15px}
 .idiomas a{padding:6px 8px;color:var(--tinta-2);text-decoration:none}
 .idiomas a:hover{color:var(--almagre)}
 .idiomas span{padding:6px 10px;background:var(--tinta);color:var(--pergamino-claro)}
+/* En móvil caben logo, selector y botón: selector más compacto y, por debajo de 480 px, solo el logo. */
+@media (max-width:560px){
+  .barra{gap:8px}
+  .idiomas{font-size:13px;letter-spacing:.06em;gap:0}
+  .idiomas a{padding:6px 5px}
+  .idiomas span{padding:5px 7px}
+}
+@media (max-width:480px){.barra:has(.idiomas) .marca span{display:none}}
 </style></head>
 <body>
 <header class="cabecera"><div class="env barra">
   <a class="marca" href="./"><img src="logo_romanico_maps.png" alt="" width="38" height="38"><span>Románico Maps</span></a>
-  <nav class="idiomas" aria-label="Idioma"><span aria-current="page">ES</span><a href="pt/cookies.html" hreflang="pt-PT" lang="pt-PT">PT</a></nav>
+  <nav class="idiomas" aria-label="Idioma"><span aria-current="page">ES</span><a href="pt/cookies.html" hreflang="pt-PT" lang="pt-PT">PT</a><a href="en/cookies.html" hreflang="en" lang="en">EN</a></nav>
   <a class="btn btn--almagre" href="./#descargar">Descargar</a>
 </div></header>
 <main class="env doc">
@@ -141,7 +150,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
 <p><strong>GATE2K MANAGEMENT SOLUTIONS S.L.N.E.</strong></p>
 <p>CIF: ESB85649077</p>
 <p>C/ Lanzarote 15, 28231 Las Rozas de Madrid, Madrid, España.</p>
-<p>Contacto: <a href="mailto:<a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a>">soporte@romanicomaps.com</a>.</p>
+<p>Contacto: <a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a>.</p>
 <h2>Qué son las cookies y las tecnologías similares</h2>
 <p>Las cookies son pequeños archivos que una web guarda en tu navegador y puede consultar después. El almacenamiento local y el almacenamiento de sesión permiten también guardar información en tu dispositivo. En esta política explicamos el uso de estas tecnologías conjuntamente.</p>
 <p>Utilizamos almacenamiento técnico para recordar tu elección sobre las cookies. Además, si lo aceptas, utilizamos cookies y almacenamiento de sesión para medir el resultado de nuestras campañas publicitarias. Puedes rechazarlos y seguir utilizando la web y sus enlaces de descarga.</p>
@@ -174,7 +183,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
 <ul><li><a href="https://support.google.com/chrome/answer/95647">Chrome</a>.</li><li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac">Safari</a>.</li><li><a href="https://support.mozilla.org/es/kb/Borrar%20cookies">Firefox</a>.</li><li><a href="https://support.microsoft.com/es-es/microsoft-edge">Edge</a>.</li></ul>
 <h2>Más información</h2>
 <p>La base jurídica de la medición de campañas mediante las tecnologías opcionales descritas es tu consentimiento. Para ampliar la información sobre el tratamiento de datos personales, conocer tus derechos o presentar una reclamación, consulta nuestra <a href="https://romanicomaps.com/privacidad.html">Política de privacidad</a>.</p>
-<p>Puedes contactar con nosotros en <a href="mailto:<a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a>">soporte@romanicomaps.com</a>.</p>
+<p>Puedes contactar con nosotros en <a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a>.</p>
 </main>
 <footer class="pie"><div class="env">
   <nav aria-label="El románico">

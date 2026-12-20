@@ -5,6 +5,10 @@
 <meta name="description" content="Encuentra iglesias románicas en España con ubicación, fotografías, datos históricos y filtros para preparar visitas culturales.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://romanicomaps.com/iglesias-romanicas.html">
+<link rel="alternate" hreflang="es" href="https://romanicomaps.com/iglesias-romanicas.html">
+<link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/iglesias-romanicas.html">
+<link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/iglesias-romanicas.html">
+<link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/iglesias-romanicas.html">
 <meta name="theme-color" content="#F1EADB">
 <link rel="icon" href="logo_romanico_maps.png">
 <link rel="apple-touch-icon" href="logo_romanico_maps.png">
@@ -118,10 +122,24 @@ h1,h2,h3{font-weight:400;margin:0}
 .tabla th,.tabla td{border:1px solid rgba(35,29,21,.22);padding:.5em .6em;text-align:left;vertical-align:top}
 .tabla th{background:rgba(35,29,21,.06);font-weight:600}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
+/* Selector de idioma ES · PT · EN (páginas interiores con versiones en otros idiomas: legales y temáticas). */
+.idiomas{display:flex;align-items:center;gap:4px;font-family:"Marcellus SC",serif;letter-spacing:.12em;font-size:15px}
+.idiomas a{padding:6px 8px;color:var(--tinta-2);text-decoration:none}
+.idiomas a:hover{color:var(--almagre)}
+.idiomas span{padding:6px 10px;background:var(--tinta);color:var(--pergamino-claro)}
+/* En móvil caben logo, selector y botón: selector más compacto y, por debajo de 480 px, solo el logo. */
+@media (max-width:560px){
+  .barra{gap:8px}
+  .idiomas{font-size:13px;letter-spacing:.06em;gap:0}
+  .idiomas a{padding:6px 5px}
+  .idiomas span{padding:5px 7px}
+}
+@media (max-width:480px){.barra:has(.idiomas) .marca span{display:none}}
 </style></head>
 <body>
 <header class="cabecera"><div class="env barra">
   <a class="marca" href="./"><img src="logo_romanico_maps.png" alt="" width="38" height="38"><span>Románico Maps</span></a>
+  <nav class="idiomas" aria-label="Idioma"><span aria-current="page">ES</span><a href="pt/iglesias-romanicas.html" hreflang="pt-PT" lang="pt-PT">PT</a><a href="en/iglesias-romanicas.html" hreflang="en" lang="en">EN</a></nav>
   <a class="btn btn--almagre" href="./#descargar">Descargar</a>
 </div></header>
 <main class="env doc">

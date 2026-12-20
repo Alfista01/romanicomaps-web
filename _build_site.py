@@ -25,6 +25,8 @@ import pathlib
 import re
 import sys
 
+from urllib.parse import quote
+
 import qrcode
 
 RAIZ = pathlib.Path(__file__).resolve().parent
@@ -95,6 +97,101 @@ FAQ = [
      "localidad, o deja un comentario en su ficha indicando el error. Revisamos todos."),
 ]
 
+# --- Idiomas (Antonio, 20-dic-2026: «la página debe ser multilenguaje, y deben ser exactas en los 3 idiomas») ---
+# Español en la raíz; portugués de Portugal en /pt/ e inglés en /en/, con los mismos nombres de fichero.
+# Cada texto en portugués o en inglés es traducción exacta del español: si cambia uno, se cambian los tres.
+IDIOMAS = ("es", "pt-PT", "en")
+PREFIJO = {"es": "", "pt-PT": "pt/", "en": "en/"}
+CORTO = {"es": "ES", "pt-PT": "PT", "en": "EN"}
+CIFRAS = {"es": CIFRA, "pt-PT": "quase 7.000", "en": "almost 7,000"}
+PRECIOS = {"es": (PRECIO_PRIMER_ANIO, PRECIO_RENOVACION), "pt-PT": ("0,99 €", "2,99 €"), "en": ("€0.99", "€2.99")}
+UI = {
+    "es": dict(inicio="./", descargar="Descargar", ancla="descargar", idioma="Idioma", tem="El románico",
+               portada="Portada", legal="Información legal", qr="Código QR de descarga",
+               cta_h2="Ver en <em>Románico Maps</em>",
+               cta_p=f"Mapa, fotografías y ficha completa de {CIFRA} iglesias románicas de la Península.",
+               relacionadas="Más sobre el románico"),
+    "pt-PT": dict(inicio="pt/", descargar="Descarregar", ancla="descarregar", idioma="Idioma", tem="O românico",
+                  portada="Início", legal="Informação legal", qr="Código QR de descarregamento",
+                  cta_h2="Ver no <em>Románico Maps</em>",
+                  cta_p="Mapa, fotografias e ficha completa de quase 7.000 igrejas românicas da Península.",
+                  relacionadas="Mais sobre o românico"),
+    "en": dict(inicio="en/", descargar="Download", ancla="download", idioma="Language", tem="Romanesque",
+               portada="Home", legal="Legal information", qr="Download QR code",
+               cta_h2="See it in <em>Románico Maps</em>",
+               cta_p="Map, photographs and full church pages for almost 7,000 Romanesque churches across the Peninsula.",
+               relacionadas="More on the Romanesque"),
+}
+
+FAQ_PT = [
+    ("O que é o Románico Maps?",
+     "O Románico Maps é uma aplicação para iPhone e Android que reúne num mapa quase 7.000 igrejas, "
+     "ermidas e mosteiros românicos geolocalizados, com a sua datação, a sua história, o seu estado de "
+     "conservação e os seus vestígios românicos, e o Caminho de Santiago, com as suas etapas e quilómetros."),
+    ("Preciso de me registar para usar a aplicação?",
+     "Não. O mapa, a pesquisa e a navegação funcionam sem conta. O registo gratuito acrescenta "
+     "favoritas, avaliações e comentários."),
+    ("O que inclui a subscrição Premium e quanto custa?",
+     "O Premium retira os anúncios e dá-lhe um mapa mais amplo, filtragem avançada, fichas académicas e a "
+     "galeria fotográfica completa, incluindo as suas próprias fotografias nos comentários. Além disso, ajuda a "
+     f"expandir a comunidade. Custa {PRECIOS['pt-PT'][0]} no primeiro ano e, depois, "
+     f"{PRECIOS['pt-PT'][1]} por ano. Gere-se a partir da loja do seu dispositivo."),
+    ("Posso usar o Románico Maps para preparar rotas românicas?",
+     "Sim. Pode marcar como favoritas as igrejas que quer ver e filtrar o mapa só com elas, e ativar "
+     "o Caminho de Santiago com o botão da vieira para ver as suas etapas e as igrejas românicas que ficam "
+     "junto a elas. Ao escolher uma igreja, a aplicação passa a sua localização para a sua aplicação de "
+     "navegação. Mais tarde poderá criar as suas próprias rotas românicas e seguir rotas recomendadas."),
+    ("Como vejo o Caminho de Santiago no mapa?",
+     "Toque no botão da vieira, à direita do mapa. Aparece o traçado do Caminho de Santiago, cada rota "
+     "de uma cor. Toque num troço para ver a rota, a etapa e os seus quilómetros. Volte a tocar na vieira para "
+     "o ocultar."),
+    ("Que rotas do Caminho de Santiago inclui?",
+     "As 62 rotas do traçado oficial do IGN-CNIG e da Federação de Associações de Amigos do Caminho de "
+     "Santiago em Espanha e Portugal: o Caminho Francês, o do Norte, o Primitivo, o Português, a Via da "
+     "Prata e muitas mais, com as suas 880 etapas."),
+    ("Que tipo de património inclui a aplicação?",
+     "Principalmente igrejas, ermidas, mosteiros, colegiadas e catedrais românicas, além de "
+     "templos pré-românicos, cada um com a sua ficha e a sua localização."),
+    ("Vi um dado incorreto numa igreja",
+     f"Obrigado por nos ajudar a melhorar o catálogo. Escreva-nos para {EMAIL} com o nome da igreja e a sua "
+     "localidade, ou deixe um comentário na sua ficha a indicar o erro. Revemos todos."),
+]
+
+FAQ_EN = [
+    ("What is Románico Maps?",
+     "Románico Maps is an app for iPhone and Android that brings together on one map almost 7,000 geolocated "
+     "Romanesque churches, hermitages and monasteries, with their dating, their history, their state of "
+     "conservation and their Romanesque remains, and the Camino de Santiago, with its stages and kilometres."),
+    ("Do I need to register to use the app?",
+     "No. The map, search and navigation work without an account. Free registration adds "
+     "favourites, ratings and comments."),
+    ("What does the Premium subscription include and how much does it cost?",
+     "Premium removes the ads and gives you a wider map, advanced filtering, academic church pages and the "
+     "full photo gallery, including your own photos in comments. It also helps the community grow. "
+     f"It costs {PRECIOS['en'][0]} for the first year and then {PRECIOS['en'][1]} a year. "
+     "It is managed from your device's store."),
+    ("Can I use Románico Maps to plan Romanesque routes?",
+     "Yes. You can mark the churches you want to see as favourites and filter the map to show only those, and "
+     "turn on the Camino de Santiago with the scallop-shell button to see its stages and the Romanesque churches "
+     "beside them. When you choose a church, the app passes its location to your navigation app. Later on "
+     "you will be able to create your own Romanesque routes and follow recommended routes."),
+    ("How do I see the Camino de Santiago on the map?",
+     "Tap the scallop-shell button on the right of the map. The Camino de Santiago appears, each route "
+     "in its own colour. Tap a section to see the route, the stage and its kilometres. Tap the shell again "
+     "to hide it."),
+    ("Which routes of the Camino de Santiago are included?",
+     "The 62 routes of the official route map by IGN-CNIG and the Federation of Associations of Friends of the "
+     "Camino de Santiago in Spain and Portugal: the French Way, the Northern Way, the Primitive Way, the "
+     "Portuguese Way, the Vía de la Plata and many more, with their 880 stages."),
+    ("What kind of heritage does the app include?",
+     "Mainly Romanesque churches, hermitages, monasteries, collegiate churches and cathedrals, as well as "
+     "pre-Romanesque churches, each with its own page and location."),
+    ("I've spotted incorrect information about a church",
+     f"Thank you for helping us improve the catalogue. Email us at {EMAIL} with the church's name and town, "
+     "or leave a comment on its page pointing out the error. We review them all."),
+]
+FAQS = {"es": FAQ, "pt-PT": FAQ_PT, "en": FAQ_EN}
+
 # Paginas que genera este script. La clave es el fichero; el resto, su SEO.
 PAGINAS = {
     "index.html": dict(
@@ -102,17 +199,16 @@ PAGINAS = {
         descripcion=(f"{CIFRA[0].upper() + CIFRA[1:]} iglesias y monasterios románicos geolocalizados y el Camino de Santiago "
                      "en el mapa, con datación, historia y estado. Gratis en iPhone y Android."),
         og_tipo="website", prioridad="1.0", frecuencia="monthly", alternos="portada"),
-    # CMO-PT2: portada en portugués (pt-PT). Contenido en _src/paginas/pt-index.html; la genera pagina_pt().
+    # Portadas en portugués y en inglés: traducción exacta de la española (_src/portada.pt.html y .en.html).
     "pt/index.html": dict(
-        titulo="Románico Maps · Igrejas românicas de Portugal e Espanha", nombre="Románico Maps em português",
-        descripcion=("Quase 7.000 igrejas românicas de Espanha e 184 de Portugal num só mapa, com ficha, "
-                     "fotografias e como lá chegar. Aplicação gratuita para iPhone e Android."),
+        titulo="Románico Maps | Mapa do românico e do Caminho de Santiago",
+        descripcion=("Quase 7.000 igrejas e mosteiros românicos geolocalizados e o Caminho de Santiago no mapa, "
+                     "com datação, história e estado. Grátis no iPhone e Android."),
         idioma="pt-PT", og_tipo="website", prioridad="0.9", frecuencia="monthly", alternos="portada"),
-    # R27-b: portada en inglés. Contenido en _src/paginas/en-index.html; la genera pagina_en().
     "en/index.html": dict(
-        titulo="Románico Maps · The Camino de Santiago and Romanesque Spain & Portugal", nombre="Románico Maps in English",
-        descripcion=("The Camino de Santiago and more than 7,000 Romanesque churches across Spain and Portugal on one "
-                     "map, with stages and history. Free for iPhone and Android."),
+        titulo="Románico Maps | Map of the Romanesque and the Camino de Santiago",
+        descripcion=("Almost 7,000 geolocated Romanesque churches and monasteries and the Camino de Santiago on the "
+                     "map, with dating, history and condition. Free on iPhone and Android."),
         idioma="en", og_tipo="website", prioridad="0.9", frecuencia="monthly", alternos="portada"),
     # Tematicas: contenido en _src/paginas/<fichero>; aqui solo su SEO.
     "mapa-romanico-espana.html": dict(
@@ -167,7 +263,7 @@ PAGINAS = {
         og_tipo="article", prioridad="0.3", frecuencia="yearly", fuente="pt/politica_cookies.md",
         cabecera="Cookies", alternos="legal:cookies.html"),
     # L8: legales en portugués (pt-PT), traducción literal de las españolas. Fuentes en _src/pt/;
-    # las genera documento_pt(). Mismo nombre de fichero bajo /pt/; las URL en español no cambian.
+    # las genera pagina_interior(). Mismo nombre de fichero bajo /pt/; las URL en español no cambian.
     "pt/privacidad.html": dict(
         titulo="Política de privacidade · Románico Maps", idioma="pt-PT",
         descripcion=("Política de privacidade da aplicação e do site Románico Maps: que dados são tratados, "
@@ -193,10 +289,67 @@ PAGINAS = {
         cabecera="Condições de utilização", alternos="legal:condiciones-uso.html"),
 }
 
+# Temáticas y legales en /pt/ y /en/ (20-dic-2026): mismo nombre de fichero que las españolas.
+# Contenido en _src/paginas/<pt|en>/ (temáticas) y _src/<pt|en>/ (legales); aquí solo su SEO.
+TRAD_TEMATICAS = {
+    "mapa-romanico-espana.html": {
+        "pt-PT": ("Mapa do românico em Espanha | Románico Maps", "Mapa do românico em Espanha", "Mapa do românico",
+                  "Explore um mapa interativo do românico em Espanha com igrejas, ermidas, mosteiros e catedrais geolocalizados."),
+        "en": ("Map of Romanesque Spain | Románico Maps", "Map of Romanesque Spain", "Romanesque map",
+               "Explore an interactive map of Romanesque Spain with geolocated churches, hermitages, monasteries and cathedrals.")},
+    "iglesias-romanicas.html": {
+        "pt-PT": ("Igrejas românicas em Espanha | Románico Maps", "Igrejas românicas em Espanha", "Igrejas românicas",
+                  "Encontre igrejas românicas em Espanha com localização, fotografias, dados históricos e filtros para preparar visitas culturais."),
+        "en": ("Romanesque churches in Spain | Románico Maps", "Romanesque churches in Spain", "Romanesque churches",
+               "Find Romanesque churches in Spain with their location, photographs, history and filters to plan cultural visits.")},
+    "rutas-romanicas.html": {
+        "pt-PT": ("Rotas românicas por Espanha | Románico Maps", "Rotas românicas por Espanha", "Rotas românicas",
+                  "Prepare as suas rotas românicas: localize igrejas, ermidas e mosteiros no mapa, guarde-os como favoritos e leve-os selecionados de casa."),
+        "en": ("Romanesque routes across Spain | Románico Maps", "Romanesque routes across Spain", "Romanesque routes",
+               "Plan your Romanesque routes: find churches, hermitages and monasteries on the map, save them as favourites and take them with you from home.")},
+    "monasterios-romanicos.html": {
+        "pt-PT": ("Mosteiros românicos em Espanha | Románico Maps", "Mosteiros românicos em Espanha", "Mosteiros românicos",
+                  "Descubra mosteiros românicos em Espanha e outros locais medievais com o Románico Maps, um guia geolocalizado do património românico."),
+        "en": ("Romanesque monasteries in Spain | Románico Maps", "Romanesque monasteries in Spain", "Romanesque monasteries",
+               "Discover Romanesque monasteries in Spain and other medieval sites with Románico Maps, a geolocated guide to Romanesque heritage.")},
+}
+for _a, _trad in TRAD_TEMATICAS.items():
+    PAGINAS[_a]["alternos"] = f"tem:{_a}"
+    for _i, (_t, _n, _e, _d) in _trad.items():
+        PAGINAS[PREFIJO[_i] + _a] = dict(titulo=_t, nombre=_n, etiqueta=_e, descripcion=_d, idioma=_i,
+                                         cuerpo=f"paginas/{PREFIJO[_i]}{_a}", og_tipo="article", prioridad="0.7",
+                                         frecuencia="monthly", alternos=f"tem:{_a}")
+
+LEGALES_EN_SEO = {
+    "privacidad.html": ("Privacy policy · Románico Maps", "Privacy",
+                        "Privacy policy for the Románico Maps app and website: which data are processed, why and how to exercise your rights.",
+                        "politica_privacidad.md"),
+    "aviso-legal.html": ("Legal notice · Románico Maps", "Legal notice",
+                         "Legal notice for Románico Maps: owner of the website and the app, conditions of access and intellectual property.",
+                         "aviso_legal.md"),
+    "agradecimientos.html": ("Credits and sources · Románico Maps", "Credits",
+                             "Sources and credits of Románico Maps, a project devoted to spreading knowledge of Romanesque art and heritage.",
+                             "agradecimientos.md"),
+    "condiciones-uso.html": ("Terms of use · Románico Maps", "Terms of use",
+                             "Terms of use for Románico Maps and for its Premium subscription.", "condiciones_uso.md"),
+    "cookies.html": ("Cookie policy · Románico Maps", "Cookies",
+                     "Which cookies romanicomaps.com uses, what they are for and how to accept, reject or withdraw your consent.",
+                     "politica_cookies.md"),
+}
+for _a, (_t, _c, _d, _f) in LEGALES_EN_SEO.items():
+    PAGINAS[f"en/{_a}"] = dict(titulo=_t, descripcion=_d, idioma="en", og_tipo="article", prioridad="0.3",
+                               frecuencia="yearly", fuente=f"en/{_f}", cabecera=_c, alternos=f"legal:{_a}")
+
 # Paginas tematicas (generadas desde _src/paginas/, con bloque de descarga y enlaces cruzados).
 TEMATICAS = [a for a, p in PAGINAS.items() if "cuerpo" in p]
-LEGALES = [a for a, p in PAGINAS.items() if "fuente" in p and p.get("idioma", "es") == "es"]
-LEGALES_PT = [a for a, p in PAGINAS.items() if "fuente" in p and p.get("idioma", "es").startswith("pt")]   # L8
+
+
+def de_idioma(archivos, idioma):
+    return [a for a in archivos if PAGINAS[a].get("idioma", "es") == idioma]
+
+
+LEGALES_TODAS = [a for a, p in PAGINAS.items() if "fuente" in p]
+LEGALES = de_idioma(LEGALES_TODAS, "es")
 # L6: estas cuatro URLs las enlazan la app (1.7.14+), el paywall de RevenueCat,
 # el EULA de App Store Connect y el estado de operador de Play Console.
 # No se pueden borrar ni renombrar sin cambiar esos cuatro sitios.
@@ -208,9 +361,11 @@ URLS_LEGALES = ("condiciones-uso.html", "privacidad.html", "aviso-legal.html", "
 ALTERNOS = {
     "portada": {"es": "index.html", "pt-PT": "pt/index.html", "en": "en/index.html", "x-default": "index.html"},
 }
-# L8: cada legal en español con su hermana en /pt/.
-ALTERNOS.update({f"legal:{a}": {"es": a, "pt-PT": f"pt/{a}", "x-default": a}
+# L8 y multilingüe (20-dic-2026): cada legal y cada temática en español, con sus hermanas en /pt/ y /en/.
+ALTERNOS.update({f"legal:{a}": {"es": a, "pt-PT": f"pt/{a}", "en": f"en/{a}", "x-default": a}
                  for a in URLS_LEGALES + ("cookies.html",)})
+ALTERNOS.update({f"tem:{a}": {"es": a, "pt-PT": f"pt/{a}", "en": f"en/{a}", "x-default": a}
+                 for a in TRAD_TEMATICAS})
 
 
 # --- Utilidades ----------------------------------------------------------------
@@ -226,7 +381,33 @@ def esc(texto):
     return html.escape(texto, quote=True)
 
 
-def qr_svg(data, module=4, color="#231D15"):
+def enlace(archivo):
+    """Href de una página del sitio; las portadas, como carpeta (./, pt/, en/)."""
+    if archivo == "index.html":
+        return "./"
+    return archivo[:-len("index.html")] if archivo.endswith("/index.html") else archivo
+
+
+def con_base(archivo, doc):
+    """Página anidada (/pt/, /en/, /g/): <base> para que logo, estilos y enlaces relativos apunten a la raíz."""
+    if "/" not in archivo:
+        return doc
+    return doc.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
+
+
+def selector_idiomas(archivo, clase="idiomas"):
+    """Selector ES · PT · EN con las versiones de la página (grupo de ALTERNOS)."""
+    p = PAGINAS[archivo]
+    actual, grupo = p.get("idioma", "es"), ALTERNOS.get(p.get("alternos"), {})
+    if not grupo:
+        return ""
+    partes = [f'<span aria-current="page">{CORTO[h]}</span>' if h == actual
+              else f'<a href="{enlace(grupo[h])}" hreflang="{h}" lang="{h}">{CORTO[h]}</a>'
+              for h in IDIOMAS if h in grupo]
+    return f'<nav class="{clase}" aria-label="{UI[actual]["idioma"]}">{"".join(partes)}</nav>'
+
+
+def qr_svg(data, module=4, color="#231D15", etiqueta="Código QR de descarga"):
     qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=2)
     qr.add_data(data)
     qr.make(fit=True)
@@ -235,7 +416,7 @@ def qr_svg(data, module=4, color="#231D15"):
     parts = [f"M{x*module},{y*module}h{module}v{module}h-{module}z"
              for y, row in enumerate(m) for x, v in enumerate(row) if v]
     return (f'<svg viewBox="0 0 {size} {size}" xmlns="http://www.w3.org/2000/svg" '
-            f'role="img" aria-label="Código QR de descarga">'
+            f'role="img" aria-label="{etiqueta}">'
             f'<path d="{"".join(parts)}" fill="{color}"/></svg>')
 
 
@@ -258,7 +439,8 @@ def inline(t):
     t = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', t)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'\*([^*]+)\*', r'<em>\1</em>', t)
-    t = re.sub(r'(?<![\">/])\b([\w.+-]+@[\w.-]+\.\w+)\b', r'<a href="mailto:\1">\1</a>', t)
+    # sin «:» delante: no tocar el correo de un enlace mailto: ya hecho (se veía «">soporte@…» en cookies.html)
+    t = re.sub(r'(?<![\">/:])\b([\w.+-]+@[\w.-]+\.\w+)\b', r'<a href="mailto:\1">\1</a>', t)
     return t
 
 
@@ -356,8 +538,20 @@ def cabecera(archivo, extra="", robots="index, follow"):
 {extra}"""
 
 
-def datos_estructurados():
+DESC_WEB = {"es": "Guía visual de las iglesias románicas de la Península Ibérica.",
+            "pt-PT": "Guia visual das igrejas românicas da Península Ibérica.",
+            "en": "Visual guide to the Romanesque churches of the Iberian Peninsula."}
+DESC_APP = {"es": (f"Aplicación móvil con {CIFRA} iglesias, ermitas y monasterios románicos "
+                   "geolocalizados, con su datación, historia, estado de conservación y restos románicos."),
+            "pt-PT": ("Aplicação móvel com quase 7.000 igrejas, ermidas e mosteiros românicos geolocalizados, "
+                      "com a sua datação, história, estado de conservação e vestígios românicos."),
+            "en": ("Mobile app with almost 7,000 geolocated Romanesque churches, hermitages and monasteries, "
+                   "with their dating, history, state of conservation and Romanesque remains.")}
+
+
+def datos_estructurados(idioma="es"):
     org = f"{DOMINIO}/#organization"
+    url = url_de(PREFIJO[idioma] + "index.html")
     grafo = {
         "@context": "https://schema.org",
         "@graph": [
@@ -366,18 +560,15 @@ def datos_estructurados():
              "contactPoint": {"@type": "ContactPoint", "email": EMAIL,
                               "contactType": "customer support", "availableLanguage": ["es"]}},
             {"@type": "WebSite", "@id": f"{DOMINIO}/#website", "url": f"{DOMINIO}/", "name": NOMBRE,
-             "description": "Guía visual de las iglesias románicas de la Península Ibérica.",
-             "inLanguage": "es", "publisher": {"@id": org}},
+             "description": DESC_WEB[idioma], "inLanguage": list(IDIOMAS), "publisher": {"@id": org}},
             {"@type": ["MobileApplication", "SoftwareApplication"], "@id": f"{DOMINIO}/#app",
              "name": NOMBRE, "applicationCategory": "TravelApplication", "operatingSystem": "iOS, Android",
-             "url": f"{DOMINIO}/", "image": f"{DOMINIO}/{IMAGEN_SOCIAL}",
-             "description": (f"Aplicación móvil con {CIFRA} iglesias, ermitas y monasterios románicos "
-                             "geolocalizados, con su datación, historia, estado de conservación y restos románicos."),
+             "url": url, "image": f"{DOMINIO}/{IMAGEN_SOCIAL}", "description": DESC_APP[idioma],
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
              "publisher": {"@id": org}, "sameAs": [APP_URL, PLAY_URL]},
-            {"@type": "FAQPage", "@id": f"{DOMINIO}/#faq",
+            {"@type": "FAQPage", "@id": f"{url}#faq", "inLanguage": idioma,
              "mainEntity": [{"@type": "Question", "name": q,
-                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
+                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQS[idioma]]},
         ],
     }
     texto = json.dumps(grafo, ensure_ascii=False, indent=2).replace("</", "<\\/")
@@ -385,9 +576,9 @@ def datos_estructurados():
 
 
 # --- Portada ---------------------------------------------------------------------
-def faq_html():
+def faq_html(faq=FAQ):
     bloques = []
-    for i, (q, a) in enumerate(FAQ):
+    for i, (q, a) in enumerate(faq):
         abierto = " open" if i == 0 else ""
         bloques.append(f"        <details{abierto}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>")
     return "\n".join(bloques)
@@ -432,25 +623,42 @@ if(b&&n>=Date.parse(b.dataset.desde)&&n<=Date.parse(b.dataset.hasta))b.hidden=fa
 '''
 
 
-def portada():
+PLANTILLA_PORTADA = {"es": "portada.html", "pt-PT": "portada.pt.html", "en": "portada.en.html"}
+
+
+def portada(idioma="es"):
+    archivo = PREFIJO[idioma] + "index.html"
+    plantilla = PLANTILLA_PORTADA[idioma]
     css = marca.css() + (SRC / "portada.css").read_text(encoding="utf-8")
-    cuerpo = sin_comentario_inicial((SRC / "portada.html").read_text(encoding="utf-8"))
-    cuerpo = rellenar(cuerpo, {
-        "TIENDAS": marca.insignias(), "EMAIL": EMAIL, "FAQ": faq_html(),
-        "QR_APP": qr_svg(marca.url_app_store("web_qr")),
-        "QR_PLAY": qr_svg(marca.url_play(utm_source=marca.CAMPANA_WEB, utm_medium="qr")),
-        "PRECIO_PRIMER_ANIO": PRECIO_PRIMER_ANIO, "PRECIO_RENOVACION": PRECIO_RENOVACION,
-        "ANIO": str(HOY.year),
-        "ENLACE_NEWSLETTER": '\n      <a href="newsletter.html">Newsletter</a>' if NEWSLETTER_WEB else "",
-        "PROMO": bloque_promo(),
-        # R27-a: botones de la sección del Camino de Santiago, medidos aparte (utm_content=camino).
-        "TIENDAS_CAMINO": marca.insignias(
-            play_url=marca.url_play(utm_source=marca.CAMPANA_WEB, utm_medium="boton", utm_content="camino"),
-            app_url=marca.url_app_store("web_camino"), sangria="      "),
-    }, "portada.html")
+    cuerpo = sin_comentario_inicial((SRC / plantilla).read_text(encoding="utf-8"))
+    primer, renovacion = PRECIOS[idioma]
+    valores = {"EMAIL": EMAIL, "FAQ": faq_html(FAQS[idioma]), "ANIO": str(HOY.year),
+               "PRECIO_PRIMER_ANIO": primer, "PRECIO_RENOVACION": renovacion}
+    if idioma == "es":
+        valores.update({
+            "TIENDAS": marca.insignias(),
+            "QR_APP": qr_svg(marca.url_app_store("web_qr")),
+            "QR_PLAY": qr_svg(marca.url_play(utm_source=marca.CAMPANA_WEB, utm_medium="qr")),
+            "ENLACE_NEWSLETTER": '\n      <a href="newsletter.html">Newsletter</a>' if NEWSLETTER_WEB else "",
+            "PROMO": bloque_promo(),
+            # R27-a: botones de la sección del Camino de Santiago, medidos aparte (utm_content=camino).
+            "TIENDAS_CAMINO": marca.insignias(
+                play_url=marca.url_play(utm_source=marca.CAMPANA_WEB, utm_medium="boton", utm_content="camino"),
+                app_url=marca.url_app_store("web_camino"), sangria="      "),
+        })
+    else:
+        css += (SRC / "insignias-texto.css").read_text(encoding="utf-8")
+        ios_qr, play_qr = enlaces_tienda(idioma, "qr")
+        valores.update({
+            "TIENDAS": insignias_texto(idioma),
+            "TIENDAS_CAMINO": insignias_texto(idioma, "camino", sangria="      "),
+            "QR_APP": qr_svg(ios_qr, etiqueta=UI[idioma]["qr"]),
+            "QR_PLAY": qr_svg(play_qr, etiqueta=UI[idioma]["qr"]),
+        })
+    cuerpo = rellenar(cuerpo, valores, plantilla)
     extra = ('<link rel="preload" as="image" href="img/beato-silos-dragon.webp">\n'
-             f"{FUENTES_PORTADA}\n{datos_estructurados()}\n<style>\n{css}</style>")
-    return cabecera("index.html", extra) + "</head>\n<body>\n" + cuerpo + "</body></html>\n"
+             f"{FUENTES_PORTADA}\n{datos_estructurados(idioma)}\n<style>\n{css}</style>")
+    return con_base(archivo, cabecera(archivo, extra) + "</head>\n<body>\n" + cuerpo + "</body></html>\n")
 
 
 # --- Paginas interiores (tematicas y legales) --------------------------------------
@@ -464,39 +672,50 @@ def webpage_ld(archivo):
     return f'<script type="application/ld+json">\n{texto}\n</script>\n'
 
 
-def pie_interior():
-    tem = "".join(f'\n    <a href="{a}">{esc(PAGINAS[a]["etiqueta"])}</a>' for a in TEMATICAS)
-    leg = "".join(f'\n    <a href="{a}">{esc(PAGINAS[a]["cabecera"])}</a>' for a in LEGALES)
-    if NEWSLETTER_WEB:
+def tiendas_idioma(idioma, sangria):
+    return marca.insignias(sangria=sangria) if idioma == "es" else insignias_texto(idioma, sangria=sangria)
+
+
+def pie_interior(idioma="es"):
+    u = UI[idioma]
+    tem = "".join(f'\n    <a href="{a}">{esc(PAGINAS[a]["etiqueta"])}</a>' for a in de_idioma(TEMATICAS, idioma))
+    leg = "".join(f'\n    <a href="{a}">{esc(PAGINAS[a]["cabecera"])}</a>' for a in de_idioma(LEGALES_TODAS, idioma))
+    if NEWSLETTER_WEB and idioma == "es":
         leg += '\n    <a href="newsletter.html">Newsletter</a>'
-    return (f'<footer class="pie"><div class="env">\n  <nav aria-label="El románico">\n    <a href="./">Portada</a>{tem}\n  </nav>\n'
-            f'  <nav aria-label="Información legal">{leg}\n  </nav>\n'
+    return (f'<footer class="pie"><div class="env">\n  <nav aria-label="{u["tem"]}">\n'
+            f'    <a href="{u["inicio"]}">{u["portada"]}</a>{tem}\n  </nav>\n'
+            f'  <nav aria-label="{u["legal"]}">{leg}\n  </nav>\n'
             f'  <p>© {HOY.year} Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>\n</div></footer>\n')
 
 
 def pagina_interior(archivo, cuerpo_html, robots="index, follow", con_descarga=False):
+    """Temáticas, legales y páginas de campaña, en cualquiera de los tres idiomas."""
     p = PAGINAS[archivo]
+    idioma = p.get("idioma", "es")
+    u = UI[idioma]
     css = marca.css() + (SRC / "interior.css").read_text(encoding="utf-8")
     ld = webpage_ld(archivo) if "nombre" in p else ""
-    selector = ""
-    if p.get("alternos"):   # L8: selector ES | PT en las legales con versión portuguesa
+    selector = selector_idiomas(archivo)
+    if selector:   # L8: selector ES · PT · EN en las páginas con versiones en otros idiomas
         css += (SRC / "idiomas.css").read_text(encoding="utf-8")
-        selector = ('  <nav class="idiomas" aria-label="Idioma"><span aria-current="page">ES</span>'
-                    f'<a href="{ALTERNOS[p["alternos"]]["pt-PT"]}" hreflang="pt-PT" lang="pt-PT">PT</a></nav>\n')
+        selector = f"  {selector}\n"
+    if idioma != "es":
+        css += (SRC / "insignias-texto.css").read_text(encoding="utf-8")
     bloque = ""
     if con_descarga:
-        otras = "".join(f'<a href="{a}">{esc(PAGINAS[a]["etiqueta"])}</a>' for a in TEMATICAS if a != archivo)
-        bloque = (f'<section class="cta">\n  <h2>Ver en <em>Románico Maps</em></h2>\n'
-                  f'  <p>Mapa, fotografías y ficha completa de {CIFRA} iglesias románicas de la Península.</p>\n'
-                  f'{marca.insignias(sangria="  ")}\n</section>\n'
-                  f'<nav class="relacionadas" aria-label="Más sobre el románico">{otras}</nav>\n')
-    return (cabecera(archivo, f"{marca.FUENTES}\n{ld}<style>\n{css}</style>", robots) + "</head>\n<body>\n"
-            '<header class="cabecera"><div class="env barra">\n'
-            f'  <a class="marca" href="./"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
-            + selector +
-            '  <a class="btn btn--almagre" href="./#descargar">Descargar</a>\n</div></header>\n'
-            f'<main class="env doc">\n{cuerpo_html}\n{bloque}</main>\n'
-            + pie_interior() + "</body></html>\n")
+        otras = "".join(f'<a href="{a}">{esc(PAGINAS[a]["etiqueta"])}</a>'
+                        for a in de_idioma(TEMATICAS, idioma) if a != archivo)
+        bloque = (f'<section class="cta">\n  <h2>{u["cta_h2"]}</h2>\n  <p>{u["cta_p"]}</p>\n'
+                  f'{tiendas_idioma(idioma, "  ")}\n</section>\n'
+                  f'<nav class="relacionadas" aria-label="{u["relacionadas"]}">{otras}</nav>\n')
+    doc = (cabecera(archivo, f"{marca.FUENTES}\n{ld}<style>\n{css}</style>", robots) + "</head>\n<body>\n"
+           '<header class="cabecera"><div class="env barra">\n'
+           f'  <a class="marca" href="{u["inicio"]}"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
+           + selector +
+           f'  <a class="btn btn--almagre" href="{u["inicio"]}#{u["ancla"]}">{u["descargar"]}</a>\n</div></header>\n'
+           f'<main class="env doc">\n{cuerpo_html}\n{bloque}</main>\n'
+           + pie_interior(idioma) + "</body></html>\n")
+    return con_base(archivo, doc)
 
 
 def paginas_newsletter():
@@ -556,7 +775,8 @@ def enlaces_campana(c, det=None):
     utm = {k: det[k] for k in UTM if det.get(k)} or dict(utm_source="facebook", utm_medium="grupo", utm_campaign=c)
     ios = f"https://apps.apple.com/app/apple-store/id{marca.APP_ID}?pt={APP_STORE_PT}&ct={ct}&mt=8"
     android = marca.url_play(**utm)
-    web = f"{DOMINIO}/?" + "&".join(f"{k}={v}" for k, v in utm.items())
+    raiz = "/en/" if det.get("idioma") == "en" else "/"   # 20-dic: la campaña en inglés lleva a /en/
+    web = f"{DOMINIO}{raiz}?" + "&".join(f"{k}={v}" for k, v in utm.items())
     return ios, android, web
 
 
@@ -611,102 +831,40 @@ def paginas_campana():
         cuerpo = (f"<h1>{esc(h1)}</h1>\n<p>{esc(texto)}</p>\n"
                   f'{marca.insignias(play_url=android, app_url=ios, sangria="")}\n'
                   f'<p><a href="{esc(web) if det else "./"}">{esc(conoce)}</a></p>\n{js}')
-        doc = pagina_interior(archivo, cuerpo, robots="noindex, follow")
-        # Página anidada: <base> para que logo, estilos y enlaces relativos apunten a la raíz.
-        salida[archivo] = doc.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
+        salida[archivo] = pagina_interior(archivo, cuerpo, robots="noindex, follow")   # anidada: con <base>
     return salida
 
 
-# --- CMO-PT2: portada en portugués /pt/ ---------------------------------------------------
-# Botones con la campaña «portugal» (convención R5, textos del CMO). Las insignias oficiales
-# del repositorio están en español: aquí van botones de texto en portugués.
-PT_IOS = f"https://apps.apple.com/pt/app/id{marca.APP_ID}?pt={APP_STORE_PT}&ct=web_portugal"
-PT_PLAY = (f"{marca.PLAY_URL}&hl=pt_PT&referrer="
-           "utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal")
+# --- Tiendas en /pt/ y /en/ ----------------------------------------------------------------------
+# Campañas de CMO-PT2 («portugal») y R27-b («english»). Las insignias oficiales del repositorio están
+# en español: aquí van botones de texto con el mismo tamaño (_src/insignias-texto.css).
+TIENDA_IDIOMA = {"pt-PT": dict(pais="pt/", ct="web_portugal", hl="pt_PT", campana="portugal"),
+                 "en": dict(pais="", ct="web_en", hl="en", campana="english")}
+TEXTO_TIENDA = {"pt-PT": (("Descarregar na", "App Store"), ("Disponível no", "Google Play")),
+                "en": (("Download on the", "App Store"), ("Get it on", "Google Play"))}
 
 
-def botones_pt(sangria=""):
-    return (f'{sangria}<div class="botones-pt">\n'
-            f'{sangria}  <a class="btn btn--tinta" href="{esc(PT_IOS)}">Descarregar na App Store</a>\n'
-            f'{sangria}  <a class="btn btn--tinta" href="{esc(PT_PLAY)}">Disponível no Google Play</a>\n'
+def enlaces_tienda(idioma, uso=""):
+    """(App Store, Google Play) de /pt/ y /en/. uso: "" (botones), "camino" (sección del Camino de
+    Santiago, utm_content=camino) o "qr"."""
+    t = TIENDA_IDIOMA[idioma]
+    ct = t["ct"] + (f"_{uso}" if uso else "")
+    ios = f"https://apps.apple.com/{t['pais']}app/id{marca.APP_ID}?pt={APP_STORE_PT}&ct={ct}"
+    ref = dict(utm_source="web", utm_medium="qr" if uso == "qr" else "landing", utm_campaign=t["campana"])
+    if uso == "camino":
+        ref["utm_content"] = "camino"
+    android = (f"{marca.PLAY_URL}&hl={t['hl']}&referrer="
+               + quote("&".join(f"{k}={v}" for k, v in ref.items()), safe=""))
+    return ios, android
+
+
+def insignias_texto(idioma, uso="", sangria="      "):
+    ios, android = enlaces_tienda(idioma, uso)
+    (a1, a2), (g1, g2) = TEXTO_TIENDA[idioma]
+    return (f'{sangria}<div class="marco-tiendas">\n'
+            f'{sangria}  <a class="insignia-texto" href="{esc(ios)}"><small>{a1}</small><span>{a2}</span></a>\n'
+            f'{sangria}  <a class="insignia-texto" href="{esc(android)}"><small>{g1}</small><span>{g2}</span></a>\n'
             f'{sangria}</div>')
-
-
-def pagina_pt():
-    cuerpo = sin_comentario_inicial((SRC / "paginas" / "pt-index.html").read_text(encoding="utf-8")).strip()
-    cuerpo = rellenar(cuerpo, {"BOTOES": botones_pt("  ")}, "pt-index.html")
-    return documento_pt("pt/index.html", cuerpo, (SRC / "pt.css").read_text(encoding="utf-8"))
-
-
-def documento_pt(archivo, cuerpo_html, css_extra=""):
-    """Página en portugués (portada /pt/ y legales L8): cabecera, selector ES | PT y pie en pt-PT."""
-    p = PAGINAS[archivo]
-    css = (marca.css() + (SRC / "interior.css").read_text(encoding="utf-8")
-           + (SRC / "idiomas.css").read_text(encoding="utf-8") + css_extra)
-    es = ALTERNOS[p["alternos"]]["es"]
-    es = "./" if es == "index.html" else es
-    ld = webpage_ld(archivo) if "nombre" in p else ""
-    leg = "".join(f'\n    <a href="{a}">{esc(PAGINAS[a]["cabecera"])}</a>' for a in LEGALES_PT)
-    doc = (cabecera(archivo, f"{marca.FUENTES}\n{ld}<style>\n{css}</style>") + "</head>\n<body>\n"
-           '<header class="cabecera"><div class="env barra">\n'
-           f'  <a class="marca" href="pt/"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
-           f'  <nav class="idiomas" aria-label="Idioma"><a href="{es}" hreflang="es" lang="es">ES</a>'
-           '<span aria-current="page">PT</span><a href="en/" hreflang="en" lang="en">EN</a></nav>\n'
-           '  <a class="btn btn--almagre" href="pt/#descarregar">Descarregar</a>\n</div></header>\n'
-           f'<main class="env doc">\n{cuerpo_html}\n</main>\n'
-           '<footer class="pie"><div class="env">\n'
-           '  <nav aria-label="Idioma">\n    <a href="pt/">Início</a>\n'
-           f'    <a href="{es}" hreflang="es" lang="es">Versión en español</a>\n  </nav>\n'
-           f'  <nav aria-label="Informação legal">{leg}\n  </nav>\n'
-           f'  <p>© {HOY.year} Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>\n</div></footer>\n'
-           "</body></html>\n")
-    # Página anidada: <base> para que logo, estilos y enlaces relativos apunten a la raíz (como /g/).
-    return doc.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
-
-
-# --- R27-b: portada en inglés /en/ ----------------------------------------------------------
-# Botones de texto en inglés (como /pt/): las insignias del repositorio están en español.
-EN_IOS = f"https://apps.apple.com/app/id{marca.APP_ID}?pt={APP_STORE_PT}&ct=web_en"
-EN_PLAY = (f"{marca.PLAY_URL}&hl=en&referrer="
-           "utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Denglish")
-# Legales: de momento enlazan a las españolas, avisando «(in Spanish)», hasta que estén traducidas (R27-b).
-LEGALES_EN = [("privacidad.html", "Privacy (in Spanish)"), ("aviso-legal.html", "Legal notice (in Spanish)"),
-              ("condiciones-uso.html", "Terms of use (in Spanish)"), ("cookies.html", "Cookies (in Spanish)"),
-              ("agradecimientos.html", "Credits (in Spanish)")]
-
-
-def botones_en(sangria=""):
-    return (f'{sangria}<div class="botones-pt">\n'
-            f'{sangria}  <a class="btn btn--tinta" href="{esc(EN_IOS)}">Download on the App Store</a>\n'
-            f'{sangria}  <a class="btn btn--tinta" href="{esc(EN_PLAY)}">Get it on Google Play</a>\n'
-            f'{sangria}</div>')
-
-
-def pagina_en():
-    archivo = "en/index.html"
-    p = PAGINAS[archivo]
-    cuerpo = sin_comentario_inicial((SRC / "paginas" / "en-index.html").read_text(encoding="utf-8")).strip()
-    cuerpo = rellenar(cuerpo, {"BOTONES": botones_en("  ")}, "en-index.html")
-    css = (marca.css() + (SRC / "interior.css").read_text(encoding="utf-8")
-           + (SRC / "idiomas.css").read_text(encoding="utf-8") + (SRC / "pt.css").read_text(encoding="utf-8")
-           + (SRC / "en.css").read_text(encoding="utf-8"))
-    ld = webpage_ld(archivo) if "nombre" in p else ""
-    leg = "".join(f'\n    <a href="{a}" hreflang="es">{esc(t)}</a>' for a, t in LEGALES_EN)
-    doc = (cabecera(archivo, f"{marca.FUENTES}\n{ld}<style>\n{css}</style>") + "</head>\n<body>\n"
-           '<header class="cabecera"><div class="env barra">\n'
-           f'  <a class="marca" href="en/"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
-           '  <nav class="idiomas" aria-label="Language"><a href="./" hreflang="es" lang="es">ES</a>'
-           '<a href="pt/" hreflang="pt-PT" lang="pt-PT">PT</a><span aria-current="page">EN</span></nav>\n'
-           '  <a class="btn btn--almagre" href="en/#download">Download</a>\n</div></header>\n'
-           f'<main class="env doc">\n{cuerpo}\n</main>\n'
-           '<footer class="pie"><div class="env">\n'
-           '  <nav aria-label="Language">\n    <a href="en/">Home</a>\n'
-           '    <a href="./" hreflang="es" lang="es">Versión en español</a>\n'
-           '    <a href="pt/" hreflang="pt-PT" lang="pt-PT">Versão em português</a>\n  </nav>\n'
-           f'  <nav aria-label="Legal information">{leg}\n  </nav>\n'
-           f'  <p>© {HOY.year} Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>\n</div></footer>\n'
-           "</body></html>\n")
-    return doc.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
 
 
 # --- sitemap.xml y robots.txt ------------------------------------------------------------
@@ -742,20 +900,17 @@ def robots():
 # --- Construccion ----------------------------------------------------------------------
 def construir():
     """Devuelve {fichero: contenido} sin escribir nada."""
-    salida = {"index.html": portada()}
+    salida = {PREFIJO[i] + "index.html": portada(i) for i in IDIOMAS}
     for archivo, p in list(PAGINAS.items()):
         if "fuente" in p:
             md = (SRC / p["fuente"]).read_text(encoding="utf-8")
-            hacer = documento_pt if p.get("idioma", "es").startswith("pt") else pagina_interior   # L8
-            salida[archivo] = hacer(archivo, md2html(md))
+            salida[archivo] = pagina_interior(archivo, md2html(md))
         elif "cuerpo" in p:
             cuerpo = sin_comentario_inicial((SRC / p["cuerpo"]).read_text(encoding="utf-8")).strip()
             salida[archivo] = pagina_interior(archivo, cuerpo, con_descarga=True)
     if NEWSLETTER_WEB:
         salida.update(paginas_newsletter())
     salida.update(paginas_campana())   # R15
-    salida["pt/index.html"] = pagina_pt()   # CMO-PT2
-    salida["en/index.html"] = pagina_en()   # R27-b
     salida["sitemap.xml"] = sitemap(salida)
     salida["robots.txt"] = robots()
     salida["CNAME"] = "romanicomaps.com"
@@ -845,34 +1000,51 @@ def comprobar(salida):
         if '"@type": "WebPage"' not in paginas.get(archivo, ""):
             errores.append(f"{archivo}: faltan los datos estructurados WebPage")
 
-    # Portada: datos estructurados, FAQ visible = FAQ del esquema, h1, contacto y tiendas.
-    idx = salida.get("index.html", "")
-    tipos, preguntas_ld = set(), []
-    for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', idx, re.S):
-        try:
-            datos = json.loads(bloque)
-        except ValueError:
-            continue
-        for nodo in datos.get("@graph", [datos]):
-            t = nodo.get("@type")
-            tipos.update(t if isinstance(t, list) else [t])
-            if t == "FAQPage":
-                preguntas_ld = [q["name"] for q in nodo.get("mainEntity", [])]
-    for tipo in ("Organization", "WebSite", "MobileApplication", "FAQPage"):
-        if tipo not in tipos:
-            errores.append(f"index.html: falta {tipo} en los datos estructurados")
-    visibles = [html.unescape(s) for s in re.findall(r"<summary>(.*?)</summary>", idx, re.S)]
-    if len(visibles) < 3 or visibles != preguntas_ld:
-        errores.append("index.html: las preguntas visibles no coinciden con el FAQPage")
-    if len(re.findall(r"<h1[ >]", idx)) != 1:
-        errores.append("index.html: debe haber exactamente un <h1>")
-    for imprescindible in (f"mailto:{EMAIL}", APP_URL, PLAY_URL, "id=\"soporte\""):
-        if imprescindible not in idx:
-            errores.append(f"index.html: falta {imprescindible}")
-    if re.search(r"\{\{[A-Z_]+\}\}", idx):
-        errores.append("index.html: quedan marcas {{...}} sin rellenar")
-    if CIFRA.lower() not in idx.lower():
-        errores.append(f"index.html: no aparece la cifra del catálogo ({CIFRA})")
+    # Portadas (es, pt, en): datos estructurados, FAQ visible = FAQ del esquema, h1, contacto y tiendas.
+    # Las de /pt/ y /en/ deben tener la misma estructura que la española (traducción exacta, 20-dic-2026).
+    def estructura(doc):
+        cuenta = {t: len(re.findall(rf"<{t}[ >]", doc)) for t in ("section", "h2", "h3", "li", "figure", "dt", "details", "a")}
+        cuenta["img"] = len(re.findall(r'<img (?![^>]*img/tiendas/)', doc))   # sin las insignias en español
+        return cuenta
+
+    base_es = None
+    for idioma in IDIOMAS:
+        nombre = PREFIJO[idioma] + "index.html"
+        idx = salida.get(nombre, "")
+        tipos, preguntas_ld = set(), []
+        for bloque in re.findall(r'<script type="application/ld\+json">(.*?)</script>', idx, re.S):
+            try:
+                datos = json.loads(bloque)
+            except ValueError:
+                continue
+            for nodo in datos.get("@graph", [datos]):
+                t = nodo.get("@type")
+                tipos.update(t if isinstance(t, list) else [t])
+                if t == "FAQPage":
+                    preguntas_ld = [q["name"] for q in nodo.get("mainEntity", [])]
+        for tipo in ("Organization", "WebSite", "MobileApplication", "FAQPage"):
+            if tipo not in tipos:
+                errores.append(f"{nombre}: falta {tipo} en los datos estructurados")
+        visibles = [html.unescape(s) for s in re.findall(r"<summary>(.*?)</summary>", idx, re.S)]
+        if len(visibles) < 3 or visibles != preguntas_ld:
+            errores.append(f"{nombre}: las preguntas visibles no coinciden con el FAQPage")
+        if len(re.findall(r"<h1[ >]", idx)) != 1:
+            errores.append(f"{nombre}: debe haber exactamente un <h1>")
+        for imprescindible in (f"mailto:{EMAIL}", "apps.apple.com", "play.google.com"):
+            if imprescindible not in idx:
+                errores.append(f"{nombre}: falta {imprescindible}")
+        if re.search(r"\{\{[A-Z_]+\}\}", idx):
+            errores.append(f"{nombre}: quedan marcas {{{{...}}}} sin rellenar")
+        if CIFRAS[idioma].lower() not in idx.lower():
+            errores.append(f"{nombre}: no aparece la cifra del catálogo ({CIFRAS[idioma]})")
+        if idioma == "es":
+            base_es = estructura(idx)
+            for imprescindible in (APP_URL, PLAY_URL, "id=\"soporte\""):
+                if imprescindible not in idx:
+                    errores.append(f"index.html: falta {imprescindible}")
+        elif estructura(idx) != base_es:
+            errores.append(f"{nombre}: no tiene la misma estructura que la portada española "
+                           f"(debe ser traducción exacta): {estructura(idx)} != {base_es}")
     for recurso in (marca.LOGO, marca.INSIGNIA_APPLE, marca.INSIGNIA_GOOGLE):  # también los usan las fichas
         if not existe(recurso):
             errores.append(f"falta {recurso} (lo usan la portada y las fichas)")
