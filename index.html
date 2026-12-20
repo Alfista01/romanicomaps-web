@@ -428,12 +428,35 @@ section[id]{scroll-margin-top:76px}
 .idiomas-portada span{color:var(--almagre);border-bottom:2px solid var(--almagre)}
 .idiomas-portada a{color:var(--tinta-2);text-decoration:none}
 .idiomas-portada a:hover{color:var(--almagre)}
-.pastilla-camino__env{margin:6px 0 26px}
-.pastilla-camino{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 22px;border-radius:999px;background:#E0A000;color:#231D15;
-  text-decoration:none;font-size:19px;line-height:1.25;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.pastilla-camino:hover{background:#F0B41C;color:#231D15}
-.pastilla-camino .vieira{width:24px;height:24px}
-.pastilla-camino strong{font-weight:600}
+/* Botón «Nuevo: activa el Camino de Santiago» (20-dic-2026): ficha de pergamino con doble filete dorado y
+   sello de almagre con la vieira. Sin la sombra de texto del titular, que lo dejaba borroso. */
+.pastilla-camino__env{margin:12px 0 28px}
+.pastilla-camino{display:inline-flex;align-items:center;gap:14px;padding:8px 22px 8px 8px;text-align:left;
+  background:rgba(248,243,232,.97);color:var(--tinta);text-decoration:none;text-shadow:none;
+  border:1px solid #E0A000;outline:1px solid rgba(224,160,0,.6);outline-offset:3px;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .2s ease,box-shadow .2s ease}
+.pastilla-camino:hover{color:var(--tinta);transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.pastilla-camino__sello{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;
+  background:var(--almagre);color:#F2C14E;
+  box-shadow:inset 0 0 0 2px #E0A000,inset 0 0 0 5px var(--almagre),inset 0 0 0 6px rgba(242,193,78,.55)}
+.pastilla-camino__sello .vieira{width:26px;height:26px}
+.pastilla-camino__txt{display:flex;flex-direction:column;gap:2px;line-height:1.15}
+.pastilla-camino__txt small{font-family:"Marcellus SC",serif;font-size:13px;letter-spacing:.24em;color:var(--almagre)}
+.pastilla-camino__txt span{font-size:21px;font-weight:600}
+.pastilla-camino__flecha{font-size:24px;line-height:1;color:var(--almagre);transition:transform .2s ease}
+.pastilla-camino:hover .pastilla-camino__flecha{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.pastilla-camino,.pastilla-camino__flecha{transition:none}}
+/* Aviso del idioma de la app (solo /pt/ y /en/; textos anteriores del CMO, Antonio 20-dic 21:11). */
+.aviso-idioma{padding:84px 0;background:var(--tinta);color:var(--pergamino-claro)}
+.aviso-idioma .rubrica{color:#F2CFA0}
+.aviso-idioma__env{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+@media (min-width:860px){.aviso-idioma__env--figura{grid-template-columns:1.35fr 1fr}}
+.aviso-idioma h2{margin-top:14px;font-size:clamp(32px,4vw,48px);line-height:1.08;color:var(--pergamino-claro)}
+.aviso-idioma h3{margin-top:30px;font-size:28px;color:#F2CFA0}
+.aviso-idioma p{max-width:680px;font-size:21px;line-height:1.6;color:#EFE6D3}
+.aviso-idioma strong{color:#E0A000;font-weight:600}
+.aviso-idioma figure{margin:0;text-align:center}
+.aviso-idioma figure img{width:100%;max-width:300px;height:auto;border:1px solid var(--tinta-2);box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .camino{background:#E2C893;border-top:4px solid #E0A000;border-bottom:4px solid #E0A000;color:#231D15;scroll-margin-top:72px}
 .camino__env{display:flex;align-items:center;gap:56px;justify-content:center;padding-top:72px;padding-bottom:56px}
 .camino__texto{flex:1 1 520px;max-width:660px}
@@ -481,7 +504,9 @@ section[id]{scroll-margin-top:76px}
   .camino__pasos{grid-template-columns:1fr}
   .camino__entrada{font-size:18px}
   .camino__cifras dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
-  .pastilla-camino{font-size:17px}
+  .pastilla-camino__txt span{font-size:18px}
+  .pastilla-camino__sello{width:44px;height:44px}
+  .aviso-idioma{padding:60px 0}.aviso-idioma p{font-size:19px}
 }
 @media (max-width:520px){.idiomas-portada{display:none}}
 </style></head>
@@ -523,7 +548,7 @@ section[id]{scroll-margin-top:76px}
       <p class="lema">La guía visual definitiva de las iglesias románicas de la Península Ibérica</p>
       <h1>Mil años te esperan<br><em>a la vuelta de la carretera.</em></h1>
       <p class="entradilla">Casi 7.000 iglesias, ermitas y monasterios románicos y, ahora, <strong>el Camino de Santiago en tu mapa</strong>: más de 1.000 templos a menos de un kilómetro de sus etapas. Con su datación, su historia, su estado de conservación… y el camino hasta su puerta.</p>
-      <p class="pastilla-camino__env"><a class="pastilla-camino" href="#camino-de-santiago"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg><span><strong>Nuevo:</strong> activa el Camino de Santiago →</span></a></p>
+      <p class="pastilla-camino__env"><a class="pastilla-camino" href="#camino-de-santiago"><span class="pastilla-camino__sello" aria-hidden="true"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg></span><span class="pastilla-camino__txt"><small>Nuevo</small><span>Activa el Camino de Santiago</span></span><span class="pastilla-camino__flecha" aria-hidden="true">→</span></a></p>
       <div class="marco-tiendas">
         <a class="insignia" href="https://apps.apple.com/app/id6759716898?ct=web"><img src="img/tiendas/app-store-es.svg" alt="Descárgalo en el App Store" width="144" height="48"></a>
         <a class="insignia" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;referrer=utm_source%3Dweb%26utm_medium%3Dboton"><img src="img/tiendas/google-play-es.png" alt="Disponible en Google Play" width="162" height="48"></a>

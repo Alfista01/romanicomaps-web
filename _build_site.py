@@ -647,7 +647,6 @@ def portada(idioma="es"):
                 app_url=marca.url_app_store("web_camino"), sangria="      "),
         })
     else:
-        css += (SRC / "insignias-texto.css").read_text(encoding="utf-8")
         ios_qr, play_qr = enlaces_tienda(idioma, "qr")
         valores.update({
             "TIENDAS": insignias_texto(idioma),
@@ -699,8 +698,6 @@ def pagina_interior(archivo, cuerpo_html, robots="index, follow", con_descarga=F
     if selector:   # L8: selector ES · PT · EN en las páginas con versiones en otros idiomas
         css += (SRC / "idiomas.css").read_text(encoding="utf-8")
         selector = f"  {selector}\n"
-    if idioma != "es":
-        css += (SRC / "insignias-texto.css").read_text(encoding="utf-8")
     bloque = ""
     if con_descarga:
         otras = "".join(f'<a href="{a}">{esc(PAGINAS[a]["etiqueta"])}</a>'
@@ -836,12 +833,9 @@ def paginas_campana():
 
 
 # --- Tiendas en /pt/ y /en/ ----------------------------------------------------------------------
-# Campañas de CMO-PT2 («portugal») y R27-b («english»). Las insignias oficiales del repositorio están
-# en español: aquí van botones de texto con el mismo tamaño (_src/insignias-texto.css).
+# Campañas de CMO-PT2 («portugal») y R27-b («english»). Insignias oficiales en portugués y en inglés.
 TIENDA_IDIOMA = {"pt-PT": dict(pais="pt/", ct="web_portugal", hl="pt_PT", campana="portugal"),
                  "en": dict(pais="", ct="web_en", hl="en", campana="english")}
-TEXTO_TIENDA = {"pt-PT": (("Descarregar na", "App Store"), ("Disponível no", "Google Play")),
-                "en": (("Download on the", "App Store"), ("Get it on", "Google Play"))}
 
 
 def enlaces_tienda(idioma, uso=""):
@@ -859,12 +853,9 @@ def enlaces_tienda(idioma, uso=""):
 
 
 def insignias_texto(idioma, uso="", sangria="      "):
+    """Insignias oficiales en el idioma de la página (PT y EN, 20-dic-2026) con su campaña."""
     ios, android = enlaces_tienda(idioma, uso)
-    (a1, a2), (g1, g2) = TEXTO_TIENDA[idioma]
-    return (f'{sangria}<div class="marco-tiendas">\n'
-            f'{sangria}  <a class="insignia-texto" href="{esc(ios)}"><small>{a1}</small><span>{a2}</span></a>\n'
-            f'{sangria}  <a class="insignia-texto" href="{esc(android)}"><small>{g1}</small><span>{g2}</span></a>\n'
-            f'{sangria}</div>')
+    return marca.insignias(play_url=android, app_url=ios, sangria=sangria, idioma=idioma)
 
 
 # --- sitemap.xml y robots.txt ------------------------------------------------------------
@@ -1003,6 +994,8 @@ def comprobar(salida):
     # Portadas (es, pt, en): datos estructurados, FAQ visible = FAQ del esquema, h1, contacto y tiendas.
     # Las de /pt/ y /en/ deben tener la misma estructura que la española (traducción exacta, 20-dic-2026).
     def estructura(doc):
+        # El aviso de idioma de /pt/ y /en/ es propio de cada idioma (Antonio, 20-dic 21:11): no cuenta.
+        doc = re.sub(r'<section class="aviso-idioma.*?</section>', "", doc, flags=re.S)
         cuenta = {t: len(re.findall(rf"<{t}[ >]", doc)) for t in ("section", "h2", "h3", "li", "figure", "dt", "details", "a")}
         cuenta["img"] = len(re.findall(r'<img (?![^>]*img/tiendas/)', doc))   # sin las insignias en español
         return cuenta
@@ -1045,6 +1038,12 @@ def comprobar(salida):
         elif estructura(idx) != base_es:
             errores.append(f"{nombre}: no tiene la misma estructura que la portada española "
                            f"(debe ser traducción exacta): {estructura(idx)} != {base_es}")
+    for idioma in ("pt-PT", "en"):
+        if 'class="aviso-idioma' not in salida.get(PREFIJO[idioma] + "index.html", ""):
+            errores.append(f"{PREFIJO[idioma]}index.html: falta el aviso de idioma de la app")
+        for recurso in marca.INSIGNIAS[idioma][:2]:
+            if not existe(recurso):
+                errores.append(f"falta {recurso} (insignia oficial de {idioma})")
     for recurso in (marca.LOGO, marca.INSIGNIA_APPLE, marca.INSIGNIA_GOOGLE):  # también los usan las fichas
         if not existe(recurso):
             errores.append(f"falta {recurso} (lo usan la portada y las fichas)")
