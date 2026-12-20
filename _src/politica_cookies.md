@@ -25,7 +25,7 @@ Utilizamos almacenamiento técnico para recordar tus preferencias. Puedes autori
 | Nombre y tecnología | Proveedor | Finalidad | Duración | ¿Necesita consentimiento? |
 |---|---|---|---|---|
 | `rm_cookies` — almacenamiento local | Románico Maps | Recordar tu aceptación o rechazo y la fecha de tu elección | 12 meses desde tu elección, o hasta que borres los datos del sitio | No. Se utiliza únicamente para gestionar tus preferencias de consentimiento |
-| `rm_ga` y `rm_ga_*` — cookies | Google Analytics 4 | Distinguir navegadores y mantener el estado de la sesión para medir visitas y clics a tiendas | Hasta 180 días | Sí. Analítica |
+| `_ga` y `_ga_BGSDRV5NWC` — cookies | Google Analytics 4 | Distinguir navegadores y mantener el estado de la sesión para medir visitas y clics a tiendas | Hasta 180 días | Sí. Analítica |
 | `rm_origen` — almacenamiento de sesión | Románico Maps | Recordar de qué campaña procede la visita y añadir esa referencia al enlace de descarga de la app | Durante la sesión de la pestaña; se elimina al finalizarla | Sí. Medición de campañas |
 | `_gcl_au` — cookie | Google Ads | Ayudar a medir los resultados de los anuncios, incluidos los clics en los botones de descarga | 90 días | Sí. Medición de campañas |
 | `_gcl_aw` — cookie | Google Ads | Guardar información del clic en un anuncio de Google para atribuir un clic posterior en un botón de descarga a esa campaña | 90 días | Sí. Medición de campañas |

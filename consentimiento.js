@@ -78,11 +78,7 @@
   function limpiar(e) {
     if (!e.a) {
       window['ga-disable-' + GA4] = true;
-      borrarCookies(document.cookie.split(';').map(function (cookie) {
-        return cookie.split('=')[0].trim();
-      }).filter(function (nombre) {
-        return nombre === 'rm_ga' || nombre.indexOf('rm_ga_') === 0;
-      }));
+      borrarCookies(['_ga', '_ga_' + GA4.slice(2), 'rm_ga', 'rm_ga_' + GA4.slice(2)]);
     }
     if (!e.c) {
       borrar('sessionStorage', ORIGEN);
@@ -177,7 +173,7 @@
       if (e.a) {
         window.gtag('config', GA4, {
           allow_google_signals: false, allow_ad_personalization_signals: false,
-          cookie_prefix: 'rm', cookie_domain: 'none', cookie_expires: 180 * 86400, cookie_update: false,
+          cookie_domain: 'none', cookie_expires: 180 * 86400, cookie_update: false,
           page_location: urlAnalitica(location.href, true), page_referrer: urlAnalitica(document.referrer, false)
         });
       }
@@ -315,6 +311,15 @@
       location.reload();
     });
   }
+
+  window.addEventListener('pageshow', function (ev) {
+    if (!ev.persisted) return;
+    var actual = eleccion();
+    if ((activo.a || activo.c) && (!actual || actual.a !== activo.a || actual.c !== activo.c)) {
+      limpiar(actual || {a: false, c: false});
+      location.reload();
+    }
+  });
 
   window.RM_COOKIES = { configurar: function () { mostrarAviso(true); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
