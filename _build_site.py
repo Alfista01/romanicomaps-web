@@ -65,7 +65,7 @@ FAQ = [
     ("¿Qué es Románico Maps?",
      f"Románico Maps es una aplicación para iPhone y Android que reúne en un mapa {CIFRA} iglesias, "
      "ermitas y monasterios románicos geolocalizados, con su datación, su historia, su estado de "
-     "conservación y sus restos románicos."),
+     "conservación y sus restos románicos, y el Camino de Santiago, con sus etapas y kilómetros."),
     ("¿Necesito registrarme para usar la app?",
      "No. El mapa, la búsqueda y la navegación funcionan sin cuenta. El registro gratuito añade "
      "favoritos, valoraciones y comentarios."),
@@ -75,10 +75,18 @@ FAQ = [
      f"expandir la comunidad. Cuesta {PRECIO_PRIMER_ANIO} el primer año y, después, "
      f"{PRECIO_RENOVACION} al año. Se gestiona desde la tienda de tu dispositivo."),
     ("¿Puedo usar Románico Maps para preparar rutas románicas?",
-     "En un futuro podrás dar de alta rutas románicas propias o seguir rutas recomendadas por zonas y "
-     "duraciones específicas. En este momento, Románico Maps solo geolocaliza iglesias y permite pasar la "
-     "ubicación a tu aplicación de navegación del móvil. Románico Maps puede serte muy útil como "
-     "herramienta de registro de favoritas y llevarlas seleccionadas de casa."),
+     "Sí. Puedes marcar como favoritas las iglesias que quieres ver y filtrar el mapa solo con ellas, y activar "
+     "el Camino de Santiago con el botón de la vieira para ver sus etapas y las iglesias románicas que quedan "
+     "junto a ellas. Al elegir una iglesia, la app pasa su ubicación a tu aplicación de navegación. Más "
+     "adelante podrás crear tus propias rutas románicas y seguir rutas recomendadas."),
+    ("¿Cómo veo el Camino de Santiago en el mapa?",
+     "Toca el botón de la vieira, a la derecha del mapa. Aparece el trazado del Camino de Santiago, cada ruta "
+     "de un color. Toca un tramo para ver la ruta, la etapa y sus kilómetros. Vuelve a tocar la vieira para "
+     "ocultarlo."),
+    ("¿Qué rutas del Camino de Santiago incluye?",
+     "Las 62 rutas del trazado oficial del IGN-CNIG y la Federación de Asociaciones de Amigos del Camino de "
+     "Santiago en España y Portugal: el Camino Francés, el del Norte, el Primitivo, el Portugués, la Vía de la "
+     "Plata y muchas más, con sus 880 etapas."),
     ("¿Qué tipo de patrimonio incluye la app?",
      "Principalmente iglesias, ermitas, monasterios, colegiatas y catedrales románicas, además de "
      "templos prerrománicos, cada uno con su ficha y su ubicación."),
@@ -90,7 +98,7 @@ FAQ = [
 # Paginas que genera este script. La clave es el fichero; el resto, su SEO.
 PAGINAS = {
     "index.html": dict(
-        titulo="Románico Maps | Mapa del románico en España",
+        titulo="Románico Maps | Mapa del románico y del Camino de Santiago",
         descripcion=(f"{CIFRA[0].upper() + CIFRA[1:]} iglesias y monasterios románicos geolocalizados y el Camino de Santiago "
                      "en el mapa, con datación, historia y estado. Gratis en iPhone y Android."),
         og_tipo="website", prioridad="1.0", frecuencia="monthly", alternos="portada"),
@@ -429,6 +437,10 @@ def portada():
         "ANIO": str(HOY.year),
         "ENLACE_NEWSLETTER": '\n      <a href="newsletter.html">Newsletter</a>' if NEWSLETTER_WEB else "",
         "PROMO": bloque_promo(),
+        # R27-a: botones de la sección del Camino de Santiago, medidos aparte (utm_content=camino).
+        "TIENDAS_CAMINO": marca.insignias(
+            play_url=marca.url_play(utm_source=marca.CAMPANA_WEB, utm_medium="boton", utm_content="camino"),
+            app_url=marca.url_app_store("web_camino"), sangria="      "),
     }, "portada.html")
     extra = ('<link rel="preload" as="image" href="img/beato-silos-dragon.webp">\n'
              f"{FUENTES_PORTADA}\n{datos_estructurados()}\n<style>\n{css}</style>")

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Románico Maps | Mapa del románico en España</title>
+<title>Románico Maps | Mapa del románico y del Camino de Santiago</title>
 <meta name="description" content="Casi 7.000 iglesias y monasterios románicos geolocalizados y el Camino de Santiago en el mapa, con datación, historia y estado. Gratis en iPhone y Android.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://romanicomaps.com/">
@@ -12,7 +12,7 @@
 <link rel="icon" href="logo_romanico_maps.png">
 <link rel="apple-touch-icon" href="logo_romanico_maps.png">
 <meta property="og:site_name" content="Románico Maps">
-<meta property="og:title" content="Románico Maps | Mapa del románico en España">
+<meta property="og:title" content="Románico Maps | Mapa del románico y del Camino de Santiago">
 <meta property="og:description" content="Casi 7.000 iglesias y monasterios románicos geolocalizados y el Camino de Santiago en el mapa, con datación, historia y estado. Gratis en iPhone y Android.">
 <meta property="og:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Románico Maps | Mapa del románico en España">
+<meta name="twitter:title" content="Románico Maps | Mapa del románico y del Camino de Santiago">
 <meta name="twitter:description" content="Casi 7.000 iglesias y monasterios románicos geolocalizados y el Camino de Santiago en el mapa, con datación, historia y estado. Gratis en iPhone y Android.">
 <meta name="twitter:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">
 <meta name="apple-itunes-app" content="app-id=6759716898">
@@ -91,7 +91,7 @@
           "name": "¿Qué es Románico Maps?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Románico Maps es una aplicación para iPhone y Android que reúne en un mapa casi 7.000 iglesias, ermitas y monasterios románicos geolocalizados, con su datación, su historia, su estado de conservación y sus restos románicos."
+            "text": "Románico Maps es una aplicación para iPhone y Android que reúne en un mapa casi 7.000 iglesias, ermitas y monasterios románicos geolocalizados, con su datación, su historia, su estado de conservación y sus restos románicos, y el Camino de Santiago, con sus etapas y kilómetros."
           }
         },
         {
@@ -115,7 +115,23 @@
           "name": "¿Puedo usar Románico Maps para preparar rutas románicas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En un futuro podrás dar de alta rutas románicas propias o seguir rutas recomendadas por zonas y duraciones específicas. En este momento, Románico Maps solo geolocaliza iglesias y permite pasar la ubicación a tu aplicación de navegación del móvil. Románico Maps puede serte muy útil como herramienta de registro de favoritas y llevarlas seleccionadas de casa."
+            "text": "Sí. Puedes marcar como favoritas las iglesias que quieres ver y filtrar el mapa solo con ellas, y activar el Camino de Santiago con el botón de la vieira para ver sus etapas y las iglesias románicas que quedan junto a ellas. Al elegir una iglesia, la app pasa su ubicación a tu aplicación de navegación. Más adelante podrás crear tus propias rutas románicas y seguir rutas recomendadas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo veo el Camino de Santiago en el mapa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Toca el botón de la vieira, a la derecha del mapa. Aparece el trazado del Camino de Santiago, cada ruta de un color. Toca un tramo para ver la ruta, la etapa y sus kilómetros. Vuelve a tocar la vieira para ocultarlo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué rutas del Camino de Santiago incluye?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las 62 rutas del trazado oficial del IGN-CNIG y la Federación de Asociaciones de Amigos del Camino de Santiago en España y Portugal: el Camino Francés, el del Norte, el Primitivo, el Portugués, la Vía de la Plata y muchas más, con sus 880 etapas."
           }
         },
         {
@@ -398,24 +414,67 @@ section[id]{scroll-margin-top:76px}
 .titular .tambem-pt{margin:6px 0 16px;font-size:clamp(16px,1.6vw,19px);letter-spacing:.01em}
 .tambem-pt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
-/* R26 · Camino de Santiago (17-dic-2026) */
-.camino{padding:64px 0;background:var(--pergamino-claro);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);scroll-margin-top:80px}
-.camino__env{display:flex;align-items:center;gap:56px;justify-content:center}
-.camino__texto{flex:1 1 520px;max-width:620px}
-.camino h2{font-size:clamp(34px,4.4vw,54px);line-height:1.06;margin:14px 0 0}
-.camino h2 em{color:var(--almagre)}
-.camino__entrada{font-size:20px;line-height:1.55;margin:22px 0 26px}
-.camino__fichas{margin-top:22px;font-size:17px;font-style:italic;color:var(--tinta-2)}
-.camino__fichas a{color:var(--almagre)}
-.camino__captura{flex:0 0 280px;margin:0;text-align:center}
-.camino__captura img{display:block;width:100%;height:auto;border-radius:26px;border:8px solid var(--tinta);box-shadow:0 18px 40px rgba(40,25,10,.22)}
-.camino__captura figcaption{font-size:12px;color:var(--tinta-2);margin-top:10px}
-@media (max-width:760px){
-  .camino{padding:48px 0}
-  .camino__env{flex-direction:column;gap:32px}
-  .camino__entrada{font-size:18px}
-  .camino__captura{flex:none;width:min(240px,64vw)}
+/* R27-a · Camino de Santiago (20-dic-2026; diseño aprobado por Antonio el 18-dic) */
+.vieira{width:1.1em;height:1.1em;flex:none}
+.menu__camino{display:inline-flex;align-items:center;gap:6px}
+.menu .menu__camino .vieira,.menu-movil__panel .menu__camino .vieira{color:#E0A000}
+.idiomas-portada{display:flex;gap:8px;align-items:center;font-family:"Marcellus SC",serif;font-size:15px;margin-left:14px}
+.idiomas-portada span{color:var(--almagre);border-bottom:2px solid var(--almagre)}
+.idiomas-portada a{color:var(--tinta-2);text-decoration:none}
+.idiomas-portada a:hover{color:var(--almagre)}
+.pastilla-camino__env{margin:6px 0 26px}
+.pastilla-camino{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 22px;border-radius:999px;background:#E0A000;color:#231D15;
+  text-decoration:none;font-size:19px;line-height:1.25;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pastilla-camino:hover{background:#F0B41C;color:#231D15}
+.pastilla-camino .vieira{width:24px;height:24px}
+.pastilla-camino strong{font-weight:600}
+.camino{background:#E2C893;border-top:4px solid #E0A000;border-bottom:4px solid #E0A000;color:#231D15;scroll-margin-top:72px}
+.camino__env{display:flex;align-items:center;gap:56px;justify-content:center;padding-top:72px;padding-bottom:56px}
+.camino__texto{flex:1 1 520px;max-width:660px}
+.camino__rubrica{display:flex;align-items:center;gap:12px;margin:0;color:#7A2D23;font-family:"Marcellus SC",serif;font-size:17px;letter-spacing:.14em}
+.camino__rubrica .vieira{width:40px;height:40px;color:#9B3A2E}
+.camino h2{font-size:clamp(34px,4.4vw,52px);line-height:1.08;margin:14px 0 18px}
+.camino__entrada{font-size:20px;line-height:1.55;margin:0 0 28px}
+.camino__pasos{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.camino__pasos li{background:#F8F3E8;border:1px solid #C9AE74;border-radius:6px;padding:16px 18px}
+.camino__n{display:block;font-family:"Marcellus SC",serif;font-size:26px;color:#9B3A2E;line-height:1}
+.camino__pasos h3{font-size:19px;margin:8px 0 4px;font-weight:600}
+.camino__pasos p{margin:0;font-size:16px;line-height:1.4}
+.camino__movil{flex:0 0 250px;margin:0;text-align:center}
+.camino__movil img{display:block;width:100%;height:auto;border-radius:30px;border:10px solid #231D15;background:#231D15;box-shadow:0 18px 40px rgba(40,25,10,.25)}
+.camino__movil figcaption{font-size:15px;font-style:italic;margin-top:10px;color:#3B3127}
+.camino__cifras{background:#231D15;color:#F8F3E8}
+.camino__cifras dl{margin:0 auto;padding-top:30px;padding-bottom:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
+.camino__cifras dt{font-family:"Marcellus SC",serif;font-size:clamp(36px,4.2vw,52px);color:#E0A000;line-height:1.1}
+.camino__cifras dd{margin:4px 0 0;font-size:18px}
+.camino__paradas{padding-top:56px;padding-bottom:64px}
+.camino__paradas>h3{text-align:center;font-family:"Marcellus SC",serif;font-weight:400;font-size:clamp(24px,2.6vw,30px);margin:0 0 24px}
+.camino__tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tarjeta-camino{display:flex;flex-direction:column;text-decoration:none;color:#231D15;background:#F8F3E8;border:1px solid #C9AE74;border-radius:6px;overflow:hidden}
+.tarjeta-camino img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.tarjeta-camino__txt{display:block;padding:14px 18px 18px}
+.tarjeta-camino__txt strong{display:block;font-size:21px;font-weight:600;margin-bottom:4px}
+.tarjeta-camino__txt span{font-size:16px;line-height:1.45}
+.tarjeta-camino:hover strong{color:#9B3A2E}
+.camino__cta{margin-top:40px;text-align:center}
+.camino__cta>p:first-child{font-size:23px;font-weight:600;margin:0 0 16px}
+.camino__cta .marco-tiendas{margin-left:auto;margin-right:auto}
+.camino__credito{font-size:13px;color:#4A4034;margin:20px 0 0}
+.mapa__camino{display:flex;gap:10px;align-items:flex-start}
+.mapa__camino .vieira{width:24px;height:24px;color:#C98F00;margin-top:2px}
+@media (max-width:900px){.idiomas-portada{margin-left:auto;margin-right:10px}}
+@media (max-width:860px){
+  .camino__env{flex-direction:column;gap:36px;padding-top:52px}
+  .camino__movil{flex:none;width:min(250px,66vw)}
+  .camino__tarjetas{grid-template-columns:1fr;max-width:520px;margin:0 auto}
 }
+@media (max-width:760px){
+  .camino__pasos{grid-template-columns:1fr}
+  .camino__entrada{font-size:18px}
+  .camino__cifras dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .pastilla-camino{font-size:17px}
+}
+@media (max-width:520px){.idiomas-portada{display:none}}
 </style></head>
 <body>
 <header class="cabecera">
@@ -423,20 +482,24 @@ section[id]{scroll-margin-top:76px}
     <a class="marca" href="./"><img src="logo_romanico_maps.png" alt="" width="42" height="42"><span>Románico Maps</span></a>
     <nav class="menu" aria-label="Principal">
       <a href="#mapa">El mapa</a>
+      <a class="menu__camino" href="#camino-de-santiago"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg>El Camino</a>
       <a href="#ficha">La ficha</a>
       <a href="#planes">Premium</a>
       <a href="#soporte">Soporte</a>
       <a class="btn btn--almagre" href="#descargar">Descargar</a>
     </nav>
+    <nav class="idiomas-portada" aria-label="Idioma"><span aria-current="page">ES</span><a href="pt/" hreflang="pt-PT" lang="pt-PT">PT</a></nav>
     <!-- En móvil, el mismo menú dentro de un desplegable (funciona sin JavaScript). -->
     <details class="menu-movil">
       <summary class="menu-movil__boton" aria-label="Abrir el menú">Menú</summary>
       <nav class="menu-movil__panel" aria-label="Principal (móvil)">
         <a class="btn btn--almagre" href="#descargar">Descargar la app</a>
         <a href="#mapa">El mapa</a>
+        <a class="menu__camino" href="#camino-de-santiago"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg>El Camino de Santiago</a>
         <a href="#ficha">La ficha</a>
         <a href="#planes">Premium</a>
         <a href="#soporte">Soporte y preguntas</a>
+        <a href="pt/" hreflang="pt-PT" lang="pt-PT">Versão em português</a>
       </nav>
     </details>
   </div>
@@ -449,35 +512,59 @@ section[id]{scroll-margin-top:76px}
       <p class="rubrica">Incipit</p>
       <p class="lema">La guía visual definitiva de las iglesias románicas de la Península Ibérica</p>
       <h1>Mil años te esperan<br><em>a la vuelta de la carretera.</em></h1>
-      <p class="tambem-pt" lang="pt-PT"><a href="pt/" hreflang="pt-PT">🇵🇹 Também em português: igrejas românicas de Portugal →</a></p>
-      <p class="tambem-pt"><a href="#camino-de-santiago">Novedad: el Camino de Santiago, en tu mapa ↓</a></p>
-      <p class="entradilla">Casi 7.000 iglesias, ermitas y monasterios románicos en un mapa de bolsillo. Con su datación, su historia, su estado de conservación, sus restos románicos… y el camino hasta su puerta.</p>
+      <p class="entradilla">Casi 7.000 iglesias, ermitas y monasterios románicos y, ahora, <strong>el Camino de Santiago en tu mapa</strong>: más de 1.000 templos a menos de un kilómetro de sus etapas. Con su datación, su historia, su estado de conservación… y el camino hasta su puerta.</p>
+      <p class="pastilla-camino__env"><a class="pastilla-camino" href="#camino-de-santiago"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg><span><strong>Nuevo:</strong> activa el Camino de Santiago →</span></a></p>
       <div class="marco-tiendas">
         <a class="insignia" href="https://apps.apple.com/app/id6759716898?ct=web"><img src="img/tiendas/app-store-es.svg" alt="Descárgalo en el App Store" width="144" height="48"></a>
         <a class="insignia" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;referrer=utm_source%3Dweb%26utm_medium%3Dboton"><img src="img/tiendas/google-play-es.png" alt="Disponible en Google Play" width="162" height="48"></a>
       </div>
+      <p class="tambem-pt" lang="pt-PT"><a href="pt/" hreflang="pt-PT">🇵🇹 Também em português: igrejas românicas de Portugal →</a></p>
     </div>
   </div>
   <p class="credito">Beato de Silos, c. 1100 · La mujer y el dragón, f. 147v–148 · British Library, Add MS 11695</p>
 </section>
-<!-- R26 (17-dic-2026, Antonio): bloque del Camino de Santiago, justo debajo del primer bloque.
-     Destino de los anuncios de Google Ads y Meta del Camino de Santiago. Siempre «Camino de Santiago», en singular. -->
+<!-- R27-a (20-dic-2026; textos y diseño aprobados por Antonio el 18-dic): «Folio · El Camino», justo tras el primer bloque.
+     Sustituye al bloque de R26. Destino de los anuncios del Camino de Santiago. Siempre «Camino de Santiago», en singular. -->
 <section id="camino-de-santiago" class="camino" aria-labelledby="camino-titulo">
   <div class="wrap camino__env">
     <div class="camino__texto">
-      <p class="rubrica">Novedad</p>
-      <h2 id="camino-titulo">El Camino de Santiago, <em>en tu mapa</em></h2>
-      <p class="camino__entrada">El Camino de Santiago, ahora en el mapa de Románico Maps. Enciéndelo con el botón de la vieira, toca un tramo para ver la etapa y sus kilómetros, y descubre las iglesias románicas que salen a tu paso: más de 1.000 a menos de un kilómetro del Camino de Santiago.</p>
-      <div class="marco-tiendas">
-        <a class="insignia" href="https://apps.apple.com/app/id6759716898?ct=web"><img src="img/tiendas/app-store-es.svg" alt="Descárgalo en el App Store" width="144" height="48"></a>
-        <a class="insignia" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;referrer=utm_source%3Dweb%26utm_medium%3Dboton"><img src="img/tiendas/google-play-es.png" alt="Disponible en Google Play" width="162" height="48"></a>
-      </div>
-      <p class="camino__fichas">En el Camino Francés, por ejemplo: <a href="i/4900/navarra-muruzabal-ermita-de-santa-maria-de-eunate/">Santa María de Eunate</a> · <a href="i/4925/navarra-puente-la-reina-gares-iglesia-de-santiago/">Santiago de Puente la Reina</a></p>
+      <p class="camino__rubrica"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg><span>Folio · El Camino</span></p>
+      <h2 id="camino-titulo">El Camino de Santiago, iglesia a iglesia.</h2>
+      <p class="camino__entrada">Activa el Camino de Santiago con la vieira y su trazado se dibuja sobre el mapa del románico: 62 rutas y 880 etapas por España y Portugal. Toca un tramo y sabrás qué etapa es y cuántos kilómetros tiene. Y a su paso, más de 1.000 iglesias románicas a menos de un kilómetro.</p>
+      <ol class="camino__pasos">
+        <li><span class="camino__n" aria-hidden="true">I</span><h3>Activa el Camino</h3><p>Un toque en la vieira y aparece el trazado, cada ruta de su color.</p></li>
+        <li><span class="camino__n" aria-hidden="true">II</span><h3>Toca un tramo</h3><p>Etapa, ruta y kilómetros, al momento.</p></li>
+        <li><span class="camino__n" aria-hidden="true">III</span><h3>Desvíate un kilómetro</h3><p>Eunate, Puente la Reina, Frómista… el románico que el peregrino no puede perderse.</p></li>
+      </ol>
     </div>
-    <figure class="camino__captura">
-      <img src="img/camino/mapa-vieira-camino-de-santiago.webp" alt="La app Románico Maps con el Camino de Santiago encendido sobre el mapa del norte de España y el botón de la vieira" width="540" height="1062" loading="lazy">
-      <figcaption>Trazado del Camino de Santiago © IGN-CNIG / FEAACS (CC BY 4.0)</figcaption>
+    <figure class="camino__movil">
+      <img src="img/camino/tramo-etapa-puente-la-reina-estella.webp" alt="La app con el Camino de Santiago activado: tarjeta de la etapa Puente la Reina–Estella del Camino Francés, 21,5 km" width="540" height="1066" loading="lazy">
+      <figcaption>Camino Francés · Puente la Reina–Estella · 21,5 km</figcaption>
     </figure>
+  </div>
+  <div class="camino__cifras">
+    <dl class="wrap">
+      <div><dt>62</dt><dd>rutas</dd></div>
+      <div><dt>880</dt><dd>etapas</dd></div>
+      <div><dt>19.400</dt><dd>kilómetros</dd></div>
+      <div><dt>+1.000</dt><dd>templos a menos de 1 km</dd></div>
+    </dl>
+  </div>
+  <div class="wrap camino__paradas">
+    <h3>Tres paradas que el peregrino no puede perderse</h3>
+    <div class="camino__tarjetas">
+      <a class="tarjeta-camino" href="i/4900/navarra-muruzabal-ermita-de-santa-maria-de-eunate/"><img src="img/iglesias/eunate-santa-maria.webp" alt="Ermita de Santa María de Eunate, Navarra" width="850" height="567" loading="lazy"><span class="tarjeta-camino__txt"><strong>Santa María de Eunate</strong><span>Muruzábal, Navarra. Planta octogonal y arquería exterior, en pleno Camino Francés.</span></span></a>
+      <a class="tarjeta-camino" href="i/4925/navarra-puente-la-reina-gares-iglesia-de-santiago/"><img src="img/iglesias/puente-la-reina-santiago.webp" alt="Portada polilobulada de la iglesia de Santiago de Puente la Reina, Navarra" width="850" height="623" loading="lazy"><span class="tarjeta-camino__txt"><strong>Santiago de Puente la Reina</strong><span>Navarra. Portada polilobulada a la entrada del puente peregrino.</span></span></a>
+      <a class="tarjeta-camino" href="i/5206/palencia-fromista-iglesia-de-san-martin/"><img src="img/iglesias/fromista-san-martin.webp" alt="Iglesia de San Martín de Frómista, Palencia" width="850" height="567" loading="lazy"><span class="tarjeta-camino__txt"><strong>San Martín de Frómista</strong><span>Palencia. El románico «de manual», a pie de etapa en la Tierra de Campos.</span></span></a>
+    </div>
+    <div class="camino__cta">
+      <p>Descarga gratis y activa el Camino de Santiago</p>
+      <div class="marco-tiendas">
+        <a class="insignia" href="https://apps.apple.com/app/id6759716898?ct=web_camino"><img src="img/tiendas/app-store-es.svg" alt="Descárgalo en el App Store" width="144" height="48"></a>
+        <a class="insignia" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;referrer=utm_source%3Dweb%26utm_medium%3Dboton%26utm_content%3Dcamino"><img src="img/tiendas/google-play-es.png" alt="Disponible en Google Play" width="162" height="48"></a>
+      </div>
+      <p class="camino__credito">Trazado del Camino de Santiago © IGN-CNIG / FEAACS (CC BY 4.0)</p>
+    </div>
   </div>
 </section>
 
@@ -503,6 +590,7 @@ section[id]{scroll-margin-top:76px}
         <h2 class="capitular">Este mapa no lleva fronteras: lo dibujan las iglesias.</h2>
         <img src="img/mapa-iglesias.webp" alt="Mapa del norte de España formado por los puntos de las iglesias románicas del catálogo" width="2000" height="938" loading="lazy">
         <p class="mapa__pie">Cada punto, un templo. De mediana, la siguiente iglesia está a 1,9 km.</p>
+        <p class="mapa__pie mapa__camino"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg><span>Y encima, si quieres, <strong>el Camino de Santiago</strong>: actívalo con la vieira y verás sus 880 etapas cruzando el mapa del románico.</span></p>
       </div>
       <div class="censo">
         <h3>Censo por provincias</h3>
@@ -579,8 +667,9 @@ section[id]{scroll-margin-top:76px}
       <li class="paso"><div class="arco paso__n" aria-hidden="true">II</div><h3>Acércate</h3><p>El punto se vuelve icono, y el icono, fotografía con su nombre.</p></li>
       <li class="paso"><div class="arco paso__n" aria-hidden="true">III</div><h3>Lee</h3><p>Su ficha completa, con el rigor de las fuentes.</p></li>
       <li class="paso"><div class="arco paso__n" aria-hidden="true">IV</div><h3>Ve</h3><p>Un toque y tu app de mapas te lleva hasta la puerta.</p></li>
-      <li class="paso"><div class="arco paso__n" aria-hidden="true">V</div><h3>Guarda tus favoritas</h3><p>Con tu cuenta gratuita, marca las iglesias que quieres ver y filtra el mapa solo con ellas.</p></li>
-      <li class="paso"><div class="arco paso__n" aria-hidden="true">VI</div><h3>Valora, comenta y fotografía</h3><p>Puntúa cada visita y deja comentarios útiles para otros viajeros: horarios, accesos, quién tiene la llave… y cuelga tus fotos si eres Premium.</p></li>
+      <li class="paso"><div class="arco paso__n" aria-hidden="true">V</div><h3>Sigue el Camino de Santiago</h3><p>Actívalo con la vieira: el trazado aparece sobre el mapa. Toca un tramo para ver su etapa y sus kilómetros, y las iglesias que te esperan a un paso.</p></li>
+      <li class="paso"><div class="arco paso__n" aria-hidden="true">VI</div><h3>Guarda tus favoritas</h3><p>Con tu cuenta gratuita, marca las iglesias que quieres ver y filtra el mapa solo con ellas.</p></li>
+      <li class="paso"><div class="arco paso__n" aria-hidden="true">VII</div><h3>Valora, comenta y fotografía</h3><p>Puntúa cada visita y deja comentarios útiles para otros viajeros: horarios, accesos, quién tiene la llave… y cuelga tus fotos si eres Premium.</p></li>
     </ol>
   </div>
 </section>
@@ -589,7 +678,7 @@ section[id]{scroll-margin-top:76px}
   <div class="wrap">
     <p class="rubrica">Folio V · Para el viajero</p>
     <div class="planes">
-      <div class="plan"><h3>Peregrino</h3><p class="plan__precio">Sin cuenta · gratis</p><p class="plan__texto">Mapa, búsqueda, fichas y navegación. Con anuncios.</p></div>
+      <div class="plan"><h3>Peregrino</h3><p class="plan__precio">Sin cuenta · gratis</p><p class="plan__texto">Mapa, búsqueda, fichas, navegación y el Camino de Santiago. Con anuncios.</p></div>
       <div class="plan"><h3>Cofrade</h3><p class="plan__precio">Cuenta gratuita</p><p class="plan__texto">Además, favoritos, valoraciones y comentarios para la comunidad.</p></div>
       <div class="plan plan--premium"><h3>Premium</h3><p class="plan__precio"><strong>0,99 € el primer año</strong> · después, 2,99 €/año</p><p class="plan__texto">Sin anuncios, mapa más amplio, filtrado avanzado, fichas académicas y galería fotográfica completa (incluidas tus propias fotos en comentarios). Ayuda a expandir la comunidad.</p></div>
     </div>
@@ -607,10 +696,12 @@ section[id]{scroll-margin-top:76px}
         <p>Cuéntanos qué dispositivo usas y, si es un error de datos o de geolocalización de una iglesia, su nombre y localidad. Respuesta habitual: 24–48 h laborables.</p>
       </div>
       <div class="preguntas">
-        <details open><summary>¿Qué es Románico Maps?</summary><p>Románico Maps es una aplicación para iPhone y Android que reúne en un mapa casi 7.000 iglesias, ermitas y monasterios románicos geolocalizados, con su datación, su historia, su estado de conservación y sus restos románicos.</p></details>
+        <details open><summary>¿Qué es Románico Maps?</summary><p>Románico Maps es una aplicación para iPhone y Android que reúne en un mapa casi 7.000 iglesias, ermitas y monasterios románicos geolocalizados, con su datación, su historia, su estado de conservación y sus restos románicos, y el Camino de Santiago, con sus etapas y kilómetros.</p></details>
         <details><summary>¿Necesito registrarme para usar la app?</summary><p>No. El mapa, la búsqueda y la navegación funcionan sin cuenta. El registro gratuito añade favoritos, valoraciones y comentarios.</p></details>
         <details><summary>¿Qué incluye la suscripción Premium y cuánto cuesta?</summary><p>Premium retira los anuncios y te da un mapa más amplio, filtrado avanzado, fichas académicas y la galería fotográfica completa, incluidas tus propias fotos en los comentarios. Además, ayuda a expandir la comunidad. Cuesta 0,99 € el primer año y, después, 2,99 € al año. Se gestiona desde la tienda de tu dispositivo.</p></details>
-        <details><summary>¿Puedo usar Románico Maps para preparar rutas románicas?</summary><p>En un futuro podrás dar de alta rutas románicas propias o seguir rutas recomendadas por zonas y duraciones específicas. En este momento, Románico Maps solo geolocaliza iglesias y permite pasar la ubicación a tu aplicación de navegación del móvil. Románico Maps puede serte muy útil como herramienta de registro de favoritas y llevarlas seleccionadas de casa.</p></details>
+        <details><summary>¿Puedo usar Románico Maps para preparar rutas románicas?</summary><p>Sí. Puedes marcar como favoritas las iglesias que quieres ver y filtrar el mapa solo con ellas, y activar el Camino de Santiago con el botón de la vieira para ver sus etapas y las iglesias románicas que quedan junto a ellas. Al elegir una iglesia, la app pasa su ubicación a tu aplicación de navegación. Más adelante podrás crear tus propias rutas románicas y seguir rutas recomendadas.</p></details>
+        <details><summary>¿Cómo veo el Camino de Santiago en el mapa?</summary><p>Toca el botón de la vieira, a la derecha del mapa. Aparece el trazado del Camino de Santiago, cada ruta de un color. Toca un tramo para ver la ruta, la etapa y sus kilómetros. Vuelve a tocar la vieira para ocultarlo.</p></details>
+        <details><summary>¿Qué rutas del Camino de Santiago incluye?</summary><p>Las 62 rutas del trazado oficial del IGN-CNIG y la Federación de Asociaciones de Amigos del Camino de Santiago en España y Portugal: el Camino Francés, el del Norte, el Primitivo, el Portugués, la Vía de la Plata y muchas más, con sus 880 etapas.</p></details>
         <details><summary>¿Qué tipo de patrimonio incluye la app?</summary><p>Principalmente iglesias, ermitas, monasterios, colegiatas y catedrales románicas, además de templos prerrománicos, cada uno con su ficha y su ubicación.</p></details>
         <details><summary>He visto un dato incorrecto en una iglesia</summary><p>Gracias por ayudarnos a mejorar el catálogo. Escríbenos a soporte@romanicomaps.com con el nombre de la iglesia y su localidad, o deja un comentario en su ficha indicando el error. Revisamos todos.</p></details>
       </div>
