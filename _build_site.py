@@ -519,8 +519,8 @@ def cabecera(archivo, extra="", robots="index, follow"):
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
 {alternos}<meta name="theme-color" content="#F1EADB">
-<link rel="icon" href="{LOGO}">
-<link rel="apple-touch-icon" href="{LOGO}">
+<link rel="icon" href="{marca.ICONO}">
+<link rel="apple-touch-icon" href="{marca.ICONO}">
 <meta property="og:site_name" content="{esc(NOMBRE)}">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{d}">
@@ -556,7 +556,7 @@ def datos_estructurados(idioma="es"):
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Organization", "@id": org, "name": EMPRESA, "url": f"{DOMINIO}/",
-             "logo": f"{DOMINIO}/{LOGO}",
+             "logo": f"{DOMINIO}/{marca.LOGO_PNG}",
              "contactPoint": {"@type": "ContactPoint", "email": EMAIL,
                               "contactType": "customer support", "availableLanguage": ["es"]}},
             {"@type": "WebSite", "@id": f"{DOMINIO}/#website", "url": f"{DOMINIO}/", "name": NOMBRE,

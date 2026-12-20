@@ -16,7 +16,9 @@ EMAIL = "soporte@romanicomaps.com"
 APP_ID = "6759716898"
 APP_URL = f"https://apps.apple.com/app/id{APP_ID}"
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.romanicomaps"
-LOGO = "logo_romanico_maps.png"            # en la raíz del sitio
+LOGO = "logo_romanico_maps.webp"           # en la raíz del sitio; 384 px (nítido hasta 120 px en pantallas 3×)
+LOGO_PNG = "logo_romanico_maps.png"        # 512 px: datos estructurados y enlaces externos (correos)
+ICONO = "icono-app-180.png"                # favicon y apple-touch-icon
 
 # Cifra del catálogo tal como se anuncia en la web (portada y fichas).
 CIFRA_IGLESIAS = "casi 7.000"
