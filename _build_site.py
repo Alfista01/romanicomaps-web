@@ -108,6 +108,12 @@ PAGINAS = {
         descripcion=("Quase 7.000 igrejas românicas de Espanha e 184 de Portugal num só mapa, com ficha, "
                      "fotografias e como lá chegar. Aplicação gratuita para iPhone e Android."),
         idioma="pt-PT", og_tipo="website", prioridad="0.9", frecuencia="monthly", alternos="portada"),
+    # R27-b: portada en inglés. Contenido en _src/paginas/en-index.html; la genera pagina_en().
+    "en/index.html": dict(
+        titulo="Románico Maps · The Camino de Santiago and Romanesque Spain & Portugal", nombre="Románico Maps in English",
+        descripcion=("The Camino de Santiago and more than 7,000 Romanesque churches across Spain and Portugal on one "
+                     "map, with stages and history. Free for iPhone and Android."),
+        idioma="en", og_tipo="website", prioridad="0.9", frecuencia="monthly", alternos="portada"),
     # Tematicas: contenido en _src/paginas/<fichero>; aqui solo su SEO.
     "mapa-romanico-espana.html": dict(
         titulo="Mapa del románico en España | Románico Maps", nombre="Mapa del románico en España",
@@ -200,7 +206,7 @@ URLS_LEGALES = ("condiciones-uso.html", "privacidad.html", "aviso-legal.html", "
 # hreflang (CMO-PT2): grupos de páginas equivalentes en cada idioma. Una página con
 # alternos="<grupo>" enlaza a todas las de su grupo (Google exige que sea recíproco).
 ALTERNOS = {
-    "portada": {"es": "index.html", "pt-PT": "pt/index.html", "x-default": "index.html"},
+    "portada": {"es": "index.html", "pt-PT": "pt/index.html", "en": "en/index.html", "x-default": "index.html"},
 }
 # L8: cada legal en español con su hermana en /pt/.
 ALTERNOS.update({f"legal:{a}": {"es": a, "pt-PT": f"pt/{a}", "x-default": a}
@@ -645,7 +651,7 @@ def documento_pt(archivo, cuerpo_html, css_extra=""):
            '<header class="cabecera"><div class="env barra">\n'
            f'  <a class="marca" href="pt/"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
            f'  <nav class="idiomas" aria-label="Idioma"><a href="{es}" hreflang="es" lang="es">ES</a>'
-           '<span aria-current="page">PT</span></nav>\n'
+           '<span aria-current="page">PT</span><a href="en/" hreflang="en" lang="en">EN</a></nav>\n'
            '  <a class="btn btn--almagre" href="pt/#descarregar">Descarregar</a>\n</div></header>\n'
            f'<main class="env doc">\n{cuerpo_html}\n</main>\n'
            '<footer class="pie"><div class="env">\n'
@@ -655,6 +661,51 @@ def documento_pt(archivo, cuerpo_html, css_extra=""):
            f'  <p>© {HOY.year} Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>\n</div></footer>\n'
            "</body></html>\n")
     # Página anidada: <base> para que logo, estilos y enlaces relativos apunten a la raíz (como /g/).
+    return doc.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
+
+
+# --- R27-b: portada en inglés /en/ ----------------------------------------------------------
+# Botones de texto en inglés (como /pt/): las insignias del repositorio están en español.
+EN_IOS = f"https://apps.apple.com/app/id{marca.APP_ID}?pt={APP_STORE_PT}&ct=web_en"
+EN_PLAY = (f"{marca.PLAY_URL}&hl=en&referrer="
+           "utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Denglish")
+# Legales: de momento enlazan a las españolas, avisando «(in Spanish)», hasta que estén traducidas (R27-b).
+LEGALES_EN = [("privacidad.html", "Privacy (in Spanish)"), ("aviso-legal.html", "Legal notice (in Spanish)"),
+              ("condiciones-uso.html", "Terms of use (in Spanish)"), ("cookies.html", "Cookies (in Spanish)"),
+              ("agradecimientos.html", "Credits (in Spanish)")]
+
+
+def botones_en(sangria=""):
+    return (f'{sangria}<div class="botones-pt">\n'
+            f'{sangria}  <a class="btn btn--tinta" href="{esc(EN_IOS)}">Download on the App Store</a>\n'
+            f'{sangria}  <a class="btn btn--tinta" href="{esc(EN_PLAY)}">Get it on Google Play</a>\n'
+            f'{sangria}</div>')
+
+
+def pagina_en():
+    archivo = "en/index.html"
+    p = PAGINAS[archivo]
+    cuerpo = sin_comentario_inicial((SRC / "paginas" / "en-index.html").read_text(encoding="utf-8")).strip()
+    cuerpo = rellenar(cuerpo, {"BOTONES": botones_en("  ")}, "en-index.html")
+    css = (marca.css() + (SRC / "interior.css").read_text(encoding="utf-8")
+           + (SRC / "idiomas.css").read_text(encoding="utf-8") + (SRC / "pt.css").read_text(encoding="utf-8")
+           + (SRC / "en.css").read_text(encoding="utf-8"))
+    ld = webpage_ld(archivo) if "nombre" in p else ""
+    leg = "".join(f'\n    <a href="{a}" hreflang="es">{esc(t)}</a>' for a, t in LEGALES_EN)
+    doc = (cabecera(archivo, f"{marca.FUENTES}\n{ld}<style>\n{css}</style>") + "</head>\n<body>\n"
+           '<header class="cabecera"><div class="env barra">\n'
+           f'  <a class="marca" href="en/"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
+           '  <nav class="idiomas" aria-label="Language"><a href="./" hreflang="es" lang="es">ES</a>'
+           '<a href="pt/" hreflang="pt-PT" lang="pt-PT">PT</a><span aria-current="page">EN</span></nav>\n'
+           '  <a class="btn btn--almagre" href="en/#download">Download</a>\n</div></header>\n'
+           f'<main class="env doc">\n{cuerpo}\n</main>\n'
+           '<footer class="pie"><div class="env">\n'
+           '  <nav aria-label="Language">\n    <a href="en/">Home</a>\n'
+           '    <a href="./" hreflang="es" lang="es">Versión en español</a>\n'
+           '    <a href="pt/" hreflang="pt-PT" lang="pt-PT">Versão em português</a>\n  </nav>\n'
+           f'  <nav aria-label="Legal information">{leg}\n  </nav>\n'
+           f'  <p>© {HOY.year} Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>\n</div></footer>\n'
+           "</body></html>\n")
     return doc.replace('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<base href="/">', 1)
 
 
@@ -704,6 +755,7 @@ def construir():
         salida.update(paginas_newsletter())
     salida.update(paginas_campana())   # R15
     salida["pt/index.html"] = pagina_pt()   # CMO-PT2
+    salida["en/index.html"] = pagina_en()   # R27-b
     salida["sitemap.xml"] = sitemap(salida)
     salida["robots.txt"] = robots()
     salida["CNAME"] = "romanicomaps.com"
