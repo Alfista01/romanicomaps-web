@@ -1,0 +1,23 @@
+# Románico Maps
+
+> Guía del patrimonio románico de España y Portugal. El sitio reúne fichas públicas de monumentos y guías en español, portugués e inglés. La aplicación móvil para iPhone y Android incluye un mapa de los templos y el trazado del Camino de Santiago.
+
+## Guías
+
+- [Mapa del románico en España](https://romanicomaps.com/mapa-romanico-espana.html): qué monumentos cubre el mapa y cómo encontrar iglesias cercanas.
+- [Románico en el Camino de Santiago](https://romanicomaps.com/romanico-camino-de-santiago.html): paradas seleccionadas y cómo localizar templos por etapa.
+- [Románico en Portugal](https://romanicomaps.com/romanico-portugal.html): mapa y fichas de monasterios del norte de Portugal.
+- [Iglesias románicas](https://romanicomaps.com/iglesias-romanicas.html)
+- [Monasterios románicos](https://romanicomaps.com/monasterios-romanicos.html)
+- [Rutas románicas](https://romanicomaps.com/rutas-romanicas.html)
+
+## Fuentes y catálogo
+
+- [Metodología, fuentes y créditos](https://romanicomaps.com/agradecimientos.html): origen de los datos, elaboración de las descripciones y atribución de imágenes.
+- [Sitemap de monumentos](https://romanicomaps.com/i/sitemap.xml): las fichas canónicas incluyen nombre, localidad, datación y fuente cuando está disponible.
+- [Sitemap de guías y páginas](https://romanicomaps.com/sitemap.xml): versiones en español, portugués e inglés.
+
+## Aplicación
+
+- [App Store](https://apps.apple.com/app/id6759716898)
+- [Google Play](https://play.google.com/store/apps/details?id=com.romanicomaps)

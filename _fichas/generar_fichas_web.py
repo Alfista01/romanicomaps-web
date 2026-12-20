@@ -200,6 +200,12 @@ def descripcion(ig: dict) -> str:
     return " · ".join(partes)
 
 
+def titulo_ficha(nombre: str, ciudad: str | None, region: str | None) -> str:
+    lugar = ", ".join(dict.fromkeys(p for p in (ciudad, region) if p))
+    sufijo = f" en {lugar}" if lugar else ""
+    return f"{nombre}{sufijo} | Románico Maps"
+
+
 ROBOTS_ABIERTA = "index, follow"
 ROBOTS_CERRADA = "noindex, nofollow"
 
@@ -285,7 +291,7 @@ def render(ig: dict, portada: str, css: str = "", indexable: bool = False) -> st
 <!-- Indexacion por tandas (_fichas/estado/indexacion.json). El robots.txt debe
      seguir permitiendo el rastreo para que esta etiqueta pueda leerse. -->
 <meta name="robots" content="{robots}">
-<title>{esc(ig.get('nombre'))} · Románico Maps</title>
+<title>{esc(titulo_ficha(ig.get('nombre'), ig.get('ciudad'), ig.get('provincia')))}</title>
 <meta name="description" content="{esc(descripcion(ig))}">
 <link rel="canonical" href="{esc(canonica)}">
 <meta property="og:type" content="article">

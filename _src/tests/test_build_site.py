@@ -100,7 +100,7 @@ class TestSitio(unittest.TestCase):
                 self.assertIn("img/tiendas/app-store-es.svg", doc)
             else:   # /pt/ y /en/: insignias oficiales en su idioma
                 self.assertIn(MOD.marca.INSIGNIAS[MOD.PAGINAS[archivo]["idioma"]][0], doc)
-        self.assertEqual(len(MOD.TEMATICAS), 12)   # 4 temáticas × 3 idiomas (20-dic-2026)
+        self.assertEqual(len(MOD.TEMATICAS), 18)   # 6 temáticas × 3 idiomas
 
     def test_portadas_pt_en_misma_estructura_que_la_espanola(self):
         roto = dict(self.salida, **{"en/index.html": self.salida["en/index.html"].replace("<h3>", "<p>", 1)})

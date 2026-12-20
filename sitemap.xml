@@ -1,183 +1,291 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://romanicomaps.com/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/mapa-romanico-espana.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/mapa-romanico-espana.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/iglesias-romanicas.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/iglesias-romanicas.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/rutas-romanicas.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/rutas-romanicas.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/monasterios-romanicos.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/monasterios-romanicos.html"/>
+  </url>
+  <url>
+    <loc>https://romanicomaps.com/romanico-camino-de-santiago.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/romanico-camino-de-santiago.html"/>
+  </url>
+  <url>
+    <loc>https://romanicomaps.com/romanico-portugal.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/romanico-portugal.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/privacidad.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/privacidad.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/aviso-legal.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/aviso-legal.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/agradecimientos.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/agradecimientos.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/condiciones-uso.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/condiciones-uso.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/cookies.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/cookies.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/cookies.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/cookies.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/privacidad.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/privacidad.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/aviso-legal.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/aviso-legal.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/agradecimientos.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/agradecimientos.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/condiciones-uso.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/condiciones-uso.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/mapa-romanico-espana.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/mapa-romanico-espana.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/mapa-romanico-espana.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/mapa-romanico-espana.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/mapa-romanico-espana.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/iglesias-romanicas.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/iglesias-romanicas.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/iglesias-romanicas.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/iglesias-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/iglesias-romanicas.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/rutas-romanicas.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/rutas-romanicas.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/rutas-romanicas.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/rutas-romanicas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/rutas-romanicas.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/pt/monasterios-romanicos.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/monasterios-romanicos.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/monasterios-romanicos.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/monasterios-romanicos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/monasterios-romanicos.html"/>
+  </url>
+  <url>
+    <loc>https://romanicomaps.com/pt/romanico-camino-de-santiago.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/romanico-camino-de-santiago.html"/>
+  </url>
+  <url>
+    <loc>https://romanicomaps.com/en/romanico-camino-de-santiago.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/romanico-camino-de-santiago.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/romanico-camino-de-santiago.html"/>
+  </url>
+  <url>
+    <loc>https://romanicomaps.com/pt/romanico-portugal.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/romanico-portugal.html"/>
+  </url>
+  <url>
+    <loc>https://romanicomaps.com/en/romanico-portugal.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/romanico-portugal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/romanico-portugal.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/privacidad.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/privacidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/privacidad.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/aviso-legal.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/aviso-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/aviso-legal.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/agradecimientos.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/agradecimientos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/agradecimientos.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/condiciones-uso.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/condiciones-uso.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/condiciones-uso.html"/>
   </url>
   <url>
     <loc>https://romanicomaps.com/en/cookies.html</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://romanicomaps.com/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/cookies.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/cookies.html"/>
   </url>
 </urlset>

@@ -231,6 +231,16 @@ PAGINAS = {
         etiqueta="Monasterios románicos", cuerpo="paginas/monasterios-romanicos.html",
         descripcion="Descubre monasterios románicos en España y otros enclaves medievales con Románico Maps, una guía geolocalizada del patrimonio románico.",
         og_tipo="article", prioridad="0.8", frecuencia="monthly"),
+    "romanico-camino-de-santiago.html": dict(
+        titulo="Románico en el Camino de Santiago | Románico Maps", nombre="Románico en el Camino de Santiago",
+        etiqueta="Románico en el Camino", cuerpo="paginas/romanico-camino-de-santiago.html",
+        descripcion="Localiza iglesias románicas cerca del Camino de Santiago. Consulta ejemplos del Camino Francés, activa el trazado y planifica paradas por etapa.",
+        og_tipo="article", prioridad="0.8", frecuencia="monthly"),
+    "romanico-portugal.html": dict(
+        titulo="Románico en Portugal: mapa e iglesias | Románico Maps", nombre="Románico en Portugal",
+        etiqueta="Románico en Portugal", cuerpo="paginas/romanico-portugal.html",
+        descripcion="Explora el románico de Portugal en el mapa y consulta fichas de monasterios como Pombeiro, Paço de Sousa y Vila Boa do Bispo.",
+        og_tipo="article", prioridad="0.8", frecuencia="monthly"),
     "privacidad.html": dict(
         titulo="Política de privacidad · Románico Maps",
         descripcion="Política de privacidad de la app y la web de Románico Maps: qué datos se tratan, para qué y cómo ejercer tus derechos.",
@@ -312,6 +322,16 @@ TRAD_TEMATICAS = {
                   "Descubra mosteiros românicos em Espanha e outros locais medievais com o Románico Maps, um guia geolocalizado do património românico."),
         "en": ("Romanesque monasteries in Spain | Románico Maps", "Romanesque monasteries in Spain", "Romanesque monasteries",
                "Discover Romanesque monasteries in Spain and other medieval sites with Románico Maps, a geolocated guide to Romanesque heritage.")},
+    "romanico-camino-de-santiago.html": {
+        "pt-PT": ("Românico no Caminho de Santiago | Románico Maps", "Românico no Caminho de Santiago", "Românico no Caminho",
+                  "Encontre igrejas românicas perto do Caminho de Santiago. Veja exemplos do Caminho Francês, ative o traçado e planeie paragens por etapa."),
+        "en": ("Romanesque churches on the Camino de Santiago | Románico Maps", "Romanesque churches on the Camino de Santiago", "Romanesque on the Camino",
+               "Find Romanesque churches near the Camino de Santiago, explore examples on the French Way and plan stops stage by stage.")},
+    "romanico-portugal.html": {
+        "pt-PT": ("Românico em Portugal: mapa e igrejas | Románico Maps", "Românico em Portugal", "Românico em Portugal",
+                  "Explore o românico de Portugal no mapa e consulte fichas de mosteiros como Pombeiro, Paço de Sousa e Vila Boa do Bispo."),
+        "en": ("Romanesque architecture in Portugal: map and churches | Románico Maps", "Romanesque architecture in Portugal", "Romanesque in Portugal",
+               "Explore Romanesque Portugal on the map and see the catalogue entries for Pombeiro, Paço de Sousa and Vila Boa do Bispo monasteries.")},
 }
 for _a, _trad in TRAD_TEMATICAS.items():
     PAGINAS[_a]["alternos"] = f"tem:{_a}"
@@ -502,7 +522,7 @@ def md2html(md):
 FUENTES_PORTADA = marca.FUENTES
 
 
-def cabecera(archivo, extra="", robots="index, follow"):
+def cabecera(archivo, extra="", robots="index, follow, max-image-preview:large"):
     p = PAGINAS[archivo]
     url = url_de(archivo)
     imagen = f"{DOMINIO}/{p.get('imagen', IMAGEN_SOCIAL)}"   # CMO-FB1: tarjeta propia por página
@@ -665,9 +685,20 @@ def portada(idioma="es"):
 # Misma identidad que la portada y las fichas: marca.css + _src/interior.css.
 def webpage_ld(archivo):
     p, url = PAGINAS[archivo], url_de(archivo)
+    idioma = p.get("idioma", "es")
+    inicio = url_de(PREFIJO[idioma] + "index.html")
+    migas = {
+        "@type": "BreadcrumbList", "@id": f"{url}#migas",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": UI[idioma]["portada"], "item": inicio},
+            {"@type": "ListItem", "position": 2, "name": p["nombre"], "item": url},
+        ],
+    }
     datos = {"@context": "https://schema.org", "@type": "WebPage", "@id": f"{url}#webpage", "url": url,
-             "name": p["nombre"], "description": p["descripcion"], "inLanguage": p.get("idioma", "es"),
-             "isPartOf": {"@id": f"{DOMINIO}/#website"}}
+             "name": p["nombre"], "description": p["descripcion"], "inLanguage": idioma,
+             "breadcrumb": migas, "about": {"@id": f"{DOMINIO}/#app"},
+             "isPartOf": {"@id": f"{DOMINIO}/#website"},
+             "publisher": {"@id": f"{DOMINIO}/#organization"}}
     texto = json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
     return f'<script type="application/ld+json">\n{texto}\n</script>\n'
 
@@ -688,7 +719,7 @@ def pie_interior(idioma="es"):
             f'  <p>© {HOY.year} Románico Maps · GATE2K Management Solutions · romanicomaps.com</p>\n</div></footer>\n')
 
 
-def pagina_interior(archivo, cuerpo_html, robots="index, follow", con_descarga=False):
+def pagina_interior(archivo, cuerpo_html, robots="index, follow, max-image-preview:large", con_descarga=False):
     """Temáticas, legales y páginas de campaña, en cualquiera de los tres idiomas."""
     p = PAGINAS[archivo]
     idioma = p.get("idioma", "es")
@@ -700,7 +731,10 @@ def pagina_interior(archivo, cuerpo_html, robots="index, follow", con_descarga=F
         css += (SRC / "idiomas.css").read_text(encoding="utf-8")
         selector = f"  {selector}\n"
     bloque = ""
+    migas = ""
     if con_descarga:
+        migas = (f'<nav class="migas" aria-label="{u["portada"]}"><a href="{u["inicio"]}">{u["portada"]}</a>'
+                 f' <span aria-hidden="true">/</span> <span aria-current="page">{esc(p["nombre"])}</span></nav>\n')
         otras = "".join(f'<a href="{a}">{esc(PAGINAS[a]["etiqueta"])}</a>'
                         for a in de_idioma(TEMATICAS, idioma) if a != archivo)
         bloque = (f'<section class="cta">\n  <h2>{u["cta_h2"]}</h2>\n  <p>{u["cta_p"]}</p>\n'
@@ -711,7 +745,7 @@ def pagina_interior(archivo, cuerpo_html, robots="index, follow", con_descarga=F
            f'  <a class="marca" href="{u["inicio"]}"><img src="{LOGO}" alt="" width="38" height="38"><span>Románico Maps</span></a>\n'
            + selector +
            f'  <a class="btn btn--almagre" href="{u["inicio"]}#{u["ancla"]}">{u["descargar"]}</a>\n</div></header>\n'
-           f'<main class="env doc">\n{cuerpo_html}\n{bloque}</main>\n'
+           f'<main class="env doc">\n{migas}{cuerpo_html}\n{bloque}</main>\n'
            + pie_interior(idioma) + "</body></html>\n")
     return con_base(archivo, doc)
 
@@ -873,15 +907,18 @@ def lastmods_actuales():
 def sitemap(salida):
     previas = lastmods_actuales()
     filas = []
-    entradas = [(a, p["prioridad"], p["frecuencia"]) for a, p in PAGINAS.items() if p.get("sitemap", True)]
-    for archivo, prioridad, frecuencia in entradas:
+    for archivo, pagina in PAGINAS.items():
+        if not pagina.get("sitemap", True):
+            continue
         disco = RAIZ / archivo
         sin_cambios = archivo not in salida or (disco.exists() and disco.read_text(encoding="utf-8") == salida[archivo])
         fecha = previas.get(archivo) if sin_cambios and previas.get(archivo) else HOY.isoformat()
-        filas.append(f"  <url>\n    <loc>{url_de(archivo)}</loc>\n    <lastmod>{fecha}</lastmod>\n"
-                     f"    <changefreq>{frecuencia}</changefreq>\n    <priority>{prioridad}</priority>\n  </url>")
+        alternos = "".join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{url_de(a)}"/>\n'
+                           for h, a in ALTERNOS.get(pagina.get("alternos"), {}).items())
+        filas.append(f"  <url>\n    <loc>{url_de(archivo)}</loc>\n    <lastmod>{fecha}</lastmod>\n{alternos}  </url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(filas) + "\n</urlset>\n")
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(filas) + "\n</urlset>\n")
 
 
 def robots():

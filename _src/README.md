@@ -11,6 +11,13 @@ tiene su único sitio de edición:
 | Páginas temáticas | `mapa-romanico-espana.html`, `iglesias-romanicas.html`, `rutas-romanicas.html`, `monasterios-romanicos.html` | `_src/paginas/<fichero>` (texto), `_build_site.py` (SEO en `PAGINAS`), `_src/interior.css` (estilo) | `python3 _build_site.py` |
 | Fichas | `i/…` | `_fichas/` (ver su README) | tarea nocturna 23:40 |
 
+## Búsqueda y analítica web
+
+- Las guías del Camino de Santiago y de Portugal se generan en ES, PT y EN. Sus alternos salen de la misma configuración que el sitemap principal. Las fichas conservan su propio sitemap y sus URLs.
+- `consentimiento.js` se carga desde la portada, las páginas temáticas y las fichas. Contiene el destino web `G-BGSDRV5NWC` de la propiedad «romanicomaps». Las campañas de Google Ads y Meta se habilitan con una preferencia independiente.
+- `clic_tienda` se envía al flujo «Románico Maps · Web» con `plataforma`, `tipo_pagina` e `idioma`. Cuenta un clic hacia una tienda. Las instalaciones se consultan en los flujos de la app o en las consolas de las tiendas. Las redirecciones automáticas de las páginas de campaña no generan este evento de clic.
+- En GA4, comprobar `page_view` y `clic_tienda` en «Informes → Resumen en tiempo real». Para excluir la actividad de las aplicaciones, filtrar por el flujo «Románico Maps · Web».
+
 ## Identidad común (portada y fichas)
 
 Colores, tipografías, logo, botones, arco, insignias de las tiendas, datos de
