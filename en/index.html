@@ -27,7 +27,8 @@
 <meta name="twitter:description" content="Almost 7,000 geolocated Romanesque churches and monasteries and the Camino de Santiago on the map, with dating, history and condition. Free on iPhone and Android.">
 <meta name="twitter:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">
 <meta name="apple-itunes-app" content="app-id=6759716898">
-<link rel="preload" as="image" href="img/beato-silos-dragon.webp">
+<link rel="preload" as="image" href="img/beato-silos-dragon.webp" media="(max-width:1199px)">
+<link rel="preload" as="image" href="img/beato-app-escritorio.webp" media="(min-width:1200px)">
 <link href="/fuentes/fuentes.css" rel="stylesheet"><script>window.RM_CFG={googleAds:"AW-18609108582",googleAdsConversion:"AW-18609108582/msyDCLv94cMdEObswalF",metaPixel:"1934118181274623"};</script><script src="/consentimiento.js" defer></script>
 <script type="application/ld+json">
 {
@@ -431,6 +432,18 @@ section[id]{scroll-margin-top:76px}
 .idiomas-portada a:hover{color:var(--almagre)}
 /* Botón «Nuevo: activa el Camino de Santiago» (20-dic-2026): ficha de pergamino con doble filete dorado y
    sello de almagre con la vieira. Sin la sombra de texto del titular, que lo dejaba borroso. */
+/* Conexión con la app de las tiendas (20-dic-2026, propuesta para Antonio). Mismo fichero que el logo de la
+   cabecera: no añade descargas. En ordenador (≥1200 px) el icono y el móvil van dentro del fondo. */
+.sello-app{display:block;width:96px;height:96px;margin:0 auto 20px;border-radius:22px;border:3px solid #E0A000;
+  outline:1px solid rgba(224,160,0,.6);outline-offset:3px;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+@media (min-width:1200px){
+  .incipit{background-image:url(img/beato-app-escritorio.webp);background-position:right center}
+  .incipit::before{background:linear-gradient(90deg,rgba(16,11,6,.84) 0%,rgba(16,11,6,.72) 40%,rgba(16,11,6,.3) 56%,rgba(16,11,6,0) 66%)}
+  .titular{margin:0;max-width:640px;text-align:left}
+  .lema,.incipit h1,.entradilla{margin-left:0;margin-right:0}
+  .incipit h1{font-size:clamp(52px,4.8vw,84px)}
+  .sello-app{display:none}
+}
 .pastilla-camino__env{margin:12px 0 28px}
 .pastilla-camino{display:inline-flex;align-items:center;gap:14px;padding:8px 22px 8px 8px;text-align:left;
   background:rgba(248,243,232,.97);color:var(--tinta);text-decoration:none;text-shadow:none;
@@ -545,6 +558,7 @@ section[id]{scroll-margin-top:76px}
 <section id="incipit" class="incipit">
   <div class="wrap">
     <div class="titular">
+      <img class="sello-app" src="logo_romanico_maps.png" alt="Románico Maps app icon" width="96" height="96">
       <p class="rubrica">Incipit</p>
       <p class="lema">The definitive visual guide to the Romanesque churches of the Iberian Peninsula</p>
       <h1>A thousand years await you<br><em>just around the bend in the road.</em></h1>
