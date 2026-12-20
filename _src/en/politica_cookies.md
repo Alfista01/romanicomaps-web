@@ -23,7 +23,7 @@ We use technical storage to remember your preferences. You can give separate per
 | Name and technology | Provider | Purpose | Duration | Does it need consent? |
 |---|---|---|---|---|
 | `rm_cookies` — local storage | Románico Maps | Remember whether you accepted or refused and the date of your choice | 12 months from your choice, or until you clear the site data | No. It is used only to manage your consent preferences |
-| `rm_ga` and `rm_ga_*` — cookies | Google Analytics 4 | Distinguish browsers and maintain session state to measure visits and app store clicks | Up to 180 days | Yes. Analytics |
+| `_ga` and `_ga_BGSDRV5NWC` — cookies | Google Analytics 4 | Distinguish browsers and maintain session state to measure visits and app store clicks | Up to 180 days | Yes. Analytics |
 | `rm_origen` — session storage | Románico Maps | Remember which campaign the visit comes from and add that reference to the app download link | For the tab session; it is deleted when the session ends | Yes. Campaign measurement |
 | `_gcl_au` — cookie | Google Ads | Help measure ad results, including clicks on the download buttons | 90 days | Yes. Campaign measurement |
 | `_gcl_aw` — cookie | Google Ads | Store information about a click on a Google ad so that a later click on a download button can be attributed to that campaign | 90 days | Yes. Campaign measurement |
