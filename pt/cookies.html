@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://romanicomaps.com/pt/cookies.html">
 <link rel="alternate" hreflang="es" href="https://romanicomaps.com/cookies.html">
 <link rel="alternate" hreflang="pt-PT" href="https://romanicomaps.com/pt/cookies.html">
+<link rel="alternate" hreflang="en" href="https://romanicomaps.com/en/cookies.html">
 <link rel="alternate" hreflang="x-default" href="https://romanicomaps.com/cookies.html">
 <meta name="theme-color" content="#F1EADB">
 <link rel="icon" href="logo_romanico_maps.png">
@@ -119,16 +120,33 @@ h1,h2,h3{font-weight:400;margin:0}
 .tabla th,.tabla td{border:1px solid rgba(35,29,21,.22);padding:.5em .6em;text-align:left;vertical-align:top}
 .tabla th{background:rgba(35,29,21,.06);font-weight:600}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
-/* Selector de idioma ES | PT (portada /pt/ y páginas legales con versión portuguesa, L8). */
+/* Selector de idioma ES · PT · EN (páginas interiores con versiones en otros idiomas: legales y temáticas). */
 .idiomas{display:flex;align-items:center;gap:4px;font-family:"Marcellus SC",serif;letter-spacing:.12em;font-size:15px}
 .idiomas a{padding:6px 8px;color:var(--tinta-2);text-decoration:none}
 .idiomas a:hover{color:var(--almagre)}
 .idiomas span{padding:6px 10px;background:var(--tinta);color:var(--pergamino-claro)}
+/* En móvil caben logo, selector y botón: selector más compacto y, por debajo de 480 px, solo el logo. */
+@media (max-width:560px){
+  .barra{gap:8px}
+  .idiomas{font-size:13px;letter-spacing:.06em;gap:0}
+  .idiomas a{padding:6px 5px}
+  .idiomas span{padding:5px 7px}
+}
+@media (max-width:480px){.barra:has(.idiomas) .marca span{display:none}}
+/* Botones de tienda en texto para /pt/ y /en/: las insignias oficiales del repositorio están en español.
+   Mismo tamaño y aspecto (negro, borde gris, 48 px) que las insignias, sin los logotipos de las tiendas. */
+.insignia-texto{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  min-width:150px;height:48px;padding:0 16px;background:#000;color:#fff;border:1px solid #A6A6A6;border-radius:8px;
+  text-decoration:none;line-height:1.05;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.insignia-texto small{font-size:11px;letter-spacing:.02em}
+.insignia-texto span{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.insignia-texto:hover{filter:brightness(1.3);color:#fff}
+@media (max-width:520px){.insignia-texto{height:44px;min-width:140px}}
 </style></head>
 <body>
 <header class="cabecera"><div class="env barra">
   <a class="marca" href="pt/"><img src="logo_romanico_maps.png" alt="" width="38" height="38"><span>Románico Maps</span></a>
-  <nav class="idiomas" aria-label="Idioma"><a href="cookies.html" hreflang="es" lang="es">ES</a><span aria-current="page">PT</span><a href="en/" hreflang="en" lang="en">EN</a></nav>
+  <nav class="idiomas" aria-label="Idioma"><a href="cookies.html" hreflang="es" lang="es">ES</a><span aria-current="page">PT</span><a href="en/cookies.html" hreflang="en" lang="en">EN</a></nav>
   <a class="btn btn--almagre" href="pt/#descarregar">Descarregar</a>
 </div></header>
 <main class="env doc">
@@ -140,7 +158,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
 <p><strong>GATE2K MANAGEMENT SOLUTIONS S.L.N.E.</strong></p>
 <p>NIF: ESB85649077</p>
 <p>C/ Lanzarote 15, 28231 Las Rozas de Madrid, Madrid, Espanha.</p>
-<p>Contacto: <a href="mailto:<a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a>">soporte@romanicomaps.com</a>.</p>
+<p>Contacto: <a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a>.</p>
 <h2>O que são os cookies e as tecnologias semelhantes</h2>
 <p>Os cookies são pequenos ficheiros que um site guarda no seu navegador e pode consultar posteriormente. O armazenamento local e o armazenamento de sessão permitem também guardar informação no seu dispositivo. Nesta política explicamos em conjunto a utilização destas tecnologias.</p>
 <p>Utilizamos armazenamento técnico para recordar a sua escolha sobre os cookies. Além disso, se o aceitar, utilizamos cookies e armazenamento de sessão para medir o resultado das nossas campanhas publicitárias. Pode recusá-los e continuar a utilizar o site e as suas ligações de descarga.</p>
@@ -173,12 +191,15 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em}
 <ul><li><a href="https://support.google.com/chrome/answer/95647?hl=pt">Chrome</a>.</li><li><a href="https://support.apple.com/pt-pt/guide/safari/sfri11471/mac">Safari</a>.</li><li><a href="https://support.mozilla.org/pt-PT/kb/limpar-cookies-e-dados-de-sites-no-firefox">Firefox</a>.</li><li><a href="https://support.microsoft.com/pt-pt/microsoft-edge">Edge</a>.</li></ul>
 <h2>Mais informação</h2>
 <p>O fundamento jurídico da medição de campanhas através das tecnologias opcionais descritas é o seu consentimento. Para mais informação sobre o tratamento de dados pessoais, conhecer os seus direitos ou apresentar uma reclamação, consulte a nossa <a href="https://romanicomaps.com/pt/privacidad.html">Política de privacidade</a>.</p>
-<p>Pode contactar-nos através de <a href="mailto:<a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a>">soporte@romanicomaps.com</a>.</p>
+<p>Pode contactar-nos através de <a href="mailto:soporte@romanicomaps.com">soporte@romanicomaps.com</a>.</p>
 </main>
 <footer class="pie"><div class="env">
-  <nav aria-label="Idioma">
+  <nav aria-label="O românico">
     <a href="pt/">Início</a>
-    <a href="cookies.html" hreflang="es" lang="es">Versión en español</a>
+    <a href="pt/mapa-romanico-espana.html">Mapa do românico</a>
+    <a href="pt/iglesias-romanicas.html">Igrejas românicas</a>
+    <a href="pt/rutas-romanicas.html">Rotas românicas</a>
+    <a href="pt/monasterios-romanicos.html">Mosteiros românicos</a>
   </nav>
   <nav aria-label="Informação legal">
     <a href="pt/cookies.html">Cookies</a>
