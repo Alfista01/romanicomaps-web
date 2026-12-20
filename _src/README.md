@@ -96,5 +96,7 @@ Decisión de Antonio: «la página debe ser multilenguaje, y deben ser exactas e
 - Textos comunes de cabecera y pie por idioma: `UI`. Aviso de cookies: `consentimiento.js` (según `<html lang>`).
 - **Si cambia un texto en español, se cambia en los tres.** El generador se niega a escribir si la portada en
   portugués o en inglés no tiene la misma estructura que la española (secciones, títulos, listas, imágenes, enlaces).
-- `/pt/` y `/en/` llevan botones de tienda en texto (`_src/insignias-texto.css`): las insignias oficiales del
-  repositorio están en español. Campañas: `web_portugal*` / `portugal` y `web_en*` / `english` (`enlaces_tienda`).
+- Insignias oficiales de las tiendas en cada idioma (`marca.INSIGNIAS`; PT y EN descargadas el 20-dic de Apple
+  Marketing Tools y de Google Play). Campañas: `web_portugal*` / `portugal` y `web_en*` / `english` (`enlaces_tienda`).
+- Única diferencia de contenido permitida: el aviso del idioma de la app en `/pt/` y `/en/` (`<section class="aviso-idioma">`,
+  decisión de Antonio del 20-dic 21:11). El resto, idéntico a la española.

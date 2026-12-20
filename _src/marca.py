@@ -36,9 +36,18 @@ FUENTES = ('<link href="/fuentes/fuentes.css" rel="stylesheet">'
            '};</script>'
            '<script src="/consentimiento.js" defer></script>')
 
-# Insignias oficiales (Apple Marketing Tools y Google Play, en español), sin modificar.
+# Insignias oficiales (Apple Marketing Tools y Google Play), sin modificar.
 INSIGNIA_APPLE = "img/tiendas/app-store-es.svg"
 INSIGNIA_GOOGLE = "img/tiendas/google-play-es.png"
+# Por idioma (20-dic-2026): (Apple, Google, alt Apple, alt Google, ancho Google a 48 px de alto).
+# PT: App Store «Descarregar na» (pt-PT) y Google Play «Obter no» (pt); EN: en-GB y en.
+INSIGNIAS = {
+    "es": (INSIGNIA_APPLE, INSIGNIA_GOOGLE, "Descárgalo en el App Store", "Disponible en Google Play", 162),
+    "pt-PT": ("img/tiendas/app-store-pt.svg", "img/tiendas/google-play-pt.png",
+              "Descarregar na App Store", "Obter no Google Play", 162),
+    "en": ("img/tiendas/app-store-en.svg", "img/tiendas/google-play-en.png",
+           "Download on the App Store", "Get it on Google Play", 161),
+}
 
 
 def css():
@@ -65,14 +74,15 @@ def url_play(**referrer):
     return f"{PLAY_URL}&referrer={quote(ref, safe='')}" if ref else PLAY_URL
 
 
-def insignias(raiz="", play_url=None, app_url=None, sangria="      "):
+def insignias(raiz="", play_url=None, app_url=None, sangria="      ", idioma="es"):
     """Bloque de insignias. raiz="" para páginas en la raíz; "/" para las fichas (/i/...).
     Por defecto, enlaces con la campaña de la web (R5); las fichas pasan los suyos."""
     play_url = play_url or url_play(utm_source=CAMPANA_WEB, utm_medium="boton")
     app_url = app_url or url_app_store(CAMPANA_WEB)
+    apple, google, alt_apple, alt_google, ancho = INSIGNIAS[idioma]
     return (f'{sangria}<div class="marco-tiendas">\n'
-            f'{sangria}  <a class="insignia" href="{app_url.replace("&", "&amp;")}"><img src="{raiz}{INSIGNIA_APPLE}" '
-            'alt="Descárgalo en el App Store" width="144" height="48"></a>\n'
-            f'{sangria}  <a class="insignia" href="{play_url.replace("&", "&amp;")}"><img src="{raiz}{INSIGNIA_GOOGLE}" '
-            'alt="Disponible en Google Play" width="162" height="48"></a>\n'
+            f'{sangria}  <a class="insignia" href="{app_url.replace("&", "&amp;")}"><img src="{raiz}{apple}" '
+            f'alt="{alt_apple}" width="144" height="48"></a>\n'
+            f'{sangria}  <a class="insignia" href="{play_url.replace("&", "&amp;")}"><img src="{raiz}{google}" '
+            f'alt="{alt_google}" width="{ancho}" height="48"></a>\n'
             f'{sangria}</div>')

@@ -98,8 +98,8 @@ class TestSitio(unittest.TestCase):
             self.assertIn('"@type": "WebPage"', doc)
             if MOD.PAGINAS[archivo].get("idioma", "es") == "es":
                 self.assertIn("img/tiendas/app-store-es.svg", doc)
-            else:   # /pt/ y /en/: botones de tienda en texto (las insignias oficiales están en español)
-                self.assertIn('class="insignia-texto"', doc)
+            else:   # /pt/ y /en/: insignias oficiales en su idioma
+                self.assertIn(MOD.marca.INSIGNIAS[MOD.PAGINAS[archivo]["idioma"]][0], doc)
         self.assertEqual(len(MOD.TEMATICAS), 12)   # 4 temáticas × 3 idiomas (20-dic-2026)
 
     def test_portadas_pt_en_misma_estructura_que_la_espanola(self):

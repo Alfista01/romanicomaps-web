@@ -429,12 +429,35 @@ section[id]{scroll-margin-top:76px}
 .idiomas-portada span{color:var(--almagre);border-bottom:2px solid var(--almagre)}
 .idiomas-portada a{color:var(--tinta-2);text-decoration:none}
 .idiomas-portada a:hover{color:var(--almagre)}
-.pastilla-camino__env{margin:6px 0 26px}
-.pastilla-camino{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 22px;border-radius:999px;background:#E0A000;color:#231D15;
-  text-decoration:none;font-size:19px;line-height:1.25;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.pastilla-camino:hover{background:#F0B41C;color:#231D15}
-.pastilla-camino .vieira{width:24px;height:24px}
-.pastilla-camino strong{font-weight:600}
+/* Botón «Nuevo: activa el Camino de Santiago» (20-dic-2026): ficha de pergamino con doble filete dorado y
+   sello de almagre con la vieira. Sin la sombra de texto del titular, que lo dejaba borroso. */
+.pastilla-camino__env{margin:12px 0 28px}
+.pastilla-camino{display:inline-flex;align-items:center;gap:14px;padding:8px 22px 8px 8px;text-align:left;
+  background:rgba(248,243,232,.97);color:var(--tinta);text-decoration:none;text-shadow:none;
+  border:1px solid #E0A000;outline:1px solid rgba(224,160,0,.6);outline-offset:3px;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .2s ease,box-shadow .2s ease}
+.pastilla-camino:hover{color:var(--tinta);transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.pastilla-camino__sello{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;
+  background:var(--almagre);color:#F2C14E;
+  box-shadow:inset 0 0 0 2px #E0A000,inset 0 0 0 5px var(--almagre),inset 0 0 0 6px rgba(242,193,78,.55)}
+.pastilla-camino__sello .vieira{width:26px;height:26px}
+.pastilla-camino__txt{display:flex;flex-direction:column;gap:2px;line-height:1.15}
+.pastilla-camino__txt small{font-family:"Marcellus SC",serif;font-size:13px;letter-spacing:.24em;color:var(--almagre)}
+.pastilla-camino__txt span{font-size:21px;font-weight:600}
+.pastilla-camino__flecha{font-size:24px;line-height:1;color:var(--almagre);transition:transform .2s ease}
+.pastilla-camino:hover .pastilla-camino__flecha{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.pastilla-camino,.pastilla-camino__flecha{transition:none}}
+/* Aviso del idioma de la app (solo /pt/ y /en/; textos anteriores del CMO, Antonio 20-dic 21:11). */
+.aviso-idioma{padding:84px 0;background:var(--tinta);color:var(--pergamino-claro)}
+.aviso-idioma .rubrica{color:#F2CFA0}
+.aviso-idioma__env{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+@media (min-width:860px){.aviso-idioma__env--figura{grid-template-columns:1.35fr 1fr}}
+.aviso-idioma h2{margin-top:14px;font-size:clamp(32px,4vw,48px);line-height:1.08;color:var(--pergamino-claro)}
+.aviso-idioma h3{margin-top:30px;font-size:28px;color:#F2CFA0}
+.aviso-idioma p{max-width:680px;font-size:21px;line-height:1.6;color:#EFE6D3}
+.aviso-idioma strong{color:#E0A000;font-weight:600}
+.aviso-idioma figure{margin:0;text-align:center}
+.aviso-idioma figure img{width:100%;max-width:300px;height:auto;border:1px solid var(--tinta-2);box-shadow:0 14px 34px rgba(0,0,0,.45)}
 .camino{background:#E2C893;border-top:4px solid #E0A000;border-bottom:4px solid #E0A000;color:#231D15;scroll-margin-top:72px}
 .camino__env{display:flex;align-items:center;gap:56px;justify-content:center;padding-top:72px;padding-bottom:56px}
 .camino__texto{flex:1 1 520px;max-width:660px}
@@ -482,18 +505,11 @@ section[id]{scroll-margin-top:76px}
   .camino__pasos{grid-template-columns:1fr}
   .camino__entrada{font-size:18px}
   .camino__cifras dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
-  .pastilla-camino{font-size:17px}
+  .pastilla-camino__txt span{font-size:18px}
+  .pastilla-camino__sello{width:44px;height:44px}
+  .aviso-idioma{padding:60px 0}.aviso-idioma p{font-size:19px}
 }
 @media (max-width:520px){.idiomas-portada{display:none}}
-/* Botones de tienda en texto para /pt/ y /en/: las insignias oficiales del repositorio están en español.
-   Mismo tamaño y aspecto (negro, borde gris, 48 px) que las insignias, sin los logotipos de las tiendas. */
-.insignia-texto{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;
-  min-width:150px;height:48px;padding:0 16px;background:#000;color:#fff;border:1px solid #A6A6A6;border-radius:8px;
-  text-decoration:none;line-height:1.05;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-.insignia-texto small{font-size:11px;letter-spacing:.02em}
-.insignia-texto span{font-size:19px;font-weight:600;letter-spacing:-.01em}
-.insignia-texto:hover{filter:brightness(1.3);color:#fff}
-@media (max-width:520px){.insignia-texto{height:44px;min-width:140px}}
 </style></head>
 <body>
 <header class="cabecera">
@@ -533,10 +549,10 @@ section[id]{scroll-margin-top:76px}
       <p class="lema">O guia visual definitivo das igrejas românicas da Península Ibérica</p>
       <h1>Mil anos à sua espera<br><em>na próxima curva da estrada.</em></h1>
       <p class="entradilla">Quase 7.000 igrejas, ermidas e mosteiros românicos e, agora, <strong>o Caminho de Santiago no seu mapa</strong>: mais de 1.000 templos a menos de um quilómetro das suas etapas. Com a sua datação, a sua história, o seu estado de conservação… e o caminho até à sua porta.</p>
-      <p class="pastilla-camino__env"><a class="pastilla-camino" href="pt/#caminho-de-santiago"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg><span><strong>Novo:</strong> ative o Caminho de Santiago →</span></a></p>
+      <p class="pastilla-camino__env"><a class="pastilla-camino" href="pt/#caminho-de-santiago"><span class="pastilla-camino__sello" aria-hidden="true"><svg class="vieira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 9a9 9 0 0 1 18 0z"/><path d="M12 21 7.5 6.5M12 21V4.2M12 21l4.5-14.5M12 21 4.5 8M12 21l7.5-13"/></svg></span><span class="pastilla-camino__txt"><small>Novo</small><span>Ative o Caminho de Santiago</span></span><span class="pastilla-camino__flecha" aria-hidden="true">→</span></a></p>
       <div class="marco-tiendas">
-        <a class="insignia-texto" href="https://apps.apple.com/pt/app/id6759716898?pt=128264524&amp;ct=web_portugal"><small>Descarregar na</small><span>App Store</span></a>
-        <a class="insignia-texto" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;hl=pt_PT&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal"><small>Disponível no</small><span>Google Play</span></a>
+        <a class="insignia" href="https://apps.apple.com/pt/app/id6759716898?pt=128264524&amp;ct=web_portugal"><img src="img/tiendas/app-store-pt.svg" alt="Descarregar na App Store" width="144" height="48"></a>
+        <a class="insignia" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;hl=pt_PT&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal"><img src="img/tiendas/google-play-pt.png" alt="Obter no Google Play" width="162" height="48"></a>
       </div>
       <p class="tambem-pt"><a href="./" hreflang="es" lang="es">🇪🇸 También en español</a> · <a href="en/" hreflang="en" lang="en">🇬🇧 In English: the Camino de Santiago, church by church →</a></p>
     </div>
@@ -584,8 +600,8 @@ section[id]{scroll-margin-top:76px}
     <div class="camino__cta">
       <p>Descarregue grátis e ative o Caminho de Santiago</p>
       <div class="marco-tiendas">
-        <a class="insignia-texto" href="https://apps.apple.com/pt/app/id6759716898?pt=128264524&amp;ct=web_portugal_camino"><small>Descarregar na</small><span>App Store</span></a>
-        <a class="insignia-texto" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;hl=pt_PT&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal%26utm_content%3Dcamino"><small>Disponível no</small><span>Google Play</span></a>
+        <a class="insignia" href="https://apps.apple.com/pt/app/id6759716898?pt=128264524&amp;ct=web_portugal_camino"><img src="img/tiendas/app-store-pt.svg" alt="Descarregar na App Store" width="144" height="48"></a>
+        <a class="insignia" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;hl=pt_PT&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal%26utm_content%3Dcamino"><img src="img/tiendas/google-play-pt.png" alt="Obter no Google Play" width="162" height="48"></a>
       </div>
       <p class="camino__credito">Traçado do Caminho de Santiago © IGN-CNIG / FEAACS (CC BY 4.0)</p>
     </div>
@@ -732,13 +748,26 @@ section[id]{scroll-margin-top:76px}
   </div>
 </section>
 
+<section class="aviso-idioma" aria-labelledby="aviso-idioma-titulo">
+  <div class="wrap aviso-idioma__env aviso-idioma__env--figura">
+    <div>
+      <p class="rubrica">Nota · Portugal e o idioma</p>
+      <h2 id="aviso-idioma-titulo">Portugal já está no mapa</h2>
+      <p>Do Minho a Lisboa, as igrejas e mosteiros românicos portugueses entram no Románico Maps com a sua ficha em português: datação, história, elementos românicos e fotografias.</p>
+      <h3>Em que idioma?</h3>
+      <p>As fichas das igrejas portuguesas estão em português, e pode mudar para espanhol com um toque. <strong>O resto da aplicação está, por agora, em espanhol.</strong></p>
+    </div>
+    <figure><img src="img/pt/ficha-pt.webp" alt="Ficha do Mosteiro de São Salvador de Paço de Sousa em português, com o seletor ES | PT" width="540" height="1060" loading="lazy"></figure>
+  </div>
+</section>
+
 <section id="descarregar" class="colofon">
   <div class="wrap">
     <div class="arco"><img src="logo_romanico_maps.png" alt="" width="120" height="150" loading="lazy"></div>
     <h2>Aqui acaba o mapa<br><em>e começa o caminho.</em></h2>
       <div class="marco-tiendas">
-        <a class="insignia-texto" href="https://apps.apple.com/pt/app/id6759716898?pt=128264524&amp;ct=web_portugal"><small>Descarregar na</small><span>App Store</span></a>
-        <a class="insignia-texto" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;hl=pt_PT&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal"><small>Disponível no</small><span>Google Play</span></a>
+        <a class="insignia" href="https://apps.apple.com/pt/app/id6759716898?pt=128264524&amp;ct=web_portugal"><img src="img/tiendas/app-store-pt.svg" alt="Descarregar na App Store" width="144" height="48"></a>
+        <a class="insignia" href="https://play.google.com/store/apps/details?id=com.romanicomaps&amp;hl=pt_PT&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dportugal"><img src="img/tiendas/google-play-pt.png" alt="Obter no Google Play" width="162" height="48"></a>
       </div>
     <div class="qrs">
       <figure><svg viewBox="0 0 164 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Código QR de descarregamento"><path d="M8,8h4v4h-4zM12,8h4v4h-4zM16,8h4v4h-4zM20,8h4v4h-4zM24,8h4v4h-4zM28,8h4v4h-4zM32,8h4v4h-4zM44,8h4v4h-4zM52,8h4v4h-4zM56,8h4v4h-4zM64,8h4v4h-4zM72,8h4v4h-4zM92,8h4v4h-4zM96,8h4v4h-4zM100,8h4v4h-4zM112,8h4v4h-4zM128,8h4v4h-4zM132,8h4v4h-4zM136,8h4v4h-4zM140,8h4v4h-4zM144,8h4v4h-4zM148,8h4v4h-4zM152,8h4v4h-4zM8,12h4v4h-4zM32,12h4v4h-4zM44,12h4v4h-4zM56,12h4v4h-4zM60,12h4v4h-4zM76,12h4v4h-4zM88,12h4v4h-4zM92,12h4v4h-4zM96,12h4v4h-4zM104,12h4v4h-4zM116,12h4v4h-4zM128,12h4v4h-4zM152,12h4v4h-4zM8,16h4v4h-4zM16,16h4v4h-4zM20,16h4v4h-4zM24,16h4v4h-4zM32,16h4v4h-4zM40,16h4v4h-4zM48,16h4v4h-4zM52,16h4v4h-4zM60,16h4v4h-4zM68,16h4v4h-4zM72,16h4v4h-4zM92,16h4v4h-4zM116,16h4v4h-4zM120,16h4v4h-4zM128,16h4v4h-4zM136,16h4v4h-4zM140,16h4v4h-4zM144,16h4v4h-4zM152,16h4v4h-4zM8,20h4v4h-4zM16,20h4v4h-4zM20,20h4v4h-4zM24,20h4v4h-4zM32,20h4v4h-4zM40,20h4v4h-4zM44,20h4v4h-4zM52,20h4v4h-4zM56,20h4v4h-4zM76,20h4v4h-4zM80,20h4v4h-4zM88,20h4v4h-4zM108,20h4v4h-4zM112,20h4v4h-4zM116,20h4v4h-4zM120,20h4v4h-4zM128,20h4v4h-4zM136,20h4v4h-4zM140,20h4v4h-4zM144,20h4v4h-4zM152,20h4v4h-4zM8,24h4v4h-4zM16,24h4v4h-4zM20,24h4v4h-4zM24,24h4v4h-4zM32,24h4v4h-4zM40,24h4v4h-4zM44,24h4v4h-4zM48,24h4v4h-4zM68,24h4v4h-4zM76,24h4v4h-4zM84,24h4v4h-4zM92,24h4v4h-4zM100,24h4v4h-4zM108,24h4v4h-4zM120,24h4v4h-4zM128,24h4v4h-4zM136,24h4v4h-4zM140,24h4v4h-4zM144,24h4v4h-4zM152,24h4v4h-4zM8,28h4v4h-4zM32,28h4v4h-4zM40,28h4v4h-4zM48,28h4v4h-4zM60,28h4v4h-4zM76,28h4v4h-4zM92,28h4v4h-4zM96,28h4v4h-4zM104,28h4v4h-4zM112,28h4v4h-4zM116,28h4v4h-4zM128,28h4v4h-4zM152,28h4v4h-4zM8,32h4v4h-4zM12,32h4v4h-4zM16,32h4v4h-4zM20,32h4v4h-4zM24,32h4v4h-4zM28,32h4v4h-4zM32,32h4v4h-4zM40,32h4v4h-4zM48,32h4v4h-4zM56,32h4v4h-4zM64,32h4v4h-4zM72,32h4v4h-4zM80,32h4v4h-4zM88,32h4v4h-4zM96,32h4v4h-4zM104,32h4v4h-4zM112,32h4v4h-4zM120,32h4v4h-4zM128,32h4v4h-4zM132,32h4v4h-4zM136,32h4v4h-4zM140,32h4v4h-4zM144,32h4v4h-4zM148,32h4v4h-4zM152,32h4v4h-4zM40,36h4v4h-4zM48,36h4v4h-4zM56,36h4v4h-4zM60,36h4v4h-4zM64,36h4v4h-4zM68,36h4v4h-4zM72,36h4v4h-4zM76,36h4v4h-4zM80,36h4v4h-4zM84,36h4v4h-4zM88,36h4v4h-4zM92,36h4v4h-4zM96,36h4v4h-4zM104,36h4v4h-4zM112,36h4v4h-4zM116,36h4v4h-4zM8,40h4v4h-4zM16,40h4v4h-4zM20,40h4v4h-4zM24,40h4v4h-4zM28,40h4v4h-4zM32,40h4v4h-4zM44,40h4v4h-4zM48,40h4v4h-4zM52,40h4v4h-4zM64,40h4v4h-4zM72,40h4v4h-4zM96,40h4v4h-4zM108,40h4v4h-4zM112,40h4v4h-4zM116,40h4v4h-4zM120,40h4v4h-4zM128,40h4v4h-4zM132,40h4v4h-4zM136,40h4v4h-4zM140,40h4v4h-4zM144,40h4v4h-4zM12,44h4v4h-4zM20,44h4v4h-4zM24,44h4v4h-4zM28,44h4v4h-4zM36,44h4v4h-4zM40,44h4v4h-4zM44,44h4v4h-4zM48,44h4v4h-4zM52,44h4v4h-4zM64,44h4v4h-4zM68,44h4v4h-4zM80,44h4v4h-4zM88,44h4v4h-4zM100,44h4v4h-4zM108,44h4v4h-4zM112,44h4v4h-4zM120,44h4v4h-4zM124,44h4v4h-4zM148,44h4v4h-4zM12,48h4v4h-4zM28,48h4v4h-4zM32,48h4v4h-4zM36,48h4v4h-4zM40,48h4v4h-4zM44,48h4v4h-4zM52,48h4v4h-4zM60,48h4v4h-4zM68,48h4v4h-4zM72,48h4v4h-4zM84,48h4v4h-4zM96,48h4v4h-4zM104,48h4v4h-4zM112,48h4v4h-4zM116,48h4v4h-4zM120,48h4v4h-4zM128,48h4v4h-4zM136,48h4v4h-4zM140,48h4v4h-4zM148,48h4v4h-4zM152,48h4v4h-4zM8,52h4v4h-4zM16,52h4v4h-4zM20,52h4v4h-4zM28,52h4v4h-4zM36,52h4v4h-4zM48,52h4v4h-4zM64,52h4v4h-4zM68,52h4v4h-4zM84,52h4v4h-4zM88,52h4v4h-4zM92,52h4v4h-4zM96,52h4v4h-4zM100,52h4v4h-4zM104,52h4v4h-4zM124,52h4v4h-4zM128,52h4v4h-4zM132,52h4v4h-4zM140,52h4v4h-4zM152,52h4v4h-4zM8,56h4v4h-4zM12,56h4v4h-4zM16,56h4v4h-4zM20,56h4v4h-4zM24,56h4v4h-4zM32,56h4v4h-4zM36,56h4v4h-4zM40,56h4v4h-4zM64,56h4v4h-4zM68,56h4v4h-4zM72,56h4v4h-4zM76,56h4v4h-4zM80,56h4v4h-4zM84,56h4v4h-4zM88,56h4v4h-4zM96,56h4v4h-4zM108,56h4v4h-4zM112,56h4v4h-4zM116,56h4v4h-4zM120,56h4v4h-4zM124,56h4v4h-4zM128,56h4v4h-4zM136,56h4v4h-4zM144,56h4v4h-4zM148,56h4v4h-4zM152,56h4v4h-4zM12,60h4v4h-4zM20,60h4v4h-4zM24,60h4v4h-4zM28,60h4v4h-4zM36,60h4v4h-4zM44,60h4v4h-4zM48,60h4v4h-4zM52,60h4v4h-4zM60,60h4v4h-4zM64,60h4v4h-4zM84,60h4v4h-4zM92,60h4v4h-4zM100,60h4v4h-4zM120,60h4v4h-4zM124,60h4v4h-4zM132,60h4v4h-4zM148,60h4v4h-4zM8,64h4v4h-4zM16,64h4v4h-4zM24,64h4v4h-4zM32,64h4v4h-4zM36,64h4v4h-4zM44,64h4v4h-4zM48,64h4v4h-4zM52,64h4v4h-4zM68,64h4v4h-4zM72,64h4v4h-4zM80,64h4v4h-4zM96,64h4v4h-4zM108,64h4v4h-4zM112,64h4v4h-4zM116,64h4v4h-4zM120,64h4v4h-4zM124,64h4v4h-4zM128,64h4v4h-4zM132,64h4v4h-4zM136,64h4v4h-4zM140,64h4v4h-4zM148,64h4v4h-4zM152,64h4v4h-4zM8,68h4v4h-4zM12,68h4v4h-4zM28,68h4v4h-4zM40,68h4v4h-4zM48,68h4v4h-4zM60,68h4v4h-4zM68,68h4v4h-4zM88,68h4v4h-4zM92,68h4v4h-4zM96,68h4v4h-4zM100,68h4v4h-4zM112,68h4v4h-4zM116,68h4v4h-4zM128,68h4v4h-4zM132,68h4v4h-4zM136,68h4v4h-4zM152,68h4v4h-4zM20,72h4v4h-4zM32,72h4v4h-4zM36,72h4v4h-4zM48,72h4v4h-4zM56,72h4v4h-4zM64,72h4v4h-4zM80,72h4v4h-4zM96,72h4v4h-4zM100,72h4v4h-4zM108,72h4v4h-4zM112,72h4v4h-4zM116,72h4v4h-4zM128,72h4v4h-4zM132,72h4v4h-4zM136,72h4v4h-4zM144,72h4v4h-4zM152,72h4v4h-4zM12,76h4v4h-4zM20,76h4v4h-4zM28,76h4v4h-4zM36,76h4v4h-4zM40,76h4v4h-4zM44,76h4v4h-4zM60,76h4v4h-4zM68,76h4v4h-4zM72,76h4v4h-4zM76,76h4v4h-4zM92,76h4v4h-4zM100,76h4v4h-4zM120,76h4v4h-4zM124,76h4v4h-4zM144,76h4v4h-4zM148,76h4v4h-4zM8,80h4v4h-4zM12,80h4v4h-4zM16,80h4v4h-4zM20,80h4v4h-4zM28,80h4v4h-4zM32,80h4v4h-4zM36,80h4v4h-4zM40,80h4v4h-4zM44,80h4v4h-4zM48,80h4v4h-4zM56,80h4v4h-4zM60,80h4v4h-4zM64,80h4v4h-4zM80,80h4v4h-4zM92,80h4v4h-4zM112,80h4v4h-4zM116,80h4v4h-4zM128,80h4v4h-4zM136,80h4v4h-4zM148,80h4v4h-4zM152,80h4v4h-4zM8,84h4v4h-4zM12,84h4v4h-4zM24,84h4v4h-4zM40,84h4v4h-4zM44,84h4v4h-4zM48,84h4v4h-4zM52,84h4v4h-4zM56,84h4v4h-4zM60,84h4v4h-4zM72,84h4v4h-4zM84,84h4v4h-4zM92,84h4v4h-4zM96,84h4v4h-4zM100,84h4v4h-4zM112,84h4v4h-4zM120,84h4v4h-4zM128,84h4v4h-4zM140,84h4v4h-4zM152,84h4v4h-4zM20,88h4v4h-4zM24,88h4v4h-4zM32,88h4v4h-4zM36,88h4v4h-4zM40,88h4v4h-4zM44,88h4v4h-4zM56,88h4v4h-4zM72,88h4v4h-4zM76,88h4v4h-4zM80,88h4v4h-4zM96,88h4v4h-4zM100,88h4v4h-4zM104,88h4v4h-4zM108,88h4v4h-4zM116,88h4v4h-4zM124,88h4v4h-4zM128,88h4v4h-4zM136,88h4v4h-4zM144,88h4v4h-4zM8,92h4v4h-4zM12,92h4v4h-4zM16,92h4v4h-4zM20,92h4v4h-4zM24,92h4v4h-4zM28,92h4v4h-4zM36,92h4v4h-4zM52,92h4v4h-4zM56,92h4v4h-4zM60,92h4v4h-4zM64,92h4v4h-4zM76,92h4v4h-4zM84,92h4v4h-4zM88,92h4v4h-4zM92,92h4v4h-4zM96,92h4v4h-4zM100,92h4v4h-4zM104,92h4v4h-4zM120,92h4v4h-4zM124,92h4v4h-4zM140,92h4v4h-4zM148,92h4v4h-4zM28,96h4v4h-4zM32,96h4v4h-4zM40,96h4v4h-4zM48,96h4v4h-4zM56,96h4v4h-4zM64,96h4v4h-4zM68,96h4v4h-4zM76,96h4v4h-4zM88,96h4v4h-4zM92,96h4v4h-4zM112,96h4v4h-4zM116,96h4v4h-4zM124,96h4v4h-4zM128,96h4v4h-4zM132,96h4v4h-4zM136,96h4v4h-4zM140,96h4v4h-4zM148,96h4v4h-4zM152,96h4v4h-4zM8,100h4v4h-4zM16,100h4v4h-4zM20,100h4v4h-4zM28,100h4v4h-4zM44,100h4v4h-4zM48,100h4v4h-4zM56,100h4v4h-4zM60,100h4v4h-4zM64,100h4v4h-4zM68,100h4v4h-4zM76,100h4v4h-4zM80,100h4v4h-4zM92,100h4v4h-4zM96,100h4v4h-4zM112,100h4v4h-4zM120,100h4v4h-4zM124,100h4v4h-4zM128,100h4v4h-4zM132,100h4v4h-4zM136,100h4v4h-4zM148,100h4v4h-4zM8,104h4v4h-4zM12,104h4v4h-4zM16,104h4v4h-4zM32,104h4v4h-4zM36,104h4v4h-4zM40,104h4v4h-4zM48,104h4v4h-4zM56,104h4v4h-4zM72,104h4v4h-4zM84,104h4v4h-4zM88,104h4v4h-4zM96,104h4v4h-4zM100,104h4v4h-4zM104,104h4v4h-4zM108,104h4v4h-4zM112,104h4v4h-4zM128,104h4v4h-4zM132,104h4v4h-4zM136,104h4v4h-4zM144,104h4v4h-4zM148,104h4v4h-4zM8,108h4v4h-4zM16,108h4v4h-4zM20,108h4v4h-4zM28,108h4v4h-4zM36,108h4v4h-4zM60,108h4v4h-4zM68,108h4v4h-4zM80,108h4v4h-4zM84,108h4v4h-4zM88,108h4v4h-4zM92,108h4v4h-4zM100,108h4v4h-4zM108,108h4v4h-4zM124,108h4v4h-4zM140,108h4v4h-4zM8,112h4v4h-4zM32,112h4v4h-4zM40,112h4v4h-4zM44,112h4v4h-4zM52,112h4v4h-4zM56,112h4v4h-4zM60,112h4v4h-4zM64,112h4v4h-4zM68,112h4v4h-4zM72,112h4v4h-4zM76,112h4v4h-4zM88,112h4v4h-4zM92,112h4v4h-4zM104,112h4v4h-4zM108,112h4v4h-4zM112,112h4v4h-4zM116,112h4v4h-4zM128,112h4v4h-4zM148,112h4v4h-4zM152,112h4v4h-4zM8,116h4v4h-4zM24,116h4v4h-4zM36,116h4v4h-4zM40,116h4v4h-4zM44,116h4v4h-4zM56,116h4v4h-4zM68,116h4v4h-4zM92,116h4v4h-4zM104,116h4v4h-4zM116,116h4v4h-4zM120,116h4v4h-4zM128,116h4v4h-4zM136,116h4v4h-4zM140,116h4v4h-4zM8,120h4v4h-4zM16,120h4v4h-4zM20,120h4v4h-4zM24,120h4v4h-4zM32,120h4v4h-4zM40,120h4v4h-4zM52,120h4v4h-4zM56,120h4v4h-4zM68,120h4v4h-4zM72,120h4v4h-4zM76,120h4v4h-4zM80,120h4v4h-4zM96,120h4v4h-4zM104,120h4v4h-4zM108,120h4v4h-4zM112,120h4v4h-4zM116,120h4v4h-4zM120,120h4v4h-4zM124,120h4v4h-4zM128,120h4v4h-4zM132,120h4v4h-4zM136,120h4v4h-4zM144,120h4v4h-4zM40,124h4v4h-4zM44,124h4v4h-4zM48,124h4v4h-4zM52,124h4v4h-4zM56,124h4v4h-4zM60,124h4v4h-4zM84,124h4v4h-4zM88,124h4v4h-4zM96,124h4v4h-4zM100,124h4v4h-4zM116,124h4v4h-4zM120,124h4v4h-4zM136,124h4v4h-4zM140,124h4v4h-4zM148,124h4v4h-4zM8,128h4v4h-4zM12,128h4v4h-4zM16,128h4v4h-4zM20,128h4v4h-4zM24,128h4v4h-4zM28,128h4v4h-4zM32,128h4v4h-4zM48,128h4v4h-4zM52,128h4v4h-4zM56,128h4v4h-4zM64,128h4v4h-4zM68,128h4v4h-4zM80,128h4v4h-4zM88,128h4v4h-4zM92,128h4v4h-4zM96,128h4v4h-4zM108,128h4v4h-4zM120,128h4v4h-4zM128,128h4v4h-4zM136,128h4v4h-4zM144,128h4v4h-4zM152,128h4v4h-4zM8,132h4v4h-4zM32,132h4v4h-4zM40,132h4v4h-4zM52,132h4v4h-4zM60,132h4v4h-4zM72,132h4v4h-4zM84,132h4v4h-4zM88,132h4v4h-4zM92,132h4v4h-4zM100,132h4v4h-4zM116,132h4v4h-4zM120,132h4v4h-4zM136,132h4v4h-4zM140,132h4v4h-4zM152,132h4v4h-4zM8,136h4v4h-4zM16,136h4v4h-4zM20,136h4v4h-4zM24,136h4v4h-4zM32,136h4v4h-4zM40,136h4v4h-4zM48,136h4v4h-4zM52,136h4v4h-4zM60,136h4v4h-4zM64,136h4v4h-4zM68,136h4v4h-4zM80,136h4v4h-4zM84,136h4v4h-4zM88,136h4v4h-4zM92,136h4v4h-4zM96,136h4v4h-4zM100,136h4v4h-4zM112,136h4v4h-4zM116,136h4v4h-4zM120,136h4v4h-4zM124,136h4v4h-4zM128,136h4v4h-4zM132,136h4v4h-4zM136,136h4v4h-4zM144,136h4v4h-4zM8,140h4v4h-4zM16,140h4v4h-4zM20,140h4v4h-4zM24,140h4v4h-4zM32,140h4v4h-4zM40,140h4v4h-4zM56,140h4v4h-4zM64,140h4v4h-4zM68,140h4v4h-4zM72,140h4v4h-4zM84,140h4v4h-4zM88,140h4v4h-4zM92,140h4v4h-4zM96,140h4v4h-4zM100,140h4v4h-4zM112,140h4v4h-4zM120,140h4v4h-4zM124,140h4v4h-4zM128,140h4v4h-4zM136,140h4v4h-4zM140,140h4v4h-4zM152,140h4v4h-4zM8,144h4v4h-4zM16,144h4v4h-4zM20,144h4v4h-4zM24,144h4v4h-4zM32,144h4v4h-4zM40,144h4v4h-4zM48,144h4v4h-4zM56,144h4v4h-4zM60,144h4v4h-4zM80,144h4v4h-4zM88,144h4v4h-4zM92,144h4v4h-4zM108,144h4v4h-4zM116,144h4v4h-4zM124,144h4v4h-4zM140,144h4v4h-4zM144,144h4v4h-4zM148,144h4v4h-4zM152,144h4v4h-4zM8,148h4v4h-4zM32,148h4v4h-4zM44,148h4v4h-4zM52,148h4v4h-4zM56,148h4v4h-4zM60,148h4v4h-4zM72,148h4v4h-4zM84,148h4v4h-4zM88,148h4v4h-4zM92,148h4v4h-4zM100,148h4v4h-4zM112,148h4v4h-4zM120,148h4v4h-4zM128,148h4v4h-4zM136,148h4v4h-4zM140,148h4v4h-4zM152,148h4v4h-4zM8,152h4v4h-4zM12,152h4v4h-4zM16,152h4v4h-4zM20,152h4v4h-4zM24,152h4v4h-4zM28,152h4v4h-4zM32,152h4v4h-4zM40,152h4v4h-4zM44,152h4v4h-4zM64,152h4v4h-4zM72,152h4v4h-4zM76,152h4v4h-4zM80,152h4v4h-4zM84,152h4v4h-4zM100,152h4v4h-4zM104,152h4v4h-4zM108,152h4v4h-4zM112,152h4v4h-4zM116,152h4v4h-4zM136,152h4v4h-4zM144,152h4v4h-4zM148,152h4v4h-4zM152,152h4v4h-4z" fill="#231D15"/></svg><figcaption>App Store</figcaption></figure>
