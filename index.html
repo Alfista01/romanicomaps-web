@@ -441,7 +441,9 @@ section[id]{scroll-margin-top:76px}
 .camino__n{display:block;font-family:"Marcellus SC",serif;font-size:26px;color:#9B3A2E;line-height:1}
 .camino__pasos h3{font-size:19px;margin:8px 0 4px;font-weight:600}
 .camino__pasos p{margin:0;font-size:16px;line-height:1.4}
-.camino__movil{flex:0 0 250px;margin:0;text-align:center}
+.camino__moviles{flex:0 0 470px;display:flex;gap:20px;align-items:flex-start}
+.camino__movil{flex:1 1 0;margin:0;text-align:center}
+.camino__movil--b{margin-top:48px}
 .camino__movil img{display:block;width:100%;height:auto;border-radius:30px;border:10px solid #231D15;background:#231D15;box-shadow:0 18px 40px rgba(40,25,10,.25)}
 .camino__movil figcaption{font-size:15px;font-style:italic;margin-top:10px;color:#3B3127}
 .camino__cifras{background:#231D15;color:#F8F3E8}
@@ -466,7 +468,8 @@ section[id]{scroll-margin-top:76px}
 @media (max-width:900px){.idiomas-portada{margin-left:auto;margin-right:10px}}
 @media (max-width:860px){
   .camino__env{flex-direction:column;gap:36px;padding-top:52px}
-  .camino__movil{flex:none;width:min(250px,66vw)}
+  .camino__moviles{flex:none;width:min(470px,92vw);gap:14px}
+  .camino__movil img{border-width:7px;border-radius:22px}
   .camino__tarjetas{grid-template-columns:1fr;max-width:520px;margin:0 auto}
 }
 @media (max-width:760px){
@@ -539,10 +542,16 @@ section[id]{scroll-margin-top:76px}
         <li><span class="camino__n" aria-hidden="true">III</span><h3>Desvíate un kilómetro</h3><p>Eunate, Puente la Reina, Frómista… el románico que el peregrino no puede perderse.</p></li>
       </ol>
     </div>
-    <figure class="camino__movil">
-      <img src="img/camino/tramo-etapa-puente-la-reina-estella.webp" alt="La app con el Camino de Santiago activado: tarjeta de la etapa Puente la Reina–Estella del Camino Francés, 21,5 km" width="540" height="1066" loading="lazy">
-      <figcaption>Camino Francés · Puente la Reina–Estella · 21,5 km</figcaption>
-    </figure>
+    <div class="camino__moviles">
+      <figure class="camino__movil">
+        <img src="img/camino/mapa-camino-puente-la-reina.webp" alt="La app con el Camino de Santiago activado en Puente la Reina: el Camino Francés pasa junto a las iglesias de Santiago y del Crucifijo, cada una con su foto" width="540" height="1066" loading="lazy">
+        <figcaption>Puente la Reina: el Camino Francés y sus iglesias</figcaption>
+      </figure>
+      <figure class="camino__movil camino__movil--b">
+        <img src="img/camino/tramo-etapa-puente-la-reina-estella.webp" alt="Tarjeta de la etapa Puente la Reina–Estella del Camino Francés, 21,5 km" width="540" height="1066" loading="lazy">
+        <figcaption>Toca un tramo: etapa y kilómetros</figcaption>
+      </figure>
+    </div>
   </div>
   <div class="camino__cifras">
     <dl class="wrap">
