@@ -48,7 +48,8 @@ section[id]{scroll-margin-top:76px}
 .entradilla{margin:28px auto 0;font-size:clamp(19px,1.8vw,24px);line-height:1.5;color:#EFE6D3;max-width:700px}
 
 /* Insignias (marca.css): aquí solo su colocación en la portada */
-.titular .marco-tiendas{margin-top:38px;box-shadow:0 12px 34px rgba(0,0,0,.38)}
+.titular .marco-tiendas{margin-top:38px;padding:0;background:none;border:0;box-shadow:none}
+.titular .insignia img{filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
 .colofon .marco-tiendas{margin-top:38px}
 .credito{position:absolute;right:16px;bottom:12px;margin:0;padding:4px 10px;font-size:14px;font-style:italic;
   color:#F4EEE1;background:rgba(35,29,21,.78)}
@@ -222,20 +223,34 @@ section[id]{scroll-margin-top:76px}
 .idiomas-portada a:hover{color:var(--almagre)}
 /* Botón «Nuevo: activa el Camino de Santiago» (20-dic-2026): ficha de pergamino con doble filete dorado y
    sello de almagre con la vieira. Sin la sombra de texto del titular, que lo dejaba borroso. */
+/* Ordenador (≥1200 px, 20-dic-2026): el fondo lleva el móvil con la app y su icono (conexión con las tiendas).
+   Una sola imagen, que sustituye al Beato. Portada compacta para que en una pantalla 2:1 se vean los textos
+   y los botones de descarga sin desplazarse. En móvil, el diseño de siempre. */
+@media (min-width:1200px){
+  .incipit{padding:56px 0 64px;background-image:url(img/beato-app-escritorio.webp);background-position:right center}
+  .incipit::before{background:linear-gradient(90deg,rgba(16,11,6,.84) 0%,rgba(16,11,6,.72) 42%,rgba(16,11,6,.3) 58%,rgba(16,11,6,0) 68%)}
+  .titular{margin:0;max-width:720px;text-align:left}
+  .lema,.incipit h1,.entradilla{margin-left:0;margin-right:0}
+  .lema{font-size:16px}
+  .incipit h1{margin-top:14px;font-size:clamp(50px,4.1vw,68px)}
+  .entradilla{margin-top:18px;font-size:20px}
+  .titular .pastilla-camino__env{margin:8px 0 18px}
+  .titular .marco-tiendas{margin-top:14px}
+}
 .pastilla-camino__env{margin:12px 0 28px}
 .pastilla-camino{display:inline-flex;align-items:center;gap:14px;padding:8px 22px 8px 8px;text-align:left;
-  background:rgba(248,243,232,.97);color:var(--tinta);text-decoration:none;text-shadow:none;
-  border:1px solid #E0A000;outline:1px solid rgba(224,160,0,.6);outline-offset:3px;
-  box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .2s ease,box-shadow .2s ease}
-.pastilla-camino:hover{color:var(--tinta);transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+  background:rgba(16,11,6,.5);color:#FBF7EF;text-decoration:none;text-shadow:none;
+  border:1px solid #E0A000;outline:1px solid rgba(224,160,0,.45);outline-offset:3px;
+  transition:background-color .2s ease,transform .2s ease}
+.pastilla-camino:hover{color:#FBF7EF;background:rgba(16,11,6,.72);transform:translateY(-2px)}
 .pastilla-camino__sello{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:50%;
   background:var(--almagre);color:#F2C14E;
   box-shadow:inset 0 0 0 2px #E0A000,inset 0 0 0 5px var(--almagre),inset 0 0 0 6px rgba(242,193,78,.55)}
 .pastilla-camino__sello .vieira{width:26px;height:26px}
 .pastilla-camino__txt{display:flex;flex-direction:column;gap:2px;line-height:1.15}
-.pastilla-camino__txt small{font-family:"Marcellus SC",serif;font-size:13px;letter-spacing:.24em;color:var(--almagre)}
+.pastilla-camino__txt small{font-family:"Marcellus SC",serif;font-size:13px;letter-spacing:.24em;color:#F2C14E}
 .pastilla-camino__txt span{font-size:21px;font-weight:600}
-.pastilla-camino__flecha{font-size:24px;line-height:1;color:var(--almagre);transition:transform .2s ease}
+.pastilla-camino__flecha{font-size:24px;line-height:1;color:#F2C14E;transition:transform .2s ease}
 .pastilla-camino:hover .pastilla-camino__flecha{transform:translateX(4px)}
 @media (prefers-reduced-motion:reduce){.pastilla-camino,.pastilla-camino__flecha{transition:none}}
 /* Aviso del idioma de la app (solo /pt/ y /en/; textos anteriores del CMO, Antonio 20-dic 21:11). */

@@ -655,7 +655,8 @@ def portada(idioma="es"):
             "QR_PLAY": qr_svg(play_qr, etiqueta=UI[idioma]["qr"]),
         })
     cuerpo = rellenar(cuerpo, valores, plantilla)
-    extra = ('<link rel="preload" as="image" href="img/beato-silos-dragon.webp">\n'
+    extra = ('<link rel="preload" as="image" href="img/beato-silos-dragon.webp" media="(max-width:1199px)">\n'
+             '<link rel="preload" as="image" href="img/beato-app-escritorio.webp" media="(min-width:1200px)">\n'
              f"{FUENTES_PORTADA}\n{datos_estructurados(idioma)}\n<style>\n{css}</style>")
     return con_base(archivo, cabecera(archivo, extra) + "</head>\n<body>\n" + cuerpo + "</body></html>\n")
 
