@@ -298,6 +298,8 @@ class PortugalTest(unittest.TestCase):
         self.assertIn("Século XII, consagrado em 1141", html)
         self.assertIn("Descarregar", html)
         self.assertIn('"addressCountry":"PT"', html)
+        self.assertIn("img/tiendas/app-store-pt.svg", html)      # insignias oficiales en portugués (20-dic-2026)
+        self.assertIn("img/tiendas/google-play-pt.png", html)
         self.assertNotIn("Monasterio benedictino", html)
 
     def test_campo_sin_traduccion_cae_al_castellano(self):

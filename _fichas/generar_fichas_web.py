@@ -317,7 +317,7 @@ def render(ig: dict, portada: str, css: str = "", indexable: bool = False) -> st
 <section id="descargar" class="cta">
   <h2>{tx['ver_en']} <em>Románico Maps</em></h2>
   <p>{tx['cta'].format(n=marca.CIFRA_IGLESIAS)}</p>
-{marca.insignias(raiz="/", play_url=play_url, app_url=app_url, sangria="  ")}
+{marca.insignias(raiz="/", play_url=play_url, app_url=app_url, sangria="  ", idioma="pt-PT" if tx["lang"].lower().startswith("pt") else "es")}
 </section>
 </main>
 <footer class="pie"><div class="env">
