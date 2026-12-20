@@ -16,13 +16,14 @@ Contact: [soporte@romanicomaps.com](mailto:soporte@romanicomaps.com).
 
 Cookies are small files that a website saves in your browser and can read later. Local storage and session storage also allow information to be saved on your device. In this policy we explain the use of these technologies together.
 
-We use technical storage to remember your cookie choice. In addition, if you accept, we use cookies and session storage to measure the results of our advertising campaigns. You can refuse them and keep using the website and its download links.
+We use technical storage to remember your preferences. You can give separate permission for website analytics and advertising campaign measurement. The website and its download links work even if you refuse both purposes.
 
 ## What we use on this website
 
 | Name and technology | Provider | Purpose | Duration | Does it need consent? |
 |---|---|---|---|---|
 | `rm_cookies` — local storage | Románico Maps | Remember whether you accepted or refused and the date of your choice | 12 months from your choice, or until you clear the site data | No. It is used only to manage your consent preferences |
+| `rm_ga` and `rm_ga_*` — cookies | Google Analytics 4 | Distinguish browsers and maintain session state to measure visits and app store clicks | Up to 180 days | Yes. Analytics |
 | `rm_origen` — session storage | Románico Maps | Remember which campaign the visit comes from and add that reference to the app download link | For the tab session; it is deleted when the session ends | Yes. Campaign measurement |
 | `_gcl_au` — cookie | Google Ads | Help measure ad results, including clicks on the download buttons | 90 days | Yes. Campaign measurement |
 | `_gcl_aw` — cookie | Google Ads | Store information about a click on a Google ad so that a later click on a download button can be attributed to that campaign | 90 days | Yes. Campaign measurement |
@@ -35,11 +36,13 @@ We do not use these technologies for remarketing, nor do we use them to build au
 
 ## How your choice works
 
-On your first visit we show a notice with the options **"Accept"** and **"Reject"**. The cookies and storage used to measure campaigns stay disabled until you accept.
+The notice lets you select **“Accept all”**, **“Reject all”** or **“Cookie settings”** to choose each purpose. Optional tags stay disabled until you decide.
 
-**If you accept**, we enable Románico Maps campaign measurement. Google Ads and Meta can link a click on an ad with a later click on a download button. We also keep the campaign reference in `rm_origen` for the session so that it can be added to the store link.
+**If you accept analytics**, Google Analytics 4 measures page views, where visits come from and clicks to the App Store or Google Play. Google receives technical browser data, approximate location, the page address and analytics identifiers. The click event includes the store, language and page type.
 
-**If you reject or have not chosen yet**, we do not enable the Google Ads tags or the Meta pixel, we do not set or read their advertising cookies and we do not send them advertising measurement events, including cookieless conversion pings. Nor do we store or use `rm_origen` to attribute the download to a campaign. The download links keep working.
+**If you accept campaign measurement**, we enable Románico Maps campaign measurement. Google Ads and Meta can link a click on an ad with a later click on a download button. We also keep the campaign reference in `rm_origen` for the session so that it can be added to the store link.
+
+**If you reject campaign measurement or have not chosen yet**, we do not enable the Google Ads tags or the Meta pixel, we do not set or read their advertising cookies and we do not send them advertising measurement events, including cookieless conversion pings. Nor do we store or use `rm_origen` to attribute the download to a campaign. The download links keep working.
 
 We remember your choice for 12 months. After that period, we ask you again. We will also ask you to choose again if we change the purposes or add other providers that require consent. If you clear the site data in your browser, we will lose the stored choice and show you the notice again.
 
@@ -47,7 +50,7 @@ We remember your choice for 12 months. After that period, we ask you again. We w
 
 You can change your choice at any time from the **"Cookie settings"** link at the bottom of every page. Withdrawing consent is as easy as giving it.
 
-When you withdraw your consent, we stop campaign measurement, delete `rm_origen` and this website's advertising cookies listed in the table, and keep only your new choice in `rm_cookies`.
+If you withdraw permission, we stop that measurement and delete its cookies from the site. If you withdraw campaign measurement, we also remove `rm_origen`. We store your new choice in `rm_cookies`.
 
 Withdrawal does not affect the lawfulness of processing carried out before it. Nor does it automatically delete data already sent to Google or Meta; to learn about your rights and how to exercise them, see the [Privacy policy](https://romanicomaps.com/en/privacidad.html).
 

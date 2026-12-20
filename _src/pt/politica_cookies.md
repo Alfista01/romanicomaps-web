@@ -16,13 +16,14 @@ Contacto: [soporte@romanicomaps.com](mailto:soporte@romanicomaps.com).
 
 Os cookies são pequenos ficheiros que um site guarda no seu navegador e pode consultar posteriormente. O armazenamento local e o armazenamento de sessão permitem também guardar informação no seu dispositivo. Nesta política explicamos em conjunto a utilização destas tecnologias.
 
-Utilizamos armazenamento técnico para recordar a sua escolha sobre os cookies. Além disso, se o aceitar, utilizamos cookies e armazenamento de sessão para medir o resultado das nossas campanhas publicitárias. Pode recusá-los e continuar a utilizar o site e as suas ligações de descarga.
+Utilizamos armazenamento técnico para recordar as suas preferências. Pode autorizar separadamente a análise do site e a medição de campanhas publicitárias. O site e as ligações de descarga funcionam mesmo que recuse ambas as finalidades.
 
 ## O que utilizamos neste site
 
 | Nome e tecnologia | Fornecedor | Finalidade | Duração | Precisa de consentimento? |
 |---|---|---|---|---|
 | `rm_cookies` — armazenamento local | Románico Maps | Recordar a sua aceitação ou recusa e a data da sua escolha | 12 meses a partir da sua escolha, ou até apagar os dados do site | Não. Utiliza-se apenas para gerir as suas preferências de consentimento |
+| `rm_ga` e `rm_ga_*` — cookies | Google Analytics 4 | Distinguir navegadores e manter o estado da sessão para medir visitas e cliques nas lojas | Até 180 dias | Sim. Análise |
 | `rm_origen` — armazenamento de sessão | Románico Maps | Recordar de que campanha provém a visita e acrescentar essa referência à ligação de descarga da aplicação | Durante a sessão do separador; é eliminado quando esta termina | Sim. Medição de campanhas |
 | `_gcl_au` — cookie | Google Ads | Ajudar a medir os resultados dos anúncios, incluindo os cliques nos botões de descarga | 90 dias | Sim. Medição de campanhas |
 | `_gcl_aw` — cookie | Google Ads | Guardar informação do clique num anúncio da Google para atribuir a essa campanha um clique posterior num botão de descarga | 90 dias | Sim. Medição de campanhas |
@@ -35,11 +36,13 @@ Não utilizamos estas tecnologias para remarketing nem criamos com elas público
 
 ## Como funciona a sua escolha
 
-Na sua primeira visita mostramos um aviso com as opções **«Aceitar»** e **«Recusar»**. Os cookies e o armazenamento destinados a medir campanhas permanecem desativados até que aceite.
+No aviso pode escolher **«Aceitar tudo»**, **«Recusar tudo»** ou **«Configurar cookies»** para escolher cada finalidade. As etiquetas opcionais ficam desativadas até tomar uma decisão.
 
-**Se aceitar**, ativamos a medição de campanhas do Románico Maps. O Google Ads e a Meta podem relacionar um clique num anúncio com um clique posterior num botão de descarga. Também guardamos durante a sessão a referência da campanha em `rm_origen` para a incluir na ligação da loja.
+**Se aceitar a análise**, o Google Analytics 4 mede as páginas visitadas, a origem das visitas e os cliques na App Store ou no Google Play. A Google recebe dados técnicos do navegador, a localização aproximada, o endereço da página e os identificadores de análise. O evento de clique inclui a loja, o idioma e o tipo de página.
 
-**Se recusar ou ainda não tiver escolhido**, não ativamos as etiquetas do Google Ads nem o píxel da Meta, não instalamos nem lemos os seus cookies publicitários e não lhes enviamos eventos de medição publicitária, incluindo avisos de conversão sem cookies. Também não guardamos nem utilizamos `rm_origen` para atribuir a descarga a uma campanha. As ligações de descarga continuam a funcionar.
+**Se aceitar a medição de campanhas**, ativamos a medição de campanhas do Románico Maps. O Google Ads e a Meta podem relacionar um clique num anúncio com um clique posterior num botão de descarga. Também guardamos durante a sessão a referência da campanha em `rm_origen` para a incluir na ligação da loja.
+
+**Se recusar campanhas ou ainda não tiver escolhido**, não ativamos as etiquetas do Google Ads nem o píxel da Meta, não instalamos nem lemos os seus cookies publicitários e não lhes enviamos eventos de medição publicitária, incluindo avisos de conversão sem cookies. Também não guardamos nem utilizamos `rm_origen` para atribuir a descarga a uma campanha. As ligações de descarga continuam a funcionar.
 
 Recordamos a sua escolha durante 12 meses. Decorrido esse prazo, voltamos a perguntar-lhe. Também lhe pediremos uma nova escolha se alterarmos as finalidades ou acrescentarmos outros fornecedores que exijam consentimento. Se apagar os dados do site no seu navegador, perderemos a escolha guardada e voltaremos a mostrar-lhe o aviso.
 
@@ -47,7 +50,7 @@ Recordamos a sua escolha durante 12 meses. Decorrido esse prazo, voltamos a perg
 
 Pode alterar a sua escolha a qualquer momento através da ligação **«Configurar cookies»**, disponível no rodapé de cada página. Retirar o consentimento é tão simples como dá-lo.
 
-Ao retirar o seu consentimento, paramos a medição de campanhas, eliminamos `rm_origen` e os cookies publicitários deste site indicados na tabela, e conservamos apenas a sua nova escolha em `rm_cookies`.
+Ao retirar uma autorização, paramos a medição correspondente e eliminamos os respetivos cookies do site. Ao retirar a medição de campanhas, também eliminamos `rm_origen`. Guardamos a nova escolha em `rm_cookies`.
 
 A retirada não afeta a licitude do tratamento efetuado antes dela. Também não elimina automaticamente os dados que já tenham sido enviados à Google ou à Meta; para conhecer os seus direitos e como exercê-los, consulte a [Política de privacidade](https://romanicomaps.com/pt/privacidad.html).
 
