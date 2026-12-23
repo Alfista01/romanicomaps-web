@@ -46,6 +46,13 @@ EMAIL = marca.EMAIL
 APP_URL = marca.APP_URL
 PLAY_URL = marca.PLAY_URL
 IMAGEN_SOCIAL = "img/og-romanicomaps.jpg"   # 1200x630, para WhatsApp, redes, etc.
+# R34 (CMO, 23-dic): tarjeta en el idioma de la página (las generan _src/generar_og_idiomas.py) y su texto alternativo
+IMAGEN_SOCIAL_IDIOMA = {"es": IMAGEN_SOCIAL, "pt-PT": "img/og-romanicomaps-pt.jpg", "en": "img/og-romanicomaps-en.jpg"}
+ALT_SOCIAL = {
+    "es": "Románico Maps, la guía visual del románico: casi 7.000 iglesias románicas en tu bolsillo, gratis para iPhone y Android",
+    "pt-PT": "Románico Maps, o guia visual do românico: quase 7.000 igrejas românicas no seu bolso, grátis para iPhone e Android",
+    "en": "Románico Maps, the visual guide to Romanesque: nearly 7,000 Romanesque churches in your pocket, free for iPhone and Android",
+}
 LOGO = marca.LOGO
 CIFRA = marca.CIFRA_IGLESIAS
 
@@ -525,9 +532,11 @@ FUENTES_PORTADA = marca.FUENTES
 def cabecera(archivo, extra="", robots="index, follow, max-image-preview:large"):
     p = PAGINAS[archivo]
     url = url_de(archivo)
-    imagen = f"{DOMINIO}/{p.get('imagen', IMAGEN_SOCIAL)}"   # CMO-FB1: tarjeta propia por página
-    t, d = esc(p["titulo"]), esc(p["descripcion"])
     idioma = p.get("idioma", "es")
+    # CMO-FB1: tarjeta propia por página; si no la tiene, la de su idioma (R34)
+    imagen = f"{DOMINIO}/{p.get('imagen', IMAGEN_SOCIAL_IDIOMA.get(idioma, IMAGEN_SOCIAL))}"
+    alt = "" if "imagen" in p else f'<meta property="og:image:alt" content="{esc(ALT_SOCIAL.get(idioma, ALT_SOCIAL["es"]))}">\n'
+    t, d = esc(p["titulo"]), esc(p["descripcion"])
     locale = "pt_PT" if idioma.startswith("pt") else "en_GB" if idioma.startswith("en") else "es_ES"
     alternos = "".join(f'<link rel="alternate" hreflang="{h}" href="{url_de(a)}">\n'
                        for h, a in ALTERNOS.get(p.get("alternos"), {}).items())
@@ -547,14 +556,14 @@ def cabecera(archivo, extra="", robots="index, follow, max-image-preview:large")
 <meta property="og:image" content="{imagen}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="{url}">
+{alt}<meta property="og:url" content="{url}">
 <meta property="og:type" content="{p['og_tipo']}">
 <meta property="og:locale" content="{locale}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}">
 <meta name="twitter:image" content="{imagen}">
-<meta name="apple-itunes-app" content="app-id=6759716898">
+{alt.replace('property="og:image:alt"', 'name="twitter:image:alt"')}<meta name="apple-itunes-app" content="app-id=6759716898">
 {extra}"""
 
 
