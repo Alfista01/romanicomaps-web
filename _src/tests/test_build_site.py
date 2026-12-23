@@ -39,7 +39,7 @@ class TestSitio(unittest.TestCase):
 
     def test_portada_conserva_el_seo(self):
         for marca in ('<link rel="canonical" href="https://romanicomaps.com/">',
-                      'property="og:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg"',
+                      'property="og:image" content="https://romanicomaps.com/img/og-portada-es.jpg"',
                       'name="twitter:card"', 'application/ld+json'):
             self.assertIn(marca, self.idx)
 
@@ -168,7 +168,7 @@ class TestEnlacesCampana(unittest.TestCase):
         doc = self.salida["g/norte/index.html"]
         self.assertIn('<link rel="canonical" href="https://romanicomaps.com/g/norte/">', doc)
         self.assertIn('<meta property="og:url" content="https://romanicomaps.com/g/norte/">', doc)
-        self.assertIn('<meta property="og:image" content="https://romanicomaps.com/img/og-romanicomaps.jpg">', doc)
+        self.assertIn('<meta property="og:image" content="https://romanicomaps.com/img/og-portada-es.jpg">', doc)
         self.assertIn('<base href="/">', doc)
         self.assertIn('content="noindex, follow"', doc)
 

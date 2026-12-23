@@ -45,13 +45,13 @@ EMPRESA = "GATE2K MANAGEMENT SOLUTIONS S.L.N.E."
 EMAIL = marca.EMAIL
 APP_URL = marca.APP_URL
 PLAY_URL = marca.PLAY_URL
-IMAGEN_SOCIAL = "img/og-romanicomaps.jpg"   # 1200x630, para WhatsApp, redes, etc.
-# R34 (CMO, 23-dic): tarjeta en el idioma de la página (las generan _src/generar_og_idiomas.py) y su texto alternativo
-IMAGEN_SOCIAL_IDIOMA = {"es": IMAGEN_SOCIAL, "pt-PT": "img/og-romanicomaps-pt.jpg", "en": "img/og-romanicomaps-en.jpg"}
+IMAGEN_SOCIAL = "img/og-portada-es.jpg"   # 1200x630, para WhatsApp, redes, etc. (la genera _src/generar_og_portada.py)
+# R34 (CMO, 23-dic): tarjeta en el idioma de la página (las genera _src/generar_og_portada.py con el aspecto de la portada) y su texto alternativo
+IMAGEN_SOCIAL_IDIOMA = {"es": IMAGEN_SOCIAL, "pt-PT": "img/og-portada-pt.jpg", "en": "img/og-portada-en.jpg"}
 ALT_SOCIAL = {
-    "es": "Románico Maps, la guía visual del románico: casi 7.000 iglesias románicas en tu bolsillo, gratis para iPhone y Android",
-    "pt-PT": "Románico Maps, o guia visual do românico: quase 7.000 igrejas românicas no seu bolso, grátis para iPhone e Android",
-    "en": "Románico Maps, the visual guide to Romanesque: nearly 7,000 Romanesque churches in your pocket, free for iPhone and Android",
+    "es": "Románico Maps: Mil años te esperan a la vuelta de la carretera. Casi 7.000 iglesias románicas en tu bolsillo, gratis para iPhone y Android",
+    "pt-PT": "Románico Maps: Mil anos à sua espera na próxima curva da estrada. Quase 7.000 igrejas românicas no seu bolso, grátis para iPhone e Android",
+    "en": "Románico Maps: A thousand years await you just around the bend in the road. Nearly 7,000 Romanesque churches in your pocket, free for iPhone and Android",
 }
 LOGO = marca.LOGO
 CIFRA = marca.CIFRA_IGLESIAS
