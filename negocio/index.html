@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cuadro de mando del negocio · Románico Maps</title>
+<link href="/fuentes/fuentes.css" rel="stylesheet">
+<style>
+:root{--tinta:#231D15;--papel:#F7F1E6;--oro:#B8862B;--rojo:#9B2D20;--verde:#2F6B3A;--ambar:#B8862B;--gris:#6d6457;--borde:rgba(35,29,21,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.45 "EB Garamond",Georgia,serif;font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:5;background:var(--tinta);color:#F4EBDA;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header h1{font:400 20px "Marcellus SC",Georgia,serif;margin:0;flex:1 1 auto}
+header .yo{font-size:14px;opacity:.85}
+button,input{font:inherit}
+.btn{border:1px solid var(--tinta);background:#fff;color:var(--tinta);border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn.ok{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.claro{background:transparent;color:#F4EBDA;border-color:#F4EBDA}
+main{max-width:1100px;margin:0 auto;padding:14px}
+h2{font:400 22px "Marcellus SC",Georgia,serif;margin:28px 0 4px}
+.sub{color:var(--gris);font-size:15px;margin:0 0 12px}
+.lead{font-size:21px;margin:6px 0 4px}
+.tarjeta{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:14px 16px;position:relative;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{border-top:5px solid var(--borde)}
+.tile.ok{border-top-color:var(--verde)}.tile.warn{border-top-color:var(--ambar)}.tile.bad{border-top-color:var(--rojo)}
+.tile h3{font-size:16px;font-weight:600;margin:0}
+.big{font:400 30px "Marcellus SC",Georgia,serif;margin:6px 0}
+.big small{font:15px "EB Garamond",Georgia,serif;color:var(--gris)}
+.tile p{margin:0;font-size:14px;color:var(--gris)}
+.estado{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
+.tile.ok .estado{color:var(--verde)}.tile.warn .estado{color:#8a6416}.tile.bad .estado{color:var(--rojo)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.grafico{position:relative;width:100%;min-height:220px}
+.grafico svg{display:block;width:100%}
+.grafico text{font-family:"EB Garamond",Georgia,serif}
+.tick text{fill:var(--gris);font-size:13px}.domain,.tick line{stroke:rgba(35,29,21,.35)}
+.rejilla line{stroke:rgba(35,29,21,.08)}.rejilla .domain{display:none}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--borde);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:6px;padding:6px 8px;font-size:14px;white-space:nowrap;z-index:3}
+.tip .l{color:var(--gris)}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:0 0 8px;font-size:14px;color:var(--gris)}
+.leyenda li{display:flex;align-items:center;gap:6px}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}.sw.lin{height:3px;width:16px}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--borde);white-space:nowrap}
+th{color:var(--gris);font-weight:600}.n{text-align:right}
+.crit{list-style:none;padding:0;margin:0}
+.crit li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;border-bottom:1px solid var(--borde)}
+.si{color:var(--verde);font-weight:600}.no{color:var(--rojo);font-weight:600}
+.aviso{padding:10px 12px;border-radius:8px;margin:10px 0;background:#f3e3b8}.aviso.error{background:#f1cdc8}
+.nota{font-size:14px;color:var(--gris)}
+details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:600;color:var(--tinta);margin-top:8px}details dd{margin:0}
+#login{max-width:420px;margin:40px auto;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:18px}
+#login label{display:block;margin:8px 0}#login input{width:100%;padding:6px 8px;border:1px solid var(--borde);border-radius:6px}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Románico Maps · Cuadro de mando del negocio</h1>
+  <span class="yo" id="yo"></span>
+  <button class="btn claro" id="salir" hidden>Salir</button>
+</header>
+<main>
+  <section id="login" hidden>
+    <h2 style="margin-top:0">Entrar</h2>
+    <p class="nota">Con tu cuenta de Románico Maps (la misma de la moderación).</p>
+    <label>Correo<input type="email" id="email" autocomplete="username"></label>
+    <label>Contraseña<input type="password" id="clave" autocomplete="current-password"></label>
+    <div class="acciones">
+      <button class="btn ok" id="entrar">Entrar con contraseña</button>
+      <button class="btn" id="enlace">Enviarme un enlace</button>
+    </div>
+    <div id="msgLogin"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div id="msg"></div>
+    <p class="lead">En 2026 los ingresos netos han cubierto el <b id="leadCob">—</b> del gasto, y GATE2K ha puesto <b id="leadAport">—</b> para sostenerlo.</p>
+    <p class="sub">Importes en euros con IVA. Los indicadores usan los tres últimos meses completos (<span id="ventana">—</span>). Datos del <span id="generado">—</span>.</p>
+
+    <h2>¿Tira para adelante?</h2>
+    <p class="sub">Cinco señales con semáforo. Los umbrales son una propuesta del CIO: los fija Antonio.</p>
+    <div class="tiles">
+      <div class="tarjeta tile" id="t-cob"><h3>Cobertura de costes</h3><div class="big" id="cob">—</div>
+        <p>Ingresos netos de <span id="ing3">—</span> al mes frente a <span id="gas3">—</span> de gasto.</p><span class="estado" id="e-cob">—</span></div>
+      <div class="tarjeta tile" id="t-apo"><h3>Lo que pone GATE2K</h3><div class="big" id="apo">—</div>
+        <p>Al mes (gasto menos ingresos). El plan del CFO lo deja entre 271 € y 407 € al mes en 2027.</p><span class="estado" id="e-apo">—</span></div>
+      <div class="tarjeta tile" id="t-subs"><h3>Suscripciones de pago</h3><div class="big"><span id="subs">—</span> <small>de <span id="subsn">—</span></small></div>
+        <p>Activas hoy frente a las necesarias para cubrir el gasto recurrente a 4,99 €/año (<span id="subsp">—</span> del camino).</p><span class="estado" id="e-subs">—</span></div>
+      <div class="tarjeta tile" id="t-conv"><h3>Conversión a pago</h3><div class="big" id="conv">—</div>
+        <p>Usuarios nuevos que pagan en sus primeros 7 días, en <span id="convm">—</span>. El plan supone 3 %.</p><span class="estado" id="e-conv">—</span></div>
+      <div class="tarjeta tile" id="t-uni"><h3>Ingreso y coste por usuario</h3><div class="big"><span id="ingu">—</span> <small>frente a <span id="cosu">—</span></small></div>
+        <p>Lo que deja en suscripciones cada usuario nuevo, frente a lo que cuesta en publicidad (<span id="usu3">—</span> usuarios nuevos en tres meses).</p><span class="estado" id="e-uni">—</span></div>
+    </div>
+
+    <h2>Gasto e ingresos por mes</h2>
+    <p class="sub">Barras: gasto por categoría. Línea: ingresos netos (suscripciones sin IVA ni comisión de la tienda, más anuncios).</p>
+    <div class="tarjeta"><ul class="leyenda" id="leyenda"></ul><div class="grafico" id="g-gasto"></div></div>
+
+    <h2>Usuarios y suscripciones</h2>
+    <p class="sub">Hoy hay <b id="act30">—</b> usuarios que han abierto la app en los últimos 30 días y <b id="pgr">—</b> Premium regalados por código en Android, que no cuentan como pago.</p>
+    <div class="dos">
+      <div class="tarjeta"><p class="sub" style="margin:0 0 6px">Usuarios nuevos de la app por mes</p><div class="grafico" id="g-nuevos"></div></div>
+      <div class="tarjeta"><p class="sub" style="margin:0 0 6px">Suscripciones de pago activas a fin de mes</p><div class="grafico" id="g-subs"></div></div>
+    </div>
+
+    <h2>En qué se va el dinero</h2>
+    <p class="sub">Gasto de 2026 por proveedor. «Puntual» es lo que no se repite (equipo, licencias sueltas, Wix ya cancelado).</p>
+    <div class="tarjeta tabla"><table><thead><tr><th>Proveedor</th><th>Categoría</th><th>Tipo</th><th class="n">Total 2026</th><th class="n">Media/mes, últimos 3 meses</th></tr></thead><tbody id="provs"></tbody></table></div>
+
+    <h2>Plan 2027–2030 del CFO</h2>
+    <p class="sub">Cobros y pagos previstos al año en los dos escenarios de gasto fijo.</p>
+    <div class="tarjeta tabla"><table><thead><tr><th>Escenario</th><th>Año</th><th class="n">Cobros</th><th class="n">Pagos</th><th class="n">Resultado</th><th class="n">GATE2K pone al mes</th><th class="n">Cobertura</th></tr></thead><tbody id="plan"></tbody></table>
+      <p class="aviso">El plan supone 1,99 € el primer año. La oferta que entra el 31-dic es 1,99 € los seis primeros meses y 4,99 €/año después: el CFO aún no lo ha recalculado.</p></div>
+
+    <h2>Criterios para decidir</h2>
+    <p class="sub">Propuesta del CIO para la revisión del <b>31 de julio de 2027</b>, cuando se conozcan las primeras renovaciones a 4,99 €. Si no se cumplen al menos tres, toca replantear o cerrar. Hoy:</p>
+    <ul class="crit tarjeta" id="criterios"></ul>
+
+    <details>
+      <summary>Qué significa cada cifra y de dónde sale</summary>
+      <dl>
+        <dt>Gasto</dt><dd>Cargos de la cuenta BBVA de GATE2K con las etiquetas del CFO (tecnología, IA, gestoría y coworking, Cloudflare y anuncios de Facebook). IVA incluido. El mes en curso está incompleto.</dd>
+        <dt>Ingresos netos</dt><dd>Lo que pagan los clientes en las tiendas (RevenueCat), sin el 21 % de IVA ni el 15 % de comisión de Apple y Google, al cambio medio del mes, más los anuncios de AdMob.</dd>
+        <dt>Suscripciones necesarias</dt><dd>Gasto recurrente medio (sin lo puntual) entre lo que deja al mes una suscripción anual de 4,99 €.</dd>
+        <dt>Usuarios nuevos</dt><dd>Instalaciones que abren la app por primera vez, según RevenueCat.</dd>
+        <dt>Conversión a pago</dt><dd>Usuarios nuevos del mes que compran en sus primeros 7 días (RevenueCat). No incluye los Premium por código.</dd>
+        <dt>Actualización</dt><dd>El Mac mini genera los datos cada día a las 7:30 (Claude CIO/cuadro-negocio/generar.py) y los publica en Supabase; esta página solo los lee.</dd>
+      </dl>
+    </details>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+(function () {
+  'use strict';
+  var URL_SB = 'https://pghrrhyoohmjivulbtbw.supabase.co';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBnaHJyaHlvb2htaml2dWxidGJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyNzY2NzQsImV4cCI6MjA3NTg1MjY3NH0.FzmGtXEsFI9xWBsJ0WriMpK1ziSLgQ54KYFV8Hr8ISw';
+  var sb = window.supabase.createClient(URL_SB, ANON, { auth: { persistSession: true, detectSessionInUrl: true } });
+  var $ = function (id) { return document.getElementById(id); };
+  function aviso(id, t, err) { var el = $(id); el.textContent = ''; if (!t) return; var d = document.createElement('div'); d.className = 'aviso' + (err ? ' error' : ''); d.textContent = t; el.appendChild(d); }
+
+  // Umbrales propuestos por el CIO (23-dic-2026). Los fija Antonio.
+  var U = { cob_ok: 50, cob_warn: 15, apo_ok: 271, apo_warn: 407, subs_ok: 50, subs_warn: 15, conv_ok: 3, conv_warn: 2,
+            c_cob: 25, c_apo: 300, c_subs: 300, c_conv: 3 };
+  var CATS = [['IA', '#9B2D20'], ['Gestoría y coworking', '#B8862B'], ['Infraestructura', '#2F6B3A'], ['Equipos y licencias', '#4A5D7A'],
+              ['Tiendas', '#7A4E7A'], ['Publicidad', '#C46A2B'], ['Otros', '#8a8172']];
+  var es = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', '\u00a0€'] });
+  var F = {
+    eur: function (v) { return v == null ? '—' : es.format(Math.abs(v) >= 100 ? '$,.0f' : '$,.2f')(v); },
+    eur0: function (v) { return v == null ? '—' : es.format('$,.0f')(v); },
+    eur2: function (v) { return v == null ? '—' : es.format('$,.2f')(v); },
+    pct: function (v) { return v == null ? '—' : es.format(v >= 10 ? ',.0f' : ',.1f')(v) + '\u00a0%'; },
+    int: function (v) { return v == null ? '—' : es.format(',.0f')(v); },
+    mes: function (m) { return ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m.slice(5, 7) - 1]; },
+    mesL: function (m) { return ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4); }
+  };
+  var suma = function (rows, f) { return rows.reduce(function (s, r) { return s + (+r[f] || 0); }, 0); };
+
+  function calcular(D) {
+    var costes = D.costes, ingresos = D.ingresos, actividad = D.actividad;
+    var mensual = ingresos.map(function (i) {
+      var r = { mes: i.mes, total: 0, recurrente: 0, ingreso: +i.ingreso_neto_eur, incompleto: !!i.mes_incompleto };
+      CATS.forEach(function (c) { r[c[0]] = 0; });
+      costes.filter(function (c) { return c.mes === i.mes; }).forEach(function (c) {
+        var v = +c.importe_eur, k = r.hasOwnProperty(c.categoria) ? c.categoria : 'Otros';
+        r[k] += v; r.total += v; if (!c.puntual) r.recurrente += v;
+      });
+      r.aportacion = r.total - r.ingreso;
+      return r;
+    });
+    var comp = mensual.filter(function (m) { return !m.incompleto; }).slice(-3), meses = comp.map(function (m) { return m.mes; });
+    var g3 = suma(comp, 'total') / 3, rec3 = suma(comp, 'recurrente') / 3, i3 = suma(comp, 'ingreso') / 3;
+    var g26 = suma(mensual, 'total'), i26 = suma(mensual, 'ingreso');
+    var netoMes = 4.99 / 1.21 * 0.85 / 12, nec = Math.ceil(rec3 / netoMes);
+    var ult = actividad[actividad.length - 1] || {};
+    var conv = actividad.slice().reverse().find(function (a) { return meses.indexOf(a.mes) >= 0 && a.conversion_pago_7d_pct != null; }) || {};
+    var nuevos3 = suma(actividad.filter(function (a) { return meses.indexOf(a.mes) >= 0; }), 'usuarios_nuevos_app');
+    var pub3 = suma(costes.filter(function (c) { return meses.indexOf(c.mes) >= 0 && c.categoria === 'Publicidad'; }), 'importe_eur');
+    var isus3 = suma(ingresos.filter(function (i) { return meses.indexOf(i.mes) >= 0; }), 'suscripciones_neto_eur');
+    var subs = +ult.suscripciones_pago_activas || 0;
+    var prov = {};
+    costes.forEach(function (c) {
+      var x = prov[c.proveedor] || (prov[c.proveedor] = { proveedor: c.proveedor, categoria: c.categoria, tipo: c.puntual ? 'Puntual' : 'Recurrente', total: 0, ult3: 0 });
+      x.total += +c.importe_eur; if (meses.indexOf(c.mes) >= 0) x.ult3 += +c.importe_eur;
+    });
+    return {
+      mensual: mensual,
+      proveedores: Object.keys(prov).map(function (k) { var x = prov[k]; x.media = x.ult3 / 3; return x; })
+        .filter(function (x) { return Math.abs(x.total) >= 0.01; }).sort(function (a, b) { return b.total - a.total; }),
+      k: {
+        ventana: meses.length ? F.mesL(meses[0]).split(' ')[0] + '–' + F.mesL(meses[meses.length - 1]) : '—',
+        gasto3: g3, ing3: i3, aport3: g3 - i3, cob3: g3 ? 100 * i3 / g3 : null,
+        cob26: g26 ? 100 * i26 / g26 : null, aport26: g26 - i26,
+        subs: subs, nec: nec, pctEq: nec ? 100 * subs / nec : null,
+        conv: conv.conversion_pago_7d_pct != null ? +conv.conversion_pago_7d_pct : null, convMes: conv.mes ? F.mesL(conv.mes) : '—',
+        nuevos3: nuevos3, costeU: nuevos3 ? pub3 / nuevos3 : null, ingU: nuevos3 ? isus3 / nuevos3 : null,
+        act30: ult.activos_30d, pgr: suma(actividad, 'premium_gratis_codigo')
+      }
+    };
+  }
+
+  function nivel(v, ok, warn, menor) {
+    if (v == null) return null;
+    return menor ? (v <= ok ? 'ok' : v <= warn ? 'warn' : 'bad') : (v >= ok ? 'ok' : v >= warn ? 'warn' : 'bad');
+  }
+  var TXT = { ok: 'En verde', warn: 'En ámbar', bad: 'En rojo' };
+  function semaforo(id, n) {
+    var t = $('t-' + id); t.classList.remove('ok', 'warn', 'bad'); if (n) t.classList.add(n);
+    $('e-' + id).textContent = n ? TXT[n] : '—';
+  }
+
+  function pintarTextos(k) {
+    var put = function (id, v) { $(id).textContent = v; };
+    put('leadCob', F.pct(k.cob26)); put('leadAport', F.eur0(k.aport26)); put('ventana', k.ventana);
+    put('cob', F.pct(k.cob3)); put('ing3', F.eur(k.ing3)); put('gas3', F.eur0(k.gasto3)); put('apo', F.eur0(k.aport3));
+    put('subs', F.int(k.subs)); put('subsn', F.int(k.nec)); put('subsp', F.pct(k.pctEq));
+    put('conv', k.conv == null ? '—' : es.format(',.2f')(k.conv) + '\u00a0%'); put('convm', k.convMes);
+    put('ingu', F.eur2(k.ingU)); put('cosu', F.eur2(k.costeU)); put('usu3', F.int(k.nuevos3));
+    put('act30', F.int(k.act30)); put('pgr', F.int(k.pgr));
+    semaforo('cob', nivel(k.cob3, U.cob_ok, U.cob_warn));
+    semaforo('apo', nivel(k.aport3, U.apo_ok, U.apo_warn, true));
+    semaforo('subs', nivel(k.pctEq, U.subs_ok, U.subs_warn));
+    semaforo('conv', nivel(k.conv, U.conv_ok, U.conv_warn));
+    semaforo('uni', k.ingU == null || k.costeU == null ? null : k.ingU >= k.costeU ? 'ok' : k.ingU >= k.costeU / 2 ? 'warn' : 'bad');
+    var crit = [
+      ['Los ingresos netos cubren al menos el ' + F.pct(U.c_cob) + ' del gasto', k.cob3 != null && k.cob3 >= U.c_cob],
+      ['GATE2K pone como mucho ' + F.eur0(U.c_apo) + ' al mes', k.aport3 <= U.c_apo],
+      ['Al menos ' + F.int(U.c_subs) + ' suscripciones de pago activas', k.subs >= U.c_subs],
+      ['Conversión a pago de al menos el ' + F.pct(U.c_conv), k.conv != null && k.conv >= U.c_conv],
+      ['Cada usuario nuevo deja más de lo que cuesta en publicidad', k.ingU != null && k.costeU != null && k.ingU >= k.costeU]
+    ];
+    var ul = $('criterios'); ul.replaceChildren();
+    crit.forEach(function (c) {
+      var li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+      a.textContent = c[0]; b.textContent = c[1] ? '✓ Se cumple' : '✗ No se cumple'; b.className = c[1] ? 'si' : 'no';
+      li.append(a, b); ul.appendChild(li);
+    });
+  }
+
+  function filas(tbody, rows, cols) {
+    $(tbody).replaceChildren.apply($(tbody), rows.map(function (r) {
+      var tr = document.createElement('tr');
+      cols.forEach(function (c) { var td = document.createElement('td'); if (c[2]) td.className = 'n'; td.textContent = c[1] ? c[1](r[c[0]]) : r[c[0]]; tr.appendChild(td); });
+      return tr;
+    }));
+  }
+
+  function tip(el) {
+    var t = el.querySelector('.tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); }
+    return t;
+  }
+  function mostrarTip(el, t, x, lineas) {
+    t.replaceChildren();
+    lineas.forEach(function (l, i) {
+      var d = document.createElement('div');
+      if (i === 0) { var b = document.createElement('b'); b.textContent = l[0]; d.appendChild(b); }
+      else { var s = document.createElement('span'); s.className = 'l'; s.textContent = l[0] + ': '; d.append(s, l[1]); }
+      t.appendChild(d);
+    });
+    t.hidden = false; var w = t.offsetWidth; t.style.left = Math.max(0, Math.min(el.clientWidth - w, x - w / 2)) + 'px'; t.style.top = '0px';
+  }
+  function base(el, H, m, rows, ymax) {
+    var W = el.clientWidth || 600; el.replaceChildren();
+    var svg = d3.select(el).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('height', H);
+    var x = d3.scaleBand().domain(rows.map(function (r) { return r.mes; })).range([m.l, W - m.r]).padding(0.25);
+    var y = d3.scaleLinear().domain([0, ymax || 1]).nice().range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'rejilla').attr('transform', 'translate(' + m.l + ',0)')
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(function (v) { return es.format(',.0f')(v); }));
+    svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickFormat(F.mes).tickSizeOuter(0));
+    return { svg: svg, x: x, y: y, W: W };
+  }
+  function zonasTip(el, g, rows, m, H, lineas) {
+    var t = tip(el);
+    g.svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', function (r) { return g.x(r.mes) - g.x.step() * g.x.paddingInner() / 2; }).attr('width', g.x.step())
+      .attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', function (ev, r) { mostrarTip(el, t, g.x(r.mes) + g.x.bandwidth() / 2, lineas(r)); })
+      .on('pointerleave', function () { t.hidden = true; });
+  }
+
+  function graficoGasto(mensual) {
+    var el = $('g-gasto'), H = 270, m = { t: 30, r: 8, b: 26, l: 48 };
+    var g = base(el, H, m, mensual, d3.max(mensual, function (r) { return Math.max(r.total, r.ingreso); }));
+    var pila = d3.stack().keys(CATS.map(function (c) { return c[0]; })).value(function (r, k) { return Math.max(0, r[k]); })(mensual);
+    g.svg.append('g').selectAll('g').data(pila).join('g').style('fill', function (s, i) { return CATS[i][1]; })
+      .selectAll('rect').data(function (s) { return s; }).join('rect')
+      .attr('x', function (p) { return g.x(p.data.mes); }).attr('width', g.x.bandwidth())
+      .attr('y', function (p) { return g.y(p[1]); }).attr('height', function (p) { return Math.max(0, g.y(p[0]) - g.y(p[1])); })
+      .style('opacity', function (p) { return p.data.incompleto ? 0.45 : 1; });
+    var cx = function (r) { return g.x(r.mes) + g.x.bandwidth() / 2; };
+    g.svg.append('path').datum(mensual).attr('d', d3.line().x(cx).y(function (r) { return g.y(r.ingreso); }))
+      .style('fill', 'none').style('stroke', '#231D15').style('stroke-width', 2);
+    g.svg.append('g').selectAll('circle').data(mensual).join('circle').attr('r', 3).attr('cx', cx)
+      .attr('cy', function (r) { return g.y(r.ingreso); }).style('fill', '#231D15');
+    g.svg.append('g').selectAll('text').data(mensual).join('text').attr('x', cx).attr('y', function (r) { return g.y(r.total) - 4; })
+      .attr('text-anchor', 'middle').style('font-size', '13px').style('fill', '#6d6457')
+      .text(function (r) { return g.W > 560 && r.total > 0 ? es.format(',.0f')(r.total) : ''; });
+    zonasTip(el, g, mensual, m, H, function (r) {
+      var l = [[F.mesL(r.mes) + (r.incompleto ? ' (incompleto)' : '')], ['Gasto', F.eur(r.total)]];
+      CATS.forEach(function (c) { if (r[c[0]]) l.push(['  ' + c[0], F.eur(r[c[0]])]); });
+      return l.concat([['Ingresos netos', F.eur(r.ingreso)], ['GATE2K pone', F.eur(r.aportacion)]]);
+    });
+  }
+  function barras(id, rows, campo, etiqueta, color) {
+    var el = $(id), H = 220, m = { t: 18, r: 8, b: 26, l: 40 };
+    var g = base(el, H, m, rows, d3.max(rows, function (r) { return +r[campo]; }));
+    g.svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', function (r) { return g.x(r.mes); }).attr('width', g.x.bandwidth())
+      .attr('y', function (r) { return g.y(+r[campo] || 0); }).attr('height', function (r) { return g.y(0) - g.y(+r[campo] || 0); }).style('fill', color);
+    g.svg.append('g').selectAll('text').data(rows.filter(function (r) { return +r[campo] > 0; })).join('text')
+      .attr('x', function (r) { return g.x(r.mes) + g.x.bandwidth() / 2; }).attr('y', function (r) { return g.y(+r[campo]) - 4; })
+      .attr('text-anchor', 'middle').style('font-size', '13px').style('fill', '#6d6457').text(function (r) { return es.format(',.0f')(+r[campo]); });
+    zonasTip(el, g, rows, m, H, function (r) { return [[F.mesL(r.mes)], [etiqueta, F.int(+r[campo])]]; });
+  }
+
+  var DATOS = null;
+  function pintar() {
+    if (!DATOS) return;
+    var c = calcular(DATOS);
+    pintarTextos(c.k);
+    graficoGasto(c.mensual);
+    barras('g-nuevos', DATOS.actividad, 'usuarios_nuevos_app', 'Usuarios nuevos', '#4A5D7A');
+    barras('g-subs', DATOS.actividad, 'suscripciones_pago_activas', 'Suscripciones de pago', '#2F6B3A');
+    filas('provs', c.proveedores, [['proveedor'], ['categoria'], ['tipo'], ['total', F.eur, 1], ['media', F.eur, 1]]);
+    filas('plan', DATOS.plan, [['escenario'], ['ano'], ['cobros_eur', F.eur0, 1], ['pagos_eur', F.eur0, 1], ['resultado_eur', F.eur0, 1], ['aportacion_mensual_eur', F.eur0, 1], ['cobertura_pct', F.pct, 1]]);
+  }
+  var lg = $('leyenda');
+  CATS.slice(0, 6).concat([['Ingresos netos', '#231D15', 1]]).forEach(function (c) {
+    var li = document.createElement('li'), s = document.createElement('span'); s.className = 'sw' + (c[2] ? ' lin' : ''); s.style.background = c[1];
+    li.append(s, c[0]); lg.appendChild(li);
+  });
+  var redim; window.addEventListener('resize', function () { clearTimeout(redim); redim = setTimeout(pintar, 150); });
+
+  async function cargar() {
+    var r = await sb.from('cuadro_negocio').select('id,filas,generado');
+    if (r.error) throw new Error(r.error.message);
+    if (!r.data || r.data.length < 4) throw new Error('sin permiso');
+    DATOS = {}; var gen = null;
+    r.data.forEach(function (x) { DATOS[x.id] = x.filas; if (!gen || x.generado < gen) gen = x.generado; });
+    var f = new Date(gen);
+    $('generado').textContent = f.toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' });
+    aviso('msg', (Date.now() - f) > 36 * 3600 * 1000 ? 'Los datos tienen más de un día: la actualización diaria del Mac no ha llegado. El CIO recibe el aviso.' : '');
+    pintar();
+  }
+
+  var sesion = null;
+  async function arrancar() {
+    var s = await sb.auth.getSession(); sesion = s.data.session;
+    if (!sesion) { $('login').hidden = false; $('app').hidden = true; $('salir').hidden = true; $('yo').textContent = ''; return; }
+    $('yo').textContent = sesion.user.email; $('salir').hidden = false;
+    try {
+      $('login').hidden = true; $('app').hidden = false;
+      await cargar();
+    } catch (e) {
+      $('app').hidden = true; $('login').hidden = false;
+      aviso('msgLogin', e.message === 'sin permiso' ? 'Esta cuenta no tiene acceso al cuadro de mando.' : 'No se pudieron leer los datos: ' + e.message, true);
+    }
+  }
+  $('entrar').onclick = async function () {
+    aviso('msgLogin', '');
+    var r = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('clave').value });
+    if (r.error) { aviso('msgLogin', 'No se pudo entrar: ' + r.error.message, true); return; }
+    arrancar();
+  };
+  $('enlace').onclick = async function () {
+    var r = await sb.auth.signInWithOtp({ email: $('email').value.trim(), options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    aviso('msgLogin', r.error ? 'No se pudo enviar: ' + r.error.message : 'Te hemos enviado un enlace a tu correo.', !!r.error);
+  };
+  $('salir').onclick = async function () { await sb.auth.signOut(); location.reload(); };
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_IN' && !sesion) arrancar(); });
+  arrancar();
+})();
+</script>
+</body>
+</html>
