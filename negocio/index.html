@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Cuadro de mando del negocio · Románico Maps</title>
+<title>Cuadro de mando · Románico Maps</title>
 <link href="/fuentes/fuentes.css" rel="stylesheet">
 <style>
 :root{--tinta:#231D15;--papel:#F7F1E6;--oro:#B8862B;--rojo:#9B2D20;--verde:#2F6B3A;--ambar:#B8862B;--gris:#6d6457;--borde:rgba(35,29,21,.18)}
@@ -56,11 +56,25 @@ details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:60
 .acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .btn.google{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:10px 12px;font-size:18px;border-color:var(--borde)}
 #login details.otro{margin:14px 0 0;font-size:15px;color:var(--gris)}#login details.otro summary{cursor:pointer}
+.pestanas{display:flex;gap:6px;margin:4px 0 8px;border-bottom:1px solid var(--borde)}
+.pestanas button{border:0;background:none;padding:10px 16px;font:400 19px "Marcellus SC",Georgia,serif;color:var(--gris);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.pestanas button.activa{color:var(--tinta);border-bottom-color:var(--oro)}
+.mac{display:flex;align-items:center;gap:10px;font-size:16px}.punto{width:12px;height:12px;border-radius:50%;background:var(--borde);flex:none}
+.punto.ok{background:var(--verde)}.punto.warn{background:var(--ambar)}.punto.bad{background:var(--rojo)}
+.procs{display:grid;gap:10px}
+.proc{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start}
+.proc h3{margin:0;font-size:17px;font-weight:600}.proc .meta{font-size:14px;color:var(--gris)}
+.proc .err{font-size:14px;color:var(--rojo);grid-column:1/-1;white-space:pre-wrap}
+.proc .botones{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.proc .botones .btn{padding:4px 10px;font-size:15px}
+.etq{display:inline-block;border-radius:10px;padding:0 8px;font-size:13px;background:#eee;margin-left:6px;vertical-align:1px}
+.etq.hecho{background:#cfe6d2}.etq.fallo,.etq.perdido{background:#f1cdc8}.etq.en_curso{background:#f3e3b8}.etq.pausado{background:#e3d9f1}
+.ordenes td{white-space:normal}
 </style>
 </head>
 <body>
 <header>
-  <h1>Románico Maps · Cuadro de mando del negocio</h1>
+  <h1>Románico Maps · Cuadro de mando</h1>
   <span class="yo" id="yo"></span>
   <button class="btn claro" id="salir" hidden>Salir</button>
 </header>
@@ -81,6 +95,11 @@ details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:60
   </section>
 
   <section id="app" hidden>
+    <nav class="pestanas" aria-label="Secciones">
+      <button id="p-negocio" class="activa">Negocio</button>
+      <button id="p-operaciones">Operaciones</button>
+    </nav>
+    <div id="tab-negocio">
     <div id="msg"></div>
     <p class="lead">En 2026 los ingresos netos han cubierto el <b id="leadCob">—</b> del gasto, y GATE2K ha puesto <b id="leadAport">—</b> para sostenerlo.</p>
     <p class="sub">Importes en euros con IVA. Los indicadores usan los tres últimos meses completos (<span id="ventana">—</span>). Datos del <span id="generado">—</span>.</p>
@@ -135,6 +154,25 @@ details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:60
         <dt>Actualización</dt><dd>El Mac mini genera los datos cada día a las 7:30 (Claude CIO/cuadro-negocio/generar.py) y los publica en Supabase; esta página solo los lee.</dd>
       </dl>
     </details>
+    </div>
+
+    <div id="tab-operaciones" hidden>
+      <div id="msgOps"></div>
+      <div class="tarjeta mac"><span class="punto" id="macPunto"></span><span id="macTexto">—</span></div>
+      <h2>Procesos del Mac</h2>
+      <p class="sub">Sin IA. Si uno falla, se reintenta solo y te llega un correo. Las órdenes de aquí las atiende el Mac en 2 minutos como mucho.</p>
+      <div class="procs" id="procs"></div>
+      <h2>Tareas de Claude</h2>
+      <p class="sub">Corren en Claude y usan el Mac. Desde aquí solo se ven: se pausan o se cambian en la página de tareas programadas de Claude.</p>
+      <div class="tarjeta tabla"><table><thead><tr><th>Tarea</th><th>Cuándo</th><th>Qué hace</th></tr></thead><tbody>
+        <tr><td>Moderación nocturna (COO)</td><td>diario 00:40</td><td>Decide comentarios y fotos; el Mac lo aplica a la 1:30</td></tr>
+        <tr><td>Publicación quincenal y newsletter (CMO)</td><td>lunes 09:13</td><td>Prepara Facebook, LinkedIn y el borrador de la newsletter</td></tr>
+        <tr><td>Resumen semanal del CMO</td><td>lunes 09:23</td><td>Correo con la lectura del cuadro del CMO</td></tr>
+        <tr><td>Revisión diaria del CIO</td><td>diario 09:00</td><td>Repasa la noche y el buzón de peticiones</td></tr>
+      </tbody></table></div>
+      <h2>Últimas órdenes</h2>
+      <div class="tarjeta tabla"><table class="ordenes"><thead><tr><th>Cuándo</th><th>Orden</th><th>Estado</th><th>Resultado</th></tr></thead><tbody id="ordenes"></tbody></table></div>
+    </div>
   </section>
 </main>
 
@@ -353,6 +391,82 @@ details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:60
     pintar();
   }
 
+  // ── Operaciones (OPS-1): estado de los procesos del Mac y órdenes ──
+  var ACC = { pausar: 'Pausar', reanudar: 'Reanudar', ejecutar: 'Ejecutar ahora', hora: 'Cambiar hora' };
+  var RES = { hecho: 'bien', fallo: 'falló', perdido: 'perdido', en_curso: 'en marcha' };
+  function fh(s) { if (!s) return '—'; var d = new Date(s); return d.toLocaleString('es-ES', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  async function pedir(trabajo, accion, valor, nombre) {
+    var txt = accion === 'hora' ? '¿Cambiar la hora de «' + nombre + '» a las ' + valor + '?' : '¿' + ACC[accion] + ' «' + nombre + '»?';
+    if (!confirm(txt)) return;
+    var r = await sb.from('procesos_ordenes').insert({ trabajo: trabajo, accion: accion, valor: valor || null });
+    aviso('msgOps', r.error ? 'No se pudo enviar la orden: ' + r.error.message : 'Orden enviada. El Mac la atiende en 2 minutos como mucho.', !!r.error);
+    cargarOps();
+  }
+  function pintarOps(estado, ordenes) {
+    var mac = estado.find(function (x) { return x.id === '_mac'; });
+    var min = mac ? (Date.now() - new Date(mac.actualizado)) / 60000 : null;
+    var nivelMac = min == null ? 'bad' : min <= 6 ? 'ok' : min <= 35 ? 'warn' : 'bad';
+    $('macPunto').className = 'punto ' + nivelMac;
+    $('macTexto').textContent = min == null ? 'Sin señal del Mac todavía.' : nivelMac === 'ok' ? 'Mac encendido: última señal ' + fh(mac.actualizado) + '.' :
+      'El Mac no da señal desde ' + fh(mac.actualizado) + ': puede estar apagado, dormido o sin sesión. Las órdenes esperarán a que vuelva.';
+    var cont = $('procs'); cont.replaceChildren();
+    estado.filter(function (x) { return x.id !== '_mac'; }).forEach(function (p) {
+      var c = el('div', 'tarjeta proc'), izq = el('div'), h = el('h3', null, p.nombre.charAt(0).toUpperCase() + p.nombre.slice(1));
+      var res = p.pausado ? 'pausado' : p.ultimo_resultado;
+      if (res) h.appendChild(el('span', 'etq ' + res, p.pausado ? 'en pausa' : (RES[res] || res)));
+      izq.appendChild(h);
+      izq.appendChild(el('div', 'meta', p.horario + ' · última: ' + fh(p.ultimo_fin || p.ultimo_inicio) + (p.intentos > 1 ? ' (' + p.intentos + ' intentos)' : '') +
+        ' · próxima: ' + (p.pausado ? 'ninguna (en pausa)' : fh(p.proxima))));
+      var bot = el('div', 'botones');
+      var b1 = el('button', 'btn', p.pausado ? 'Reanudar' : 'Pausar');
+      b1.onclick = function () { pedir(p.id, p.pausado ? 'reanudar' : 'pausar', null, p.nombre); };
+      var b2 = el('button', 'btn', 'Ejecutar ahora');
+      b2.onclick = function () { pedir(p.id, 'ejecutar', null, p.nombre); };
+      var b3 = el('button', 'btn', 'Cambiar hora');
+      b3.onclick = function () {
+        var actual = (p.horario.match(/\d\d:\d\d/) || [''])[0];
+        var v = prompt('Nueva hora para «' + p.nombre + '» (HH:MM, hora de Madrid):', actual);
+        if (v == null) return;
+        v = v.trim(); if (/^\d:\d\d$/.test(v)) v = '0' + v;
+        if (!/^[0-2]\d:[0-5]\d$/.test(v)) { aviso('msgOps', 'Hora no válida: usa HH:MM.', true); return; }
+        pedir(p.id, 'hora', v, p.nombre);
+      };
+      bot.append(b1, b2, b3);
+      c.append(izq, bot);
+      if (p.ultimo_resultado === 'fallo' && p.ultimo_error && !p.pausado) c.appendChild(el('div', 'err', p.ultimo_error));
+      cont.appendChild(c);
+    });
+    var tb = $('ordenes'); tb.replaceChildren();
+    if (!ordenes.length) { var tr0 = el('tr'); var td0 = el('td', 'nota', 'Ninguna todavía.'); td0.colSpan = 4; tr0.appendChild(td0); tb.appendChild(tr0); }
+    ordenes.forEach(function (o) {
+      var nombre = (estado.find(function (x) { return x.id === o.trabajo; }) || {}).nombre || o.trabajo;
+      var tr = el('tr');
+      tr.append(el('td', null, fh(o.pedido_en)), el('td', null, ACC[o.accion] + ' · ' + nombre + (o.valor ? ' → ' + o.valor : '')),
+        el('td', null, o.estado), el('td', null, o.resultado || ''));
+      tb.appendChild(tr);
+    });
+  }
+  async function cargarOps() {
+    var a = await sb.from('procesos_estado').select('*').order('orden');
+    var b = await sb.from('procesos_ordenes').select('*').order('id', { ascending: false }).limit(10);
+    if (a.error || b.error) { aviso('msgOps', 'No se pudo leer el estado: ' + (a.error || b.error).message, true); return; }
+    if (!a.data.length) { aviso('msgOps', 'El Mac aún no ha publicado el estado de los procesos.', false); }
+    pintarOps(a.data, b.data);
+  }
+  var relojOps = null;
+  function pestana(cual) {
+    var ops = cual === 'operaciones';
+    $('tab-negocio').hidden = ops; $('tab-operaciones').hidden = !ops;
+    $('p-negocio').classList.toggle('activa', !ops); $('p-operaciones').classList.toggle('activa', ops);
+    history.replaceState(null, '', ops ? '#operaciones' : location.pathname);
+    clearInterval(relojOps);
+    if (ops) { cargarOps(); relojOps = setInterval(function () { if (!document.hidden) cargarOps(); }, 30000); }
+    else pintar();
+  }
+  $('p-negocio').onclick = function () { pestana('negocio'); };
+  $('p-operaciones').onclick = function () { pestana('operaciones'); };
+
   var sesion = null;
   async function arrancar() {
     var s = await sb.auth.getSession(); sesion = s.data.session;
@@ -361,6 +475,7 @@ details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:60
     try {
       $('login').hidden = true; $('app').hidden = false;
       await cargar();
+      if (location.hash === '#operaciones') pestana('operaciones');
     } catch (e) {
       $('app').hidden = true; $('login').hidden = false;
       aviso('msgLogin', e.message === 'sin permiso' ? 'Esta cuenta no tiene acceso al cuadro de mando.' : 'No se pudieron leer los datos: ' + e.message, true);
