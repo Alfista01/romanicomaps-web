@@ -148,6 +148,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
   var tt; function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(function () { $('toast').hidden = true; }, 3200); }
   var fecha = function (s) { return s ? new Date(s).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''; };
   var norma = function (s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  var autor = function (q) { return q === 'Airtable' ? 'anterior a Supabase' : q || ''; };
   var txt = function (v) { return v == null ? '' : Array.isArray(v) ? v.join(', ') : String(v); };
 
   async function pide(op, params, form) {
@@ -203,7 +204,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
   function sinValor(f) { return f.o === 'vacio' || f.o === 'lleno'; }
   function completa(f) { return sinValor(f) || (Array.isArray(f.x) ? f.x.length > 0 : tipo(f.c) === 'num' ? f.x !== '' && f.x != null && isFinite(numero(f.x)) : !!String(f.x == null ? '' : f.x).trim()); }
   function numero(x) { return Number(String(x).trim().replace(',', '.')); }
-  function dato(g, c) { return c === '#id' ? g.id_code : c === '#fotos' ? g.fotos : c === '#mod' ? g.mod : c === '#por' ? g.por : g.v[c]; }
+  function dato(g, c) { return c === '#id' ? g.id_code : c === '#fotos' ? g.fotos : c === '#mod' ? g.mod : c === '#por' ? autor(g.por) : g.v[c]; }
   function compara(a, o, b) { return o === '=' ? a === b : o === '!=' ? a !== b : o === '<' ? a < b : o === '>' ? a > b : o === '<=' ? a <= b : a >= b; }
   function cumple(g, f) {
     var d = dato(g, f.c), v = norma(txt(d)).trim(), o = f.o;
@@ -273,7 +274,7 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
     $('bfiltro').textContent = L.length ? 'Filtrado por ' + L.slice(0, 2).join(', ') + (L.length > 2 ? ' y ' + (L.length - 2) + ' más' : '') : 'Filtro'; $('bfiltro').classList.toggle('puesto', !!L.length);
   }
   var ALTO = 34;
-  function plantilla() { return '74px ' + cols.map(function (c) { return c === 'Nombre' ? '300px' : c === 'Activa' || c === 'Ruina' || c === 'Siglo' ? '110px' : BASE.indexOf(c) >= 0 ? '190px' : '240px'; }).join(' ') + ' 70px 130px 110px'; }
+  function plantilla() { return '74px ' + cols.map(function (c) { return c === 'Nombre' ? '300px' : c === 'Activa' || c === 'Ruina' || c === 'Siglo' ? '110px' : BASE.indexOf(c) >= 0 ? '190px' : '240px'; }).join(' ') + ' 70px 130px 160px'; }
   function pintaCab() {
     var t = [['id_code', 'ID Code']].concat(cols.map(function (c) { return [c, c]; }), [['fotos', 'Fotos'], ['mod', 'Modificada'], [null, 'Por']]);
     $('cab').style.gridTemplateColumns = plantilla();
@@ -286,7 +287,7 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
       var f = el('div', { class: 'fila' + (g.v.Activa !== 'Sí' ? ' no' : '') + (g.id === SEL ? ' sel' : ''), tabindex: 0, onclick: function () { abrir(g.id); }, onkeydown: function (e) { if (e.key === 'Enter') abrir(g.id); } });
       f.style.top = i * ALTO + 'px'; f.style.gridTemplateColumns = plantilla();
       f.append(el('div', {}, String(g.id_code))); cols.forEach(function (c) { var v = txt(g.v[c]); f.append(el('div', { title: v.slice(0, 600) }, v)); });
-      f.append(el('div', {}, String(g.fotos)), el('div', {}, fecha(g.mod)), el('div', {}, g.por || '')); fr.append(f);
+      f.append(el('div', {}, String(g.fotos)), el('div', {}, fecha(g.mod)), el('div', { title: autor(g.por) }, autor(g.por))); fr.append(f);
     })(vista[i], i);
     F.replaceChildren(fr);
   }
@@ -335,7 +336,7 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
     return caja;
   }
   function alto(w) { w.style.height = 'auto'; w.style.height = Math.min(w.scrollHeight + 2, 900) + 'px'; }
-  function estado() { var n = nCambios(); $('festado').textContent = n ? n + (n === 1 ? ' campo cambiado sin guardar' : ' campos cambiados sin guardar') : 'Modificada ' + fecha(F.modificado_en) + (F.modificado_por ? ' · ' + F.modificado_por : ''); $('fguardar').disabled = $('fdescartar').disabled = !n; }
+  function estado() { var n = nCambios(); $('festado').textContent = n ? n + (n === 1 ? ' campo cambiado sin guardar' : ' campos cambiados sin guardar') : 'Modificada ' + fecha(F.modificado_en) + (F.modificado_por ? ' · ' + autor(F.modificado_por) : ''); $('fguardar').disabled = $('fdescartar').disabled = !n; }
   function pintaFicha() {
     var c = F.campos, B = $('fcuerpo'), y = B.scrollTop;
     $('ftit').replaceChildren(c.Nombre || '', el('small', {}, [c.Ciudad, c.Provincia, 'ID Code ' + c['ID Code'], c.Activa === 'Sí' ? 'Activa' : 'No activa'].filter(Boolean).join(' · ')));
