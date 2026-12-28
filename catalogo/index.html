@@ -131,7 +131,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
   <div class="fcuerpo" id="fcuerpo"></div>
   <div class="pie"><span id="festado" style="flex:1"></span><button class="btn" id="fdescartar">Descartar</button><button class="btn ok" id="fguardar">Guardar (⌘S)</button></div>
 </div>
-<div id="visorfoto" hidden><div class="cont"><img id="vimg" alt=""></div><div class="abajo"><button class="btn" id="vant">Anterior</button><span id="vpie"></span><button class="btn" id="vorig">Abrir original</button><button class="btn" id="vsig">Siguiente</button><button class="btn" id="vcerrar">Cerrar</button></div></div>
+<div id="visorfoto" hidden><div class="cont"><img id="vimg" alt=""></div><div class="abajo"><button class="btn" id="vant">Anterior</button><span id="vpie"></span><button class="btn" id="vorig">Abrir original</button><button class="btn" id="vbajar">Descargar</button><button class="btn" id="vsig">Siguiente</button><button class="btn" id="vcerrar">Cerrar</button></div></div>
 <dialog id="dlg"></dialog>
 <div id="toast" hidden role="status"></div>
 
@@ -420,6 +420,12 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
     D.replaceChildren(el('h3', {}, 'Fotos retiradas'), r.length ? el('div', { class: 'galeria' }, r.map(function (f) { return el('div', { class: 'foto' }, [el('div', { class: 'img' }, el('img', { src: f.grande, alt: f.nombre })), el('div', { class: 'acc' }, [el('button', { class: 'btn mini', onclick: function () { D.close(); F.fotos.push({ id: f.id, nombre: f.nombre, grande: f.grande, url: f.grande }); guardaFotos('Foto recuperada'); } }, 'Recuperar'), el('button', { class: 'btn mini rojo', onclick: async function (e) { if (!confirm('¿Borrar esta foto definitivamente? No se podrá recuperar.')) return; var b = e.target; b.disabled = true; try { await pide('foto_borrar', { id: F.id, foto: f.id }); D.close(); await retiradas(); toast('Foto borrada definitivamente'); } catch (x) { b.disabled = false; alert('No se ha borrado: ' + x.message); } } }, 'Borrar definitivamente')])]); })) : el('p', {}, 'No hay ninguna.'), el('div', { class: 'acc' }, el('button', { class: 'btn', onclick: function () { D.close(); } }, 'Cerrar'))); D.showModal();
   }
   var vi = 0; function verFoto(i) { vi = (i + F.fotos.length) % F.fotos.length; var f = F.fotos[vi]; $('vimg').src = f.url; $('vimg').alt = f.nombre; $('vpie').textContent = (vi + 1) + '/' + F.fotos.length + ' · ' + f.nombre + (f.ancho ? ' · ' + f.ancho + '×' + f.alto : ''); $('vorig').onclick = function () { window.open(f.url, '_blank', 'noopener'); }; $('visorfoto').hidden = false; }
+
+  $('vbajar').onclick = async function () {
+    var f = F.fotos[vi], b = $('vbajar'); b.disabled = true;
+    try { var r = await pide('foto_descarga', { id: F.id, foto: f.id }), m = el('iframe', { hidden: true, src: r.url }); document.body.append(m); setTimeout(function () { m.remove(); }, 60000); toast('Descargando la foto…'); }
+    catch (e) { toast('No se ha descargado: ' + e.message); } b.disabled = false;
+  };
 
   // ── Historial ──
   async function historial(donde, p, mas) {
