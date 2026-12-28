@@ -1,10 +1,10 @@
 #!/bin/bash
-# Genera y publica las fichas de romanicomaps.com/i/ desde Airtable.
+# Genera y publica las fichas de romanicomaps.com/i/ desde el catálogo de Supabase (O-8).
 #
 # Todo lo de las fichas vive en este repo (romanicomaps-web): generadores,
 # estado (_fichas/estado/) y el árbol publicado (i/). Fichas y estado salen
 # SIEMPRE en el mismo commit de main. El repo de la app solo se lee, para usar
-# su exportador de Airtable (scripts/export_airtable_to_json.dart).
+# su exportador del catálogo (scripts/exportar_catalogo.py).
 #
 # No se ejecuta a mano sobre las copias de trabajo: lo lanza
 # _fichas/tarea_nocturna.sh en copias limpias (worktrees) de los dos repos.
@@ -23,12 +23,9 @@ HOY="$(date +%Y-%m-%d)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-# 1. Export de Airtable con el exportador de la app (solo lectura de ese repo).
+# 1. Export del catálogo con el exportador de la app (solo lectura de ese repo).
 cd "$APP"
-if [ ! -f .dart_tool/package_config.json ] || [ pubspec.lock -nt .dart_tool/package_config.json ]; then
-  flutter pub get >/dev/null
-fi
-dart run scripts/export_airtable_to_json.dart --output "$TMP/export.json"
+python3 scripts/exportar_catalogo.py --output "$TMP/export.json"
 
 # 2. Portadas: solo altas y fotos cambiadas (huella del adjunto de Airtable).
 cd "$WEB"
