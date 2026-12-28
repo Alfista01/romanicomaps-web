@@ -15,7 +15,7 @@ header{background:var(--tinta);color:#F4EBDA;padding:8px 14px;display:flex;gap:1
 header h1{font:400 19px "Marcellus SC",Georgia,serif;margin:0}
 header .yo{margin-left:auto;font-size:13px;opacity:.85}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn{border:1px solid var(--borde);background:#fff;border-radius:6px;padding:6px 11px;cursor:pointer}
+.btn{border:1px solid var(--borde);background:#fff;color:var(--tinta);text-decoration:none;border-radius:6px;padding:6px 11px;cursor:pointer}
 .btn:hover{border-color:var(--tinta)}.btn:disabled{opacity:.45;cursor:default}
 .btn.ok{background:var(--verde);border-color:var(--verde);color:#fff}
 .btn.claro{background:transparent;color:#F4EBDA;border-color:rgba(244,235,218,.5)}.btn.claro.activa{background:#F4EBDA;color:var(--tinta)}
@@ -25,10 +25,14 @@ input,select,textarea{border:1px solid var(--borde);border-radius:6px;padding:6p
 #login{max-width:400px;margin:60px auto;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:20px}
 #login h2{font:400 22px "Marcellus SC",Georgia,serif;margin:0 0 10px}#login input{width:100%;margin:4px 0 8px}#login .btn{width:100%;margin-top:6px;padding:10px}
 #app{flex:1;min-height:0;display:flex;flex-direction:column}
-.barra{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;align-items:center;border-bottom:1px solid var(--borde);flex:none}
+.barra{position:relative;display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;align-items:center;border-bottom:1px solid var(--borde);flex:none}
 #buscar{flex:1 1 240px;max-width:420px}
-.chip{display:inline-flex;gap:6px;align-items:center;background:#efe3c9;border-radius:14px;padding:3px 6px 3px 11px}
-.chip button{border:0;background:none;cursor:pointer;padding:0 5px}
+.btn.puesto{background:#efe3c9;border-color:var(--oro)}
+#pfiltro{position:absolute;z-index:6;top:calc(100% + 4px);left:14px;background:#fff;border:1px solid var(--borde);border-radius:10px;box-shadow:0 10px 30px rgba(35,29,21,.25);padding:14px;width:max-content;max-width:min(860px,calc(100vw - 28px));max-height:65vh;overflow:auto}
+.cond{display:grid;grid-template-columns:74px 210px 170px minmax(150px,230px) auto;gap:6px;align-items:start;margin-bottom:6px}
+.cond>.y{padding:7px 4px;color:var(--gris)}.cond>button{justify-self:start}
+.grupo{border:1px solid var(--borde);border-radius:8px;background:#fdfaf4;padding:10px;grid-column:2/-1}
+.varios{border:1px solid var(--borde);border-radius:6px;background:#fff}.varios summary{padding:6px 8px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.varios div{max-height:190px;overflow:auto;padding:4px 8px 8px}.varios label{display:block}
 #n{color:var(--gris);margin-left:auto}
 #tabla{flex:1;min-height:0;overflow:auto;background:#fff;position:relative}
 .fila,.cab{display:grid;height:34px;align-items:center;width:max-content;min-width:100%}
@@ -46,11 +50,13 @@ h3{font:400 18px "Marcellus SC",Georgia,serif;margin:0 0 8px}
 .indice{display:flex;gap:6px;flex-wrap:wrap;max-width:1180px;margin:0 auto 14px}
 .campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
 .campo{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:8px 10px}
+.campos.tres{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px}
 .campo.ancho{grid-column:1/-1}.campo.cambiado{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro)}
 .campo.conflicto{border-color:var(--rojo);box-shadow:0 0 0 1px var(--rojo)}
 .campo label{display:block;font-weight:600;font-size:13px;color:var(--gris);margin-bottom:4px}
 .campo textarea,.campo input,.campo select{width:100%;border-color:transparent;background:#fdfaf4;padding:5px 7px}
 .campo textarea{resize:vertical;overflow:hidden;line-height:1.5}.campo textarea:focus,.campo input:focus,.campo select:focus{border-color:var(--oro);background:#fff}
+.enlace{display:flex;gap:10px;align-items:flex-start;padding:5px 7px}.enlace a{flex:1;color:#1a56a0;overflow-wrap:anywhere}
 .campo .aviso{margin:6px 0 0;font-size:13px}
 .multi{display:flex;flex-wrap:wrap;gap:4px 12px}.multi label{display:flex;gap:5px;font-weight:400;color:var(--tinta);margin:0}.multi input{width:auto}
 .solo{color:var(--gris);display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-bottom:10px}
@@ -76,7 +82,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
 .hist del{color:var(--rojo);text-decoration:none}.hist ins{color:var(--verde);text-decoration:none}.hist .t{max-height:120px;overflow:auto;white-space:pre-wrap}
 #cambios{flex:1;overflow:auto;padding:14px}
 #toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:9px 18px;border-radius:20px;z-index:50}
-@media(max-width:700px){.campos{grid-template-columns:1fr}.galeria{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}header .yo{display:none}}
+@media(max-width:700px){.cond{grid-template-columns:64px 1fr auto}.cond>.op,.cond>.val{grid-column:2/-1}.grupo{grid-column:1/-1}.campos{grid-template-columns:1fr}.galeria{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}header .yo{display:none}}
 </style>
 </head>
 <body>
@@ -103,12 +109,14 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
       <input id="buscar" type="search" placeholder="Buscar por nombre, ciudad, provincia, ID Code…" aria-label="Buscar">
       <select id="prov" aria-label="Provincia"></select>
       <select id="activa" aria-label="Activa"><option value="">Activas y no activas</option><option value="Sí">Solo activas</option><option value="No">Solo no activas</option></select>
-      <button class="btn" id="bfiltro">＋ Filtro</button><span id="chips" style="display:contents"></span>
+      <button class="btn" id="bfiltro" aria-expanded="false" aria-controls="pfiltro">Filtro</button>
       <button class="btn" id="bcols">Columnas</button>
       <button class="btn" id="bcsv">Exportar CSV</button>
       <button class="btn" id="bnueva">Nueva iglesia</button>
+      <button class="btn" id="bdup" disabled>Duplicar iglesia</button>
       <button class="btn" id="brec" title="Volver a leer los datos">Recargar</button>
       <span id="n"></span>
+      <div id="pfiltro" hidden role="group" aria-label="Filtros"></div>
     </div>
     <div id="tabla"><div class="cab" id="cab"></div><div id="filas" style="position:relative"></div></div>
   </div>
@@ -118,11 +126,12 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
 <div id="ficha" hidden role="dialog" aria-modal="true" aria-label="Ficha de la iglesia">
   <div class="fcab"><button class="btn" id="fcerrar">← Volver</button><h2 id="ftit"></h2>
     <a class="btn" id="fmapa" target="_blank" rel="noopener">Google Maps</a><a class="btn" id="fpdf" target="_blank" rel="noopener">PDF</a>
+    <button class="btn" id="fdup">Duplicar iglesia</button>
     <button class="btn" id="fant">Anterior</button><button class="btn" id="fsig">Siguiente</button></div>
   <div class="fcuerpo" id="fcuerpo"></div>
   <div class="pie"><span id="festado" style="flex:1"></span><button class="btn" id="fdescartar">Descartar</button><button class="btn ok" id="fguardar">Guardar (⌘S)</button></div>
 </div>
-<div id="visorfoto" hidden><div class="cont"><img id="vimg" alt=""></div><div class="abajo"><button class="btn" id="vant">Anterior</button><span id="vpie"></span><a class="btn" id="vorig" target="_blank" rel="noopener">Abrir original</a><button class="btn" id="vsig">Siguiente</button><button class="btn" id="vcerrar">Cerrar</button></div></div>
+<div id="visorfoto" hidden><div class="cont"><img id="vimg" alt=""></div><div class="abajo"><button class="btn" id="vant">Anterior</button><span id="vpie"></span><button class="btn" id="vorig">Abrir original</button><button class="btn" id="vsig">Siguiente</button><button class="btn" id="vcerrar">Cerrar</button></div></div>
 <dialog id="dlg"></dialog>
 <div id="toast" hidden role="status"></div>
 
@@ -152,12 +161,12 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
 
   // ── Datos de la tabla ──
   var BASE = ['Nombre', 'Ciudad', 'Provincia', 'Siglo', 'Activa', 'ID_UNICO'];
-  var YO, IG = [], POR = {}, COL = {}, vista = [], orden = { c: 'id_code', s: 1 }, filtros = [], cargadas = {};
+  var YO, IG = [], POR = {}, COL = {}, vista = [], orden = { c: 'id_code', s: 1 }, cargadas = {}, SEL = null;
   var cols = leeLocal('cols', ['Nombre', 'Ciudad', 'Provincia', 'Siglo', 'Activa', 'Tipo de iglesia', 'Ruina']);
   function leeLocal(k, d) { try { return JSON.parse(localStorage.getItem('catalogo.' + k)) || d; } catch (e) { return d; } }
   function ponLocal(k, v) { try { localStorage.setItem('catalogo.' + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
   async function cargaCols(lista) {
-    var faltan = lista.filter(function (c) { return !cargadas[c]; });
+    var faltan = lista.filter(function (c, i) { return c.charAt(0) !== '#' && !cargadas[c] && lista.indexOf(c) === i; });
     for (var i = 0; i < faltan.length; i += 12) {
       var lote = faltan.slice(i, i + 12), d = await pide('tabla', { campos: lote });
       d.filas.forEach(function (f) {
@@ -168,21 +177,100 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
       d.campos.forEach(function (c) { cargadas[c] = true; });
     }
   }
-  async function recargar() { $('n').textContent = 'Cargando…'; IG = []; POR = {}; cargadas = {}; await cargaCols(BASE.concat(cols, filtros.map(function (f) { return f.c; })).filter(function (x, i, a) { return a.indexOf(x) === i; })); provincias(); filtrar(); }
+  async function recargar() { $('n').textContent = 'Cargando…'; IG = []; POR = {}; cargadas = {}; await cargaCols(BASE.concat(cols, camposFiltro())); provincias(); filtrar(); }
   function provincias() {
     var c = {}; IG.forEach(function (g) { c[g.v.Provincia || '(sin provincia)'] = (c[g.v.Provincia || '(sin provincia)'] || 0) + 1; });
     var v = $('prov').value; $('prov').replaceChildren(el('option', { value: '' }, 'Todas las provincias'));
     Object.keys(c).sort(function (a, b) { return a.localeCompare(b, 'es'); }).forEach(function (p) { $('prov').append(el('option', { value: p }, p + ' (' + c[p] + ')')); }); $('prov').value = v;
   }
-  var OPS = { contiene: 'contiene', no_contiene: 'no contiene', es: 'es exactamente', vacio: 'está vacío', lleno: 'no está vacío' };
-  function cumple(g, f) { var v = norma(txt(g.v[f.c])), x = norma(f.x); return f.o === 'contiene' ? v.indexOf(x) >= 0 : f.o === 'no_contiene' ? v.indexOf(x) < 0 : f.o === 'es' ? v === x : f.o === 'vacio' ? !v : !!v; }
+  // Filtro: { y: 'y'|'o', k: [condición | grupo] }; condición: { c: campo, o: operador, x: valor }; grupo: otro filtro (un nivel).
+  // Las condiciones a medias no cuentan, como en Airtable.
+  var EXTRA = { '#id': 'ID Code', '#fotos': 'Número de fotos', '#mod': 'Modificada', '#por': 'Modificada por' }, NUM = ['#id', '#fotos', 'Latitud', 'Longitud'];
+  var VL = [['vacio', 'está vacío'], ['lleno', 'no está vacío']];
+  var OPS = {
+    texto: [['contiene', 'contiene'], ['no_contiene', 'no contiene'], ['es', 'es'], ['no_es', 'no es']].concat(VL),
+    lista: [['es', 'es'], ['no_es', 'no es'], ['alguno', 'es cualquiera de'], ['ninguno', 'no es ninguna de'], ['contiene', 'contiene'], ['no_contiene', 'no contiene']].concat(VL),
+    multi: [['alguno', 'tiene alguna de'], ['todos', 'tiene todas'], ['exacto', 'es exactamente'], ['ninguno', 'no tiene ninguna de']].concat(VL),
+    num: [['=', '='], ['!=', '≠'], ['<', '<'], ['>', '>'], ['<=', '≤'], ['>=', '≥']].concat(VL),
+    fecha: [['=', 'es el'], ['<', 'es antes del'], ['>', 'es después del'], ['<=', 'es el día o antes'], ['>=', 'es el día o después']]
+  };
+  var filtro = leeLocal('filtro', { y: 'y', k: [] }); if (!filtro || !Array.isArray(filtro.k)) filtro = { y: 'y', k: [] };
+  function opciones(c) { return (YO.opciones['NOMBRES-vFinal'] || {})[c]; }
+  function tipo(c) { return c === '#mod' ? 'fecha' : NUM.indexOf(c) >= 0 ? 'num' : c === 'Tipo de iglesia' ? 'multi' : opciones(c) ? 'lista' : 'texto'; }
+  function nombreCampo(c) { return EXTRA[c] || c; }
+  function conds(f) { return [].concat.apply([], f.k.map(function (x) { return x.k ? conds(x) : [x]; })); }
+  function camposFiltro() { return conds(filtro).map(function (x) { return x.c; }); }
+  function sinValor(f) { return f.o === 'vacio' || f.o === 'lleno'; }
+  function completa(f) { return sinValor(f) || (Array.isArray(f.x) ? f.x.length > 0 : tipo(f.c) === 'num' ? f.x !== '' && f.x != null && isFinite(numero(f.x)) : !!String(f.x == null ? '' : f.x).trim()); }
+  function numero(x) { return Number(String(x).trim().replace(',', '.')); }
+  function dato(g, c) { return c === '#id' ? g.id_code : c === '#fotos' ? g.fotos : c === '#mod' ? g.mod : c === '#por' ? g.por : g.v[c]; }
+  function compara(a, o, b) { return o === '=' ? a === b : o === '!=' ? a !== b : o === '<' ? a < b : o === '>' ? a > b : o === '<=' ? a <= b : a >= b; }
+  function cumple(g, f) {
+    var d = dato(g, f.c), v = norma(txt(d)).trim(), o = f.o;
+    if (o === 'vacio') return !v; if (o === 'lleno') return !!v;
+    if (tipo(f.c) === 'num') return v ? compara(numero(d), o, numero(f.x)) : o === '!=';
+    if (tipo(f.c) === 'fecha') return !!d && compara(new Date(d).toLocaleDateString('sv-SE'), o, f.x);
+    if (Array.isArray(f.x)) {
+      var L = (Array.isArray(d) ? d : v ? [d] : []).map(norma), X = f.x.map(norma), en = function (x) { return L.indexOf(x) >= 0; };
+      return o === 'alguno' ? X.some(en) : o === 'todos' ? X.every(en) : o === 'exacto' ? X.length === L.length && X.every(en) : !X.some(en);
+    }
+    var x = norma(f.x).trim();
+    return o === 'contiene' ? v.indexOf(x) >= 0 : o === 'no_contiene' ? v.indexOf(x) < 0 : o === 'es' ? v === x : v !== x;
+  }
+  function pasa(g, f) {
+    var k = f.k.filter(function (x) { return x.k ? conds(x).some(completa) : completa(x); }), p = function (x) { return x.k ? pasa(g, x) : cumple(g, x); };
+    return !k.length || (f.y === 'o' ? k.some(p) : k.every(p));
+  }
+  var tf; async function aplicaFiltro(ya) {
+    ponLocal('filtro', filtro); clearTimeout(tf);
+    tf = setTimeout(async function () { try { var c = camposFiltro(); if (c.some(function (x) { return x.charAt(0) !== '#' && !cargadas[x]; })) $('n').textContent = 'Cargando…'; await cargaCols(c); } catch (e) { toast(e.message); return; } $('tabla').scrollTop = 0; filtrar(); }, ya ? 0 : 200);
+  }
+  function nuevaCond() { return { c: 'Nombre', o: 'contiene', x: '' }; }
+  function pintaPanel() {
+    var P = $('pfiltro');
+    function repinta() { pintaPanel(); aplicaFiltro(true); }
+    function valor(f) {
+      if (sinValor(f)) return el('span', { class: 'val' });
+      if (['alguno', 'todos', 'exacto', 'ninguno'].indexOf(f.o) >= 0) {
+        var s = el('summary', {}), tit = function () { s.textContent = f.x.length ? f.x.join(', ') : 'Elige…'; }; tit();
+        return el('details', { class: 'varios val', open: f.abierto }, [s, el('div', {}, opciones(f.c).map(function (o) { return el('label', {}, [el('input', { type: 'checkbox', checked: f.x.indexOf(o) >= 0, onchange: function (e) { f.x = e.target.checked ? f.x.concat(o) : f.x.filter(function (z) { return z !== o; }); tit(); aplicaFiltro(); } }), ' ' + o]); }))]);
+      }
+      if (tipo(f.c) === 'lista' && (f.o === 'es' || f.o === 'no_es')) return el('select', { class: 'val', 'aria-label': 'Valor', onchange: function (e) { f.x = e.target.value; aplicaFiltro(true); } }, [el('option', { value: '' }, 'Elige…')].concat(opciones(f.c).map(function (o) { return el('option', { value: o, selected: o === f.x }, o); })));
+      var w = el('input', { class: 'val', type: tipo(f.c) === 'fecha' ? 'date' : 'text', inputmode: tipo(f.c) === 'num' ? 'decimal' : null, placeholder: 'Valor', 'aria-label': 'Valor', oninput: function () { f.x = w.value; aplicaFiltro(); } }); w.value = f.x || ''; return w;
+    }
+    function ajusta(f) { // operador y valor válidos para el campo elegido
+      var ops = OPS[tipo(f.c)].map(function (o) { return o[0]; }); if (ops.indexOf(f.o) < 0) f.o = ops[0];
+      var varios = ['alguno', 'todos', 'exacto', 'ninguno'].indexOf(f.o) >= 0; if (varios !== Array.isArray(f.x)) f.x = varios ? (f.x && opciones(f.c).indexOf(f.x) >= 0 ? [f.x] : []) : Array.isArray(f.x) ? f.x[0] || '' : f.x;
+    }
+    function campos(f) {
+      var usados = [], G = SECC.map(function (s) { var L = (s[1] || descripcion()).filter(function (x) { return YO.campos.iglesias.indexOf(x) >= 0; }); usados = usados.concat(L); return [s[0], L]; });
+      G.push(['Otros', Object.keys(EXTRA).concat(YO.campos.iglesias.filter(function (x) { return usados.indexOf(x) < 0; }))]);
+      return el('select', { 'aria-label': 'Campo', onchange: function (e) { f.c = e.target.value; f.x = Array.isArray(f.x) ? [] : ''; ajusta(f); repinta(); } }, G.map(function (g) { return el('optgroup', { label: g[0] }, g[1].map(function (c) { return el('option', { value: c, selected: c === f.c }, nombreCampo(c)); })); }));
+    }
+    function lista(g, dentro) {
+      var filas = g.k.map(function (f, i) {
+        var y = i === 0 ? el('span', { class: 'y' }, 'Donde') : i === 1 ? el('select', { 'aria-label': 'Unión', onchange: function (e) { g.y = e.target.value; repinta(); } }, [el('option', { value: 'y', selected: g.y === 'y' }, 'y'), el('option', { value: 'o', selected: g.y === 'o' }, 'o')]) : el('span', { class: 'y' }, g.y);
+        var quita = el('button', { class: 'btn', 'aria-label': f.k ? 'Quitar grupo' : 'Quitar condición', title: f.k ? 'Quitar grupo' : 'Quitar condición', onclick: function () { g.k.splice(i, 1); repinta(); } }, f.k ? 'Quitar grupo' : '✕');
+        if (f.k) return el('div', { class: 'cond' }, [y, el('div', { class: 'grupo' }, [lista(f, true), el('div', { style: 'text-align:right' }, quita)])]);
+        ajusta(f);
+        return el('div', { class: 'cond' }, [y, campos(f), el('select', { class: 'op', 'aria-label': 'Operador', onchange: function (e) { f.o = e.target.value; ajusta(f); repinta(); } }, OPS[tipo(f.c)].map(function (o) { return el('option', { value: o[0], selected: o[0] === f.o }, o[1]); })), valor(f), quita]);
+      });
+      return el('div', {}, filas.concat(el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px' }, [
+        el('button', { class: 'btn mini', onclick: function () { g.k.push(nuevaCond()); repinta(); } }, '＋ Añadir condición'),
+        dentro ? null : el('button', { class: 'btn mini', onclick: function () { g.k.push({ y: g.y === 'y' ? 'o' : 'y', k: [nuevaCond()] }); repinta(); } }, '＋ Añadir grupo'),
+        dentro || !g.k.length ? null : el('button', { class: 'btn mini rojo', onclick: function () { filtro = { y: 'y', k: [] }; repinta(); } }, 'Quitar todos')])));
+    }
+    P.replaceChildren(el('p', { style: 'margin:0 0 10px;color:var(--gris)' }, filtro.k.length ? 'Se muestran las iglesias:' : 'Sin filtros. Añade una condición.'), lista(filtro));
+  }
+  function abrePanel(si) { $('pfiltro').hidden = !si; $('bfiltro').setAttribute('aria-expanded', String(si)); if (si) { if (!filtro.k.length) filtro.k.push(nuevaCond()); pintaPanel(); } }
   function filtrar() {
     var ps = norma($('buscar').value).split(/\s+/).filter(Boolean), pr = $('prov').value, ac = $('activa').value;
-    vista = IG.filter(function (g) { return ps.every(function (p) { return g.b.indexOf(p) >= 0; }) && (!pr || (g.v.Provincia || '(sin provincia)') === pr) && (!ac || (g.v.Activa || 'No') === ac) && filtros.every(function (f) { return cumple(g, f); }); });
+    vista = IG.filter(function (g) { return ps.every(function (p) { return g.b.indexOf(p) >= 0; }) && (!pr || (g.v.Provincia || '(sin provincia)') === pr) && (!ac || (g.v.Activa || 'No') === ac) && pasa(g, filtro); });
     var c = orden.c, val = function (g) { return c === 'id_code' ? g.id_code : c === 'fotos' ? g.fotos : c === 'mod' ? g.mod : txt(g.v[c]); };
     vista.sort(function (a, b) { var x = val(a), y = val(b); return orden.s * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'es', { numeric: true })); });
     $('n').textContent = vista.length.toLocaleString('es-ES') + ' de ' + IG.length.toLocaleString('es-ES'); pintaCab(); pintaFilas();
-    $('chips').replaceChildren.apply($('chips'), filtros.map(function (f, i) { return el('span', { class: 'chip' }, [f.c + ' ' + OPS[f.o] + (f.x ? ' «' + f.x + '»' : ''), el('button', { 'aria-label': 'Quitar filtro', onclick: function () { filtros.splice(i, 1); filtrar(); } }, '✕')]); }));
+var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    $('bfiltro').textContent = L.length ? 'Filtrado por ' + L.slice(0, 2).join(', ') + (L.length > 2 ? ' y ' + (L.length - 2) + ' más' : '') : 'Filtro'; $('bfiltro').classList.toggle('puesto', !!L.length);
   }
   var ALTO = 34;
   function plantilla() { return '74px ' + cols.map(function (c) { return c === 'Nombre' ? '300px' : c === 'Activa' || c === 'Ruina' || c === 'Siglo' ? '110px' : BASE.indexOf(c) >= 0 ? '190px' : '240px'; }).join(' ') + ' 70px 130px 110px'; }
@@ -195,7 +283,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
     var T = $('tabla'), a = Math.max(0, Math.floor(T.scrollTop / ALTO) - 8), z = Math.min(vista.length, a + Math.ceil(T.clientHeight / ALTO) + 18), F = $('filas'), fr = document.createDocumentFragment();
     F.style.height = vista.length * ALTO + 'px'; F.style.width = $('cab').offsetWidth + 'px';
     for (var i = a; i < z; i++) (function (g, i) {
-      var f = el('div', { class: 'fila' + (g.v.Activa !== 'Sí' ? ' no' : ''), tabindex: 0, onclick: function () { abrir(g.id); }, onkeydown: function (e) { if (e.key === 'Enter') abrir(g.id); } });
+      var f = el('div', { class: 'fila' + (g.v.Activa !== 'Sí' ? ' no' : '') + (g.id === SEL ? ' sel' : ''), tabindex: 0, onclick: function () { abrir(g.id); }, onkeydown: function (e) { if (e.key === 'Enter') abrir(g.id); } });
       f.style.top = i * ALTO + 'px'; f.style.gridTemplateColumns = plantilla();
       f.append(el('div', {}, String(g.id_code))); cols.forEach(function (c) { var v = txt(g.v[c]); f.append(el('div', { title: v.slice(0, 600) }, v)); });
       f.append(el('div', {}, String(g.fotos)), el('div', {}, fecha(g.mod)), el('div', {}, g.por || '')); fr.append(f);
@@ -205,9 +293,14 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
 
   // ── Ficha ──
   var LARGOS = ['Datación', 'Resumen elementos románicos', 'Vínculos', 'Otra información relevante', 'Notas de visita', 'Nota histórica', 'Estado conservación', 'Notas_TXT', 'Ficha descriptiva', 'Portada románica', 'Pinturas murales', 'ID_UNICO', 'url google maps'];
-  var SECC = [['Identificación', ['Nombre', 'Ciudad', 'Provincia', 'Activa', 'Tipo de iglesia', 'Ruina', 'Siglo', 'ID_UNICO']],
-    ['Lugar y visita', ['Latitud', 'Longitud', 'dirección', 'url google maps', 'NOMBRE google maps', 'coordenadas', 'Web oficial', 'Notas de visita']],
-    ['Descripción', null], ['Gestión interna', ['PDF', 'status', 'level', 'Carga romanicodigital', 'Check url google', 'img google maps', 'ID', 'Modelo OpenAI', 'Notas_TXT', 'Ficha descriptiva']]];
+  var SECC = [['Identificación', ['Nombre', 'Ciudad', 'Provincia', 'Activa', 'Tipo de iglesia', 'Ruina', 'PDF', 'status', 'ID', 'ID_UNICO']],
+    ['Geolocalización y Notas de visita', ['coordenadas', 'Latitud', 'Longitud', 'dirección', 'NOMBRE google maps', 'url google maps', 'Check url google', 'Web oficial', 'Notas de visita']],
+    ['Descripción', null], ['Gestión interna', ['level', 'Carga romanicodigital', 'img google maps', 'Modelo OpenAI', 'Notas_TXT', 'Ficha descriptiva']]];
+  var EN_LINEA = ['coordenadas', 'Latitud', 'Longitud'];
+  function descripcion() { // los campos que no están en otra sección, con Siglo detrás de Datación
+    var otros = [].concat.apply([], SECC.map(function (s) { return s[1] || []; })).concat('Siglo'), L = YO.campos.iglesias.filter(function (x) { return otros.indexOf(x) < 0; });
+    L.splice(L.indexOf('Datación') + 1, 0, 'Siglo'); return L;
+  }
   var F = null, cambios = {}, conflictos = {};
   var clave = function (t, id, c) { return t + '|' + id + '|' + c; };
   function nCambios() { return Object.keys(cambios).length; }
@@ -217,11 +310,12 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
     cambios = {}; conflictos = {};
     try { F = await pide('ficha', { id: id }); } catch (e) { toast(e.message); return; }
     if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    SEL = id; $('bdup').disabled = false; $('bdup').title = 'Duplicar «' + (F.campos.Nombre || '') + '»';
     $('ficha').hidden = false; pintaFicha(); $('fcuerpo').scrollTop = 0;
   }
   function cerrar() { if (!puedeSalir()) return; cambios = {}; F = null; $('ficha').hidden = true; history.replaceState(null, '', location.pathname); pintaFilas(); }
   function control(t, id, campos, c) {
-    var k = clave(t, id, c), op = (YO.opciones[t === 'iglesias' ? 'NOMBRES-vFinal' : 'NOMBRES-vExterior'] || {})[c], viejo = campos[c], v = k in cambios ? cambios[k].v : viejo, caja, w;
+    var k = clave(t, id, c), op = (YO.opciones[t === 'iglesias' ? 'NOMBRES-vFinal' : 'NOMBRES-vExterior'] || {})[c], viejo = campos[c], v = k in cambios ? cambios[k].v : viejo, caja, w, enlace;
     function pon(n) { if (txt(n) === txt(viejo)) delete cambios[k]; else cambios[k] = { t: t, id: id, c: c, v: n, antes: viejo === undefined ? null : viejo }; caja.classList.toggle('cambiado', k in cambios); estado(); }
     var fid = 'c' + Math.random().toString(36).slice(2);
     if (c === 'Tipo de iglesia' && t === 'iglesias') {
@@ -231,24 +325,30 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
       if (v && op.indexOf(v) < 0) w.append(el('option', { value: v, selected: true }, v));
     } else {
       w = el('textarea', { id: fid, rows: 1, spellcheck: 'true', lang: t === 'iglesias' ? 'es' : 'pt', oninput: function () { alto(w); pon(w.value); } }); w.value = txt(v);
+      if (/^\s*https?:\/\/\S+\s*$/i.test(w.value) && !(k in cambios)) {
+        var u = w.value.trim(); w.hidden = true;
+        enlace = el('div', { class: 'enlace' }, [el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, u), el('button', { class: 'btn mini', 'aria-label': 'Editar ' + c, onclick: function () { enlace.remove(); w.hidden = false; alto(w); w.focus(); } }, 'Editar')]);
+      }
     }
-    caja = el('div', { class: 'campo' + (LARGOS.indexOf(c) >= 0 || txt(v).length > 260 ? ' ancho' : '') + (k in cambios ? ' cambiado' : '') + (k in conflictos ? ' conflicto' : '') }, [el('label', { for: fid }, c), w]);
+    caja = el('div', { class: 'campo' + (LARGOS.indexOf(c) >= 0 || txt(v).length > 260 ? ' ancho' : '') + (k in cambios ? ' cambiado' : '') + (k in conflictos ? ' conflicto' : '') }, [el('label', { for: fid }, c), enlace, w]);
     if (k in conflictos) caja.append(el('div', { class: 'aviso error' }, ['Otra persona o programa lo ha cambiado. Valor actual: «' + txt(conflictos[k]) + '». ', el('button', { class: 'btn mini', onclick: function () { campos[c] = conflictos[k]; delete conflictos[k]; delete cambios[k]; pintaFicha(); } }, 'Usar el actual'), ' ', el('button', { class: 'btn mini', onclick: function () { campos[c] = conflictos[k]; cambios[k].antes = conflictos[k]; delete conflictos[k]; pintaFicha(); } }, 'Mantener el mío')]));
     return caja;
   }
   function alto(w) { w.style.height = 'auto'; w.style.height = Math.min(w.scrollHeight + 2, 900) + 'px'; }
   function estado() { var n = nCambios(); $('festado').textContent = n ? n + (n === 1 ? ' campo cambiado sin guardar' : ' campos cambiados sin guardar') : 'Modificada ' + fecha(F.modificado_en) + (F.modificado_por ? ' · ' + F.modificado_por : ''); $('fguardar').disabled = $('fdescartar').disabled = !n; }
   function pintaFicha() {
-    var c = F.campos, B = $('fcuerpo'), y = B.scrollTop, otros = [].concat.apply([], SECC.map(function (s) { return s[1] || []; }));
+    var c = F.campos, B = $('fcuerpo'), y = B.scrollTop;
     $('ftit').replaceChildren(c.Nombre || '', el('small', {}, [c.Ciudad, c.Provincia, 'ID Code ' + c['ID Code'], c.Activa === 'Sí' ? 'Activa' : 'No activa'].filter(Boolean).join(' · ')));
     var pon = function (id, u) { $(id).hidden = !/^https?:\/\//.test(u || ''); if (u) $(id).href = u; };
     pon('fmapa', c['url google maps'] || (c.Latitud ? 'https://www.google.com/maps?q=' + c.Latitud + ',' + c.Longitud : '')); pon('fpdf', c.PDF);
     var secs = [el('section', { id: 's-fotos' }, [el('h3', {}, 'Fotos'), galeria()])];
     SECC.forEach(function (s) {
-      var lista = s[1] || YO.campos.iglesias.filter(function (x) { return otros.indexOf(x) < 0; });
+      var lista = s[1] || descripcion(), pinta = function (x) { return control('iglesias', F.id, c, x); };
       var kids = [el('h3', {}, s[0])];
       if (s[0] === 'Identificación') kids.push(el('div', { class: 'solo' }, [['Comentarios', c['Total Comentarios']], ['Valoraciones', c['Valoraciones recibidas'] + (c['Calificación Media'] ? ' (media ' + String(c['Calificación Media']).replace('.', ',') + ')' : '')], ['Favoritos', c['Total Favoritos']]].map(function (x) { return el('span', {}, x[0] + ': ' + x[1]); })));
-      kids.push(el('div', { class: 'campos' }, lista.filter(function (x) { return YO.campos.iglesias.indexOf(x) >= 0; }).map(function (x) { return control('iglesias', F.id, c, x); })));
+      lista = lista.filter(function (x) { return YO.campos.iglesias.indexOf(x) >= 0; });
+      if (lista.indexOf('coordenadas') >= 0) { kids.push(el('div', { class: 'campos tres' }, EN_LINEA.map(pinta))); lista = lista.filter(function (x) { return EN_LINEA.indexOf(x) < 0; }); }
+      kids.push(el('div', { class: 'campos' }, lista.map(pinta)));
       secs.push(el('section', { id: 's-' + norma(s[0]).replace(/\W+/g, '-') }, kids));
     });
     F.traducciones.forEach(function (t) {
@@ -283,7 +383,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
       var mover = function (d) { var L = F.fotos, x = L.splice(i, 1)[0]; L.splice(i + d, 0, x); guardaFotos('Orden guardado'); };
       var C = el('div', { class: 'foto', draggable: true }, [el('div', { class: 'img', onclick: function () { verFoto(i); } }, [el('img', { src: f.grande, loading: 'lazy', alt: f.nombre }), el('span', { class: 'pos' }, i ? String(i + 1) : 'Portada')]), pie,
         el('div', { class: 'acc' }, [el('button', { class: 'btn mini', disabled: !i, 'aria-label': 'Mover antes', onclick: function () { mover(-1); } }, '←'), el('button', { class: 'btn mini', disabled: i === F.fotos.length - 1, 'aria-label': 'Mover después', onclick: function () { mover(1); } }, '→'),
-          i ? el('button', { class: 'btn mini', onclick: function () { mover(-i); } }, 'Portada') : null, el('button', { class: 'btn mini rojo', onclick: function () { if (confirm('¿Retirar esta foto de la ficha? Se puede recuperar.')) { F.fotos.splice(i, 1); guardaFotos('Foto retirada'); } } }, 'Retirar')])]);
+          i ? el('button', { class: 'btn mini', onclick: function () { mover(-i); } }, 'Portada') : null, el('button', { class: 'btn mini rojo', onclick: function () { if (confirm('¿Retirar esta foto de la ficha? Podrás recuperarla o borrarla del todo en «Fotos retiradas».')) { F.fotos.splice(i, 1); guardaFotos('Foto retirada'); } } }, 'Retirar')])]);
       C.ondragstart = function (e) { if (e.target.tagName === 'TEXTAREA') { e.preventDefault(); return; } arrastrada = i; e.dataTransfer.effectAllowed = 'move'; };
       C.ondragover = function (e) { if (arrastrada != null) { e.preventDefault(); C.classList.add('encima'); } }; C.ondragleave = function () { C.classList.remove('encima'); };
       C.ondrop = function (e) { if (arrastrada == null) return; e.preventDefault(); var L = F.fotos, x = L.splice(arrastrada, 1)[0]; L.splice(i, 0, x); arrastrada = null; guardaFotos('Orden guardado'); }; C.ondragend = function () { arrastrada = null; };
@@ -294,7 +394,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
     S.ondragover = function (e) { if (arrastrada == null) { e.preventDefault(); S.classList.add('encima'); } }; S.ondragleave = function () { S.classList.remove('encima'); };
     S.ondrop = function (e) { if (arrastrada == null) { e.preventDefault(); subir(e.dataTransfer.files); } };
     G.append(S);
-    return el('div', {}, [G, el('button', { class: 'btn mini', style: 'margin-top:8px', onclick: retiradas }, 'Fotos retiradas')]);
+    return el('div', {}, [G, el('button', { class: 'btn mini', style: 'margin-top:8px', onclick: retiradas }, 'Fotos retiradas (recuperar o borrar)')]);
   }
   function refrescaGaleria() { var s = $('s-fotos'); s.replaceChildren(s.firstChild, galeria()); s.querySelectorAll('textarea').forEach(alto); }
   async function guardaFotos(msg) {
@@ -317,34 +417,48 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
   }
   async function retiradas() {
     var r = (await pide('fotos_retiradas', { id: F.id })).fotos, D = $('dlg');
-    D.replaceChildren(el('h3', {}, 'Fotos retiradas'), r.length ? el('div', { class: 'galeria' }, r.map(function (f) { return el('div', { class: 'foto' }, [el('div', { class: 'img' }, el('img', { src: f.grande, alt: f.nombre })), el('div', { class: 'acc' }, el('button', { class: 'btn mini', onclick: function () { D.close(); F.fotos.push({ id: f.id, nombre: f.nombre, grande: f.grande, url: f.grande }); guardaFotos('Foto recuperada'); } }, 'Recuperar'))]); })) : el('p', {}, 'No hay ninguna.'), el('div', { class: 'acc' }, el('button', { class: 'btn', onclick: function () { D.close(); } }, 'Cerrar'))); D.showModal();
+    D.replaceChildren(el('h3', {}, 'Fotos retiradas'), r.length ? el('div', { class: 'galeria' }, r.map(function (f) { return el('div', { class: 'foto' }, [el('div', { class: 'img' }, el('img', { src: f.grande, alt: f.nombre })), el('div', { class: 'acc' }, [el('button', { class: 'btn mini', onclick: function () { D.close(); F.fotos.push({ id: f.id, nombre: f.nombre, grande: f.grande, url: f.grande }); guardaFotos('Foto recuperada'); } }, 'Recuperar'), el('button', { class: 'btn mini rojo', onclick: async function (e) { if (!confirm('¿Borrar esta foto definitivamente? No se podrá recuperar.')) return; var b = e.target; b.disabled = true; try { await pide('foto_borrar', { id: F.id, foto: f.id }); D.close(); await retiradas(); toast('Foto borrada definitivamente'); } catch (x) { b.disabled = false; alert('No se ha borrado: ' + x.message); } } }, 'Borrar definitivamente')])]); })) : el('p', {}, 'No hay ninguna.'), el('div', { class: 'acc' }, el('button', { class: 'btn', onclick: function () { D.close(); } }, 'Cerrar'))); D.showModal();
   }
-  var vi = 0; function verFoto(i) { vi = (i + F.fotos.length) % F.fotos.length; var f = F.fotos[vi]; $('vimg').src = f.url; $('vimg').alt = f.nombre; $('vpie').textContent = (vi + 1) + '/' + F.fotos.length + ' · ' + f.nombre + (f.ancho ? ' · ' + f.ancho + '×' + f.alto : ''); $('vorig').href = f.url; $('visorfoto').hidden = false; }
+  var vi = 0; function verFoto(i) { vi = (i + F.fotos.length) % F.fotos.length; var f = F.fotos[vi]; $('vimg').src = f.url; $('vimg').alt = f.nombre; $('vpie').textContent = (vi + 1) + '/' + F.fotos.length + ' · ' + f.nombre + (f.ancho ? ' · ' + f.ancho + '×' + f.alto : ''); $('vorig').onclick = function () { window.open(f.url, '_blank', 'noopener'); }; $('visorfoto').hidden = false; }
 
   // ── Historial ──
   async function historial(donde, p, mas) {
     var d = await pide('historial', p), t = mas || el('tbody');
     if (!mas) donde.append(d.cambios.length ? el('table', { class: 'hist' }, [el('thead', {}, el('tr', {}, ['Cuándo', 'Quién', p.id ? null : 'Iglesia', 'Campo', 'Antes', 'Después', ''].filter(function (x) { return x != null; }).map(function (x) { return el('th', {}, x); }))), t]) : el('p', {}, 'Sin cambios desde el paso a Supabase.'));
-    var v = function (h, x) { return h.tabla === 'fotos' ? (x || []).length + ' fotos: ' + (x || []).map(function (f) { return f.nombre_fichero; }).join(' | ') : h.campo === '(alta)' ? (x ? 'Alta' : '') : txt(x); };
+    var v = function (h, x) { return h.tabla === 'fotos' ? (x || []).length + ' fotos: ' + (x || []).map(function (f) { return f.nombre_fichero; }).join(' | ') : h.campo === '(alta)' ? (x && x.copia_de ? 'Copia de la ' + x.copia_de : x ? 'Alta' : '') : txt(x); };
     d.cambios.forEach(function (h) {
       t.append(el('tr', {}, [el('td', {}, fecha(h.cuando)), el('td', {}, h.quien), p.id ? null : el('td', {}, d.nombres[h.fila_id] ? el('a', { href: '#' + h.fila_id, onclick: function (e) { e.preventDefault(); abrir(h.fila_id); } }, d.nombres[h.fila_id]) : h.fila_id), el('td', {}, h.campo + (h.tabla === 'traducciones' ? ' (pt)' : '')), el('td', {}, el('div', { class: 't' }, el('del', {}, v(h, h.antes)))), el('td', {}, el('div', { class: 't' }, el('ins', {}, v(h, h.despues)))),
-        el('td', {}, h.campo === '(alta)' ? '' : el('button', { class: 'btn mini', onclick: async function (e) { if (F && !puedeSalir()) return; if (!confirm('¿Volver al valor anterior de «' + h.campo + '»?')) return; e.target.disabled = true; try { var r = await pide('deshacer', { cambio: h.id }); if (!r.ok) throw new Error('el campo ha cambiado después; deshaz primero el cambio más reciente'); toast('Deshecho'); if (F) abrir(F.id, true); else verCambios(); } catch (x) { toast('No se ha deshecho: ' + x.message); e.target.disabled = false; } } }, 'Deshacer'))]));
+        el('td', {}, h.campo.charAt(0) === '(' ? '' : el('button', { class: 'btn mini', onclick: async function (e) { if (F && !puedeSalir()) return; if (!confirm('¿Volver al valor anterior de «' + h.campo + '»?')) return; e.target.disabled = true; try { var r = await pide('deshacer', { cambio: h.id }); if (!r.ok) throw new Error('el campo ha cambiado después; deshaz primero el cambio más reciente'); toast('Deshecho'); if (F) abrir(F.id, true); else verCambios(); } catch (x) { toast('No se ha deshecho: ' + x.message); e.target.disabled = false; } } }, 'Deshacer'))]));
     });
     if (d.cambios.length >= (p.limite || 100)) { var b = el('button', { class: 'btn', style: 'margin-top:10px', onclick: function () { b.remove(); historial(donde, Object.assign({}, p, { antes_de: d.cambios[d.cambios.length - 1].id }), t); } }, 'Ver más'); donde.append(b); }
   }
   async function verCambios() { var C = $('cambios'); C.replaceChildren(el('h3', {}, 'Últimos cambios en todo el catálogo')); await historial(C, { limite: 100 }); }
 
   // ── Diálogos ──
-  function dialogo(tit, cuerpo, boton, hacer) { var D = $('dlg'); D.replaceChildren(el('h3', {}, tit), cuerpo, el('div', { class: 'acc' }, [el('button', { class: 'btn', onclick: function () { D.close(); } }, 'Cancelar'), el('button', { class: 'btn ok', onclick: async function () { if (await hacer() !== false) D.close(); } }, boton)])); D.showModal(); }
-  $('bfiltro').onclick = function () {
-    var c = el('select', {}, YO.campos.iglesias.map(function (x) { return el('option', {}, x); })), o = el('select', {}, Object.keys(OPS).map(function (k) { return el('option', { value: k }, OPS[k]); })), x = el('input', { placeholder: 'Texto' });
-    dialogo('Filtrar por un campo', el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, [c, o, x]), 'Aplicar', async function () { $('n').textContent = 'Cargando…'; await cargaCols([c.value]); filtros.push({ c: c.value, o: o.value, x: /cio$|lleno/.test(o.value) ? '' : x.value }); $('tabla').scrollTop = 0; filtrar(); });
-  };
+  function dialogo(tit, cuerpo, boton, hacer) { var D = $('dlg'); D.replaceChildren(el('h3', {}, tit), cuerpo, el('div', { class: 'acc' }, [el('button', { class: 'btn', onclick: function () { D.close(); } }, 'Cancelar'), el('button', { class: 'btn ok', onclick: async function (e) { var b = e.target; b.disabled = true; try { if (await hacer() !== false) D.close(); } finally { b.disabled = false; } } }, boton)])); D.showModal(); }
+  $('bfiltro').onclick = function () { abrePanel($('pfiltro').hidden); };
+  document.addEventListener('mousedown', function (e) { if (!$('pfiltro').hidden && !$('pfiltro').contains(e.target) && e.target !== $('bfiltro')) abrePanel(false); });
   $('bcols').onclick = function () { var g = el('div', { class: 'colgrid' }, YO.campos.iglesias.map(function (c) { return el('label', {}, [el('input', { type: 'checkbox', value: c, checked: cols.indexOf(c) >= 0 }), ' ' + c]); })); dialogo('Columnas de la tabla', g, 'Aplicar', async function () { cols = [].map.call(g.querySelectorAll('input:checked'), function (i) { return i.value; }); if (!cols.length) cols = ['Nombre']; ponLocal('cols', cols); await cargaCols(cols); filtrar(); }); };
   $('bnueva').onclick = function () {
     var p = el('select', {}, YO.opciones['NOMBRES-vFinal'].Provincia.map(function (x) { return el('option', {}, x); })), c = el('input', { placeholder: 'Ciudad' }), n = el('input', { placeholder: 'Nombre' });
     dialogo('Nueva iglesia', el('div', { style: 'display:grid;gap:8px' }, [p, c, n, el('small', {}, 'Se crea como no activa: no sale en la app hasta que pongas Activa = Sí.')]), 'Crear', async function () { try { var r = await pide('crear', { campos: { Provincia: p.value, Ciudad: c.value.trim(), Nombre: n.value.trim() } }); if (!r.ok) throw new Error(r.error); await recargar(); abrir(r.id); } catch (e) { toast(e.message); return false; } });
   };
+  async function duplicar(id) {
+    if (F && nCambios()) { toast('Guarda o descarta los cambios antes de duplicar'); return; }
+    var f; try { f = F && F.id === id ? F : await pide('ficha', { id: id }); } catch (e) { toast(e.message); return; }
+    var c = f.campos, existe = {}; IG.forEach(function (g) { existe[g.v.ID_UNICO] = 1; });
+    var libre = function (b) { if (!existe[b]) return b; for (var i = 1; ; i++) { var x = b + (i > 1 ? ' (copia ' + i + ')' : ' (copia)'); if (!existe[x]) return x; } };
+    var p = el('select', {}, YO.opciones['NOMBRES-vFinal'].Provincia.map(function (x) { return el('option', { selected: x === c.Provincia }, x); })), ci = el('input', {}), n = el('input', {}), u = el('input', {}), ft = el('input', { type: 'checkbox', checked: true }), tocado = false;
+    ci.value = c.Ciudad || ''; n.value = c.Nombre || '';
+    var pref = [c.Provincia, c.Ciudad, c.Nombre].join('|'), auto = function () { if (!tocado) u.value = libre([p.value, ci.value.trim(), n.value.trim()].join('|') === pref ? c.ID_UNICO : [p.value, ci.value.trim(), n.value.trim()].join('-')); };
+    p.onchange = ci.oninput = n.oninput = auto; u.oninput = function () { tocado = true; }; auto();
+    var fila = function (t, w) { return el('label', { style: 'display:grid;gap:3px' }, [t, w]); };
+    dialogo('Duplicar «' + (c.Nombre || '') + '» (ID Code ' + c['ID Code'] + ')', el('div', { style: 'display:grid;gap:10px;width:min(560px,84vw)' }, [fila('Provincia', p), fila('Ciudad', ci), fila('Nombre', n), fila('ID_UNICO (no puede repetirse)', u),
+      el('label', {}, [ft, ' Copiar también las ' + f.fotos.length + ' fotos']), el('small', {}, 'Se copian todos los campos' + (f.traducciones.length ? ' y la ficha en portugués' : '') + ' con un ID Code nuevo. La copia nace como no activa: no sale en la app hasta que pongas Activa = Sí. Una iglesia creada no se puede borrar, solo desactivar.')]), 'Duplicar', async function () {
+      try { var r = await pide('duplicar', { id: id, fotos: ft.checked, campos: { Provincia: p.value, Ciudad: ci.value.trim(), Nombre: n.value.trim(), ID_UNICO: u.value.trim() } }); if (!r.ok) throw new Error(r.error); await recargar(); await abrir(r.id, true); toast('Copia creada con el ID Code ' + r.id_code); } catch (e) { alert('No se ha duplicado: ' + e.message); return false; }
+    });
+  }
+  $('bdup').onclick = function () { if (SEL) duplicar(SEL); }; $('fdup').onclick = function () { duplicar(F.id); };
   $('bcsv').onclick = function () { var q = function (v) { return '"' + txt(v).replace(/"/g, '""') + '"'; }, L = [['ID Code', 'id'].concat(cols, ['Fotos', 'Modificada']).map(q).join(';')].concat(vista.map(function (g) { return [g.id_code, g.id].concat(cols.map(function (c) { return g.v[c]; }), [g.fotos, g.mod]).map(q).join(';'); })); var a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv' })), download: 'catalogo.csv' }); a.click(); };
 
   // ── Eventos ──
@@ -356,7 +470,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
   $('vcerrar').onclick = function () { $('visorfoto').hidden = true; }; $('vant').onclick = function () { verFoto(vi - 1); }; $('vsig').onclick = function () { verFoto(vi + 1); };
   addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (F) guardar(); return; }
-    if (!$('visorfoto').hidden) { if (e.key === 'Escape') $('vcerrar').click(); if (e.key === 'ArrowLeft') verFoto(vi - 1); if (e.key === 'ArrowRight') verFoto(vi + 1); } else if (e.key === 'Escape' && F && !$('dlg').open) cerrar();
+    if (!$('visorfoto').hidden) { if (e.key === 'Escape') $('vcerrar').click(); if (e.key === 'ArrowLeft') verFoto(vi - 1); if (e.key === 'ArrowRight') verFoto(vi + 1); } else if (e.key === 'Escape' && !$('pfiltro').hidden) { abrePanel(false); $('bfiltro').focus(); } else if (e.key === 'Escape' && F && !$('dlg').open) cerrar();
   });
   addEventListener('beforeunload', function (e) { if (nCambios()) e.preventDefault(); });
   function pestana(t) { $('vista-tabla').style.display = t ? 'contents' : 'none'; $('cambios').hidden = t; $('p-tabla').classList.toggle('activa', t); $('p-cambios').classList.toggle('activa', !t); if (t) pintaFilas(); else verCambios().catch(function (e) { toast(e.message); }); }
