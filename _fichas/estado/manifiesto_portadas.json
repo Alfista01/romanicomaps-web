@@ -23309,17 +23309,17 @@
   "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/2629-bcf4e725c805e777.jpg"
  },
  "263": {
-  "bytes": 80992,
-  "final": "383x850",
-  "hash": "ea76314832ba0c01",
-  "objectPath": "portadas/263-743e271199a01dd1.jpg",
-  "origen": "408x906",
-  "sourceAttachmentId": "attxgJHAI5K7xZrlc",
+  "bytes": 113514,
+  "final": "850x643",
+  "hash": "73aeed4b6950b8c9",
+  "objectPath": "portadas/263-3acb47f70df3c997.jpg",
+  "origen": "850x643",
+  "sourceAttachmentId": "att2eeb584695b34e11803f",
   "sourceFilename": "Álava-ESTÍBALIZ-Iglesia de Santa María-Icon_Map.jpg",
-  "sourceFingerprint": "743e271199a01dd1",
-  "sourceSize": 119051,
+  "sourceFingerprint": "3acb47f70df3c997",
+  "sourceSize": 240638,
   "upscaled": false,
-  "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/263-743e271199a01dd1.jpg"
+  "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/263-3acb47f70df3c997.jpg"
  },
  "2630": {
   "bytes": 72314,
@@ -74789,17 +74789,17 @@
   "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/6237-be66ac54a7edc01d.jpg"
  },
  "6239": {
-  "bytes": 100501,
-  "final": "850x607",
-  "hash": "612d2880628fda0a",
-  "objectPath": "portadas/6239-1557130bd9216c39.jpg",
-  "origen": "790x564",
-  "sourceAttachmentId": "attOmF7rE6pnralkF",
-  "sourceFilename": "Soria-VALDEGEÑA-Iglesia de San Lorenzo-Icon_Map.jpg",
-  "sourceFingerprint": "1557130bd9216c39",
-  "sourceSize": 534697,
-  "upscaled": true,
-  "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/6239-1557130bd9216c39.jpg"
+  "bytes": 138069,
+  "final": "850x605",
+  "hash": "ef591c866ec74725",
+  "objectPath": "portadas/6239-6daee4b2811dee91.jpg",
+  "origen": "850x605",
+  "sourceAttachmentId": "att8a64cf74e9a24b8a8eb4",
+  "sourceFilename": "Soria-VALDEGEÑA-Iglesia de San Lorenzo-Soria-VALDEGEÑA-Iglesia de San Lorenzo-Icon_Map.jpg",
+  "sourceFingerprint": "6daee4b2811dee91",
+  "sourceSize": 278541,
+  "upscaled": false,
+  "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/6239-6daee4b2811dee91.jpg"
  },
  "624": {
   "bytes": 114665,

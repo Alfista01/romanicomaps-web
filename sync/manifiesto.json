@@ -266,7 +266,14 @@
    "hasta": "2026-12-27T22:40:06Z",
    "cambiados": 0,
    "bajas": 0
+  },
+  {
+   "fichero": "cambios-20261228T224007Z.json",
+   "desde": "2026-12-27T22:40:06Z",
+   "hasta": "2026-12-28T22:40:07Z",
+   "cambiados": 29,
+   "bajas": 0
   }
  ],
- "generado": "2026-12-27T22:40:06Z"
+ "generado": "2026-12-28T22:40:07Z"
 }
