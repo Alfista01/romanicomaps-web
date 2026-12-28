@@ -110,11 +110,11 @@ details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:60
       <div class="tarjeta tile" id="t-cob"><h3>Cobertura de costes</h3><div class="big" id="cob">—</div>
         <p>Ingresos netos de <span id="ing3">—</span> al mes frente a <span id="gas3">—</span> de gasto.</p><span class="estado" id="e-cob">—</span></div>
       <div class="tarjeta tile" id="t-apo"><h3>Lo que pone GATE2K</h3><div class="big" id="apo">—</div>
-        <p>Al mes (gasto menos ingresos). El plan del CFO lo deja entre 271 € y 407 € al mes en 2027.</p><span class="estado" id="e-apo">—</span></div>
+        <p>Al mes (gasto menos ingresos). El escenario 1 del plan del CFO, referencia provisional, lo deja en <span id="planApo">—</span> al mes en 2027.</p><span class="estado" id="e-apo">—</span></div>
       <div class="tarjeta tile" id="t-subs"><h3>Suscripciones de pago</h3><div class="big"><span id="subs">—</span> <small>de <span id="subsn">—</span></small></div>
         <p>Activas hoy frente a las necesarias para cubrir el gasto recurrente a 4,99 €/año (<span id="subsp">—</span> del camino).</p><span class="estado" id="e-subs">—</span></div>
       <div class="tarjeta tile" id="t-conv"><h3>Conversión a pago</h3><div class="big" id="conv">—</div>
-        <p>Usuarios nuevos que pagan en sus primeros 7 días, en <span id="convm">—</span>. El plan supone 3 %.</p><span class="estado" id="e-conv">—</span></div>
+        <p>Usuarios nuevos que pagan en sus primeros 7 días, en <span id="convm">—</span>. Umbral propuesto: 3 %.</p><span class="estado" id="e-conv">—</span></div>
       <div class="tarjeta tile" id="t-uni"><h3>Ingreso y coste por usuario</h3><div class="big"><span id="ingu">—</span> <small>frente a <span id="cosu">—</span></small></div>
         <p>Lo que deja en suscripciones cada usuario nuevo, frente a lo que cuesta en publicidad (<span id="usu3">—</span> usuarios nuevos en tres meses).</p><span class="estado" id="e-uni">—</span></div>
     </div>
@@ -135,9 +135,9 @@ details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:60
     <div class="tarjeta tabla"><table><thead><tr><th>Proveedor</th><th>Categoría</th><th>Tipo</th><th class="n">Total 2026</th><th class="n">Media/mes, últimos 3 meses</th></tr></thead><tbody id="provs"></tbody></table></div>
 
     <h2>Plan 2027–2030 del CFO</h2>
-    <p class="sub">Cobros y pagos previstos al año en los dos escenarios de gasto fijo.</p>
+    <p class="sub">Cobros y pagos previstos al año en los tres escenarios. El 1 es la referencia operativa provisional hasta que Antonio decida; el 2 y el 3 son comparativos.</p>
     <div class="tarjeta tabla"><table><thead><tr><th>Escenario</th><th>Año</th><th class="n">Cobros</th><th class="n">Pagos</th><th class="n">Resultado</th><th class="n">GATE2K pone al mes</th><th class="n">Cobertura</th></tr></thead><tbody id="plan"></tbody></table>
-      <p class="aviso">El plan supone 1,99 € el primer año. La oferta que entra el 31-dic es 1,99 € los seis primeros meses y 4,99 €/año después: el CFO aún no lo ha recalculado.</p></div>
+      <p class="aviso">Cifras leídas de la hoja «Anual» del Excel del CFO, sin ingresos B2B. Son previsiones, no gasto ni precios aprobados.</p></div>
 
     <h2>Criterios para decidir</h2>
     <p class="sub">Propuesta del CIO para la revisión del <b>31 de julio de 2027</b>, cuando se conozcan las primeras renovaciones a 4,99 €. Si no se cumplen al menos tres, toca replantear o cerrar. Hoy:</p>
@@ -370,6 +370,8 @@ details{font-size:15px;color:var(--gris);margin:28px 0}details dt{font-weight:60
     barras('g-nuevos', DATOS.actividad, 'usuarios_nuevos_app', 'Usuarios nuevos', '#4A5D7A');
     barras('g-subs', DATOS.actividad, 'suscripciones_pago_activas', 'Suscripciones de pago', '#2F6B3A');
     filas('provs', c.proveedores, [['proveedor'], ['categoria'], ['tipo'], ['total', F.eur, 1], ['media', F.eur, 1]]);
+    var ref = DATOS.plan.find(function (r) { return +r.ano === 2027 && /^Escenario 1\b/.test(r.escenario); });
+    if (ref) $('planApo').textContent = F.eur0(ref.aportacion_mensual_eur);
     filas('plan', DATOS.plan, [['escenario'], ['ano'], ['cobros_eur', F.eur0, 1], ['pagos_eur', F.eur0, 1], ['resultado_eur', F.eur0, 1], ['aportacion_mensual_eur', F.eur0, 1], ['cobertura_pct', F.pct, 1]]);
   }
   var lg = $('leyenda');
