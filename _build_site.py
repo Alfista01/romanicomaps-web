@@ -57,8 +57,8 @@ LOGO = marca.LOGO
 CIFRA = marca.CIFRA_IGLESIAS
 
 # Precio de Premium (lo que cobran las tiendas). Se usa en la portada y en la FAQ.
-PRECIO_PRIMER_ANIO = "0,99 €"
-PRECIO_RENOVACION = "2,99 €"
+PRECIO_ENTRADA = "1,99 €"   # los 6 primeros meses (R29, 29-dic-2026)
+PRECIO_RENOVACION = "4,99 €"
 
 # Newsletter (formulario de Brevo, lista #4 "RM · Newsletter", doble confirmacion).
 # STAND-BY (decision de Antonio, 2026-10-08): no se publica en la web hasta ~500 descargas.
@@ -81,8 +81,8 @@ FAQ = [
     ("¿Qué incluye la suscripción Premium y cuánto cuesta?",
      f"Premium retira los anuncios y te da un mapa más amplio, filtrado avanzado, fichas académicas y la "
      f"galería fotográfica completa, incluidas tus propias fotos en los comentarios. Además, ayuda a "
-     f"expandir la comunidad. Cuesta {PRECIO_PRIMER_ANIO} el primer año y, después, "
-     f"{PRECIO_RENOVACION} al año. Se gestiona desde la tienda de tu dispositivo."),
+     f"expandir la comunidad. Cuesta {PRECIO_ENTRADA} los primeros 6 meses y después "
+     f"{PRECIO_RENOVACION} al año, o el plan mensual con 7 días gratis para probar. Si ya eres Premium, mantienes tu precio. La suscripción se gestiona desde la tienda de tu móvil."),
     ("¿Puedo usar Románico Maps para preparar rutas románicas?",
      "Sí. Puedes marcar como favoritas las iglesias que quieres ver y filtrar el mapa solo con ellas, y activar "
      "el Camino de Santiago con el botón de la vieira para ver sus etapas y las iglesias románicas que quedan "
@@ -111,7 +111,7 @@ IDIOMAS = ("es", "pt-PT", "en")
 PREFIJO = {"es": "", "pt-PT": "pt/", "en": "en/"}
 CORTO = {"es": "ES", "pt-PT": "PT", "en": "EN"}
 CIFRAS = {"es": CIFRA, "pt-PT": "quase 7.000", "en": "almost 7,000"}
-PRECIOS = {"es": (PRECIO_PRIMER_ANIO, PRECIO_RENOVACION), "pt-PT": ("0,99 €", "2,99 €"), "en": ("€0.99", "€2.99")}
+PRECIOS = {"es": (PRECIO_ENTRADA, PRECIO_RENOVACION), "pt-PT": ("1,99 €", "4,99 €"), "en": ("€1.99", "€4.99")}
 UI = {
     "es": dict(inicio="./", descargar="Descargar", ancla="descargar", idioma="Idioma", tem="El románico",
                portada="Portada", legal="Información legal", qr="Código QR de descarga",
@@ -141,8 +141,8 @@ FAQ_PT = [
     ("O que inclui a subscrição Premium e quanto custa?",
      "O Premium retira os anúncios e dá-lhe um mapa mais amplo, filtragem avançada, fichas académicas e a "
      "galeria fotográfica completa, incluindo as suas próprias fotografias nos comentários. Além disso, ajuda a "
-     f"expandir a comunidade. Custa {PRECIOS['pt-PT'][0]} no primeiro ano e, depois, "
-     f"{PRECIOS['pt-PT'][1]} por ano. Gere-se a partir da loja do seu dispositivo."),
+     f"expandir a comunidade. Custa {PRECIOS['pt-PT'][0]} nos primeiros 6 meses e depois "
+     f"{PRECIOS['pt-PT'][1]} por ano, ou o plano mensal com 7 dias grátis para experimentar. Se já é Premium, mantém o seu preço. A subscrição é gerida na loja do seu telemóvel."),
     ("Posso usar o Románico Maps para preparar rotas românicas?",
      "Sim. Pode marcar como favoritas as igrejas que quer ver e filtrar o mapa só com elas, e ativar "
      "o Caminho de Santiago com o botão da vieira para ver as suas etapas e as igrejas românicas que ficam "
@@ -175,8 +175,8 @@ FAQ_EN = [
     ("What does the Premium subscription include and how much does it cost?",
      "Premium removes the ads and gives you a wider map, advanced filtering, academic church pages and the "
      "full photo gallery, including your own photos in comments. It also helps the community grow. "
-     f"It costs {PRECIOS['en'][0]} for the first year and then {PRECIOS['en'][1]} a year. "
-     "It is managed from your device's store."),
+     f"It costs {PRECIOS['en'][0]} for the first 6 months, then {PRECIOS['en'][1]} a year, or the monthly plan with a 7-day free trial. If you’re already Premium, your price stays the same. "
+     "Your subscription is managed from your phone’s app store."),
     ("Can I use Románico Maps to plan Romanesque routes?",
      "Yes. You can mark the churches you want to see as favourites and filter the map to show only those, and "
      "turn on the Camino de Santiago with the scallop-shell button to see its stages and the Romanesque churches "
@@ -662,7 +662,7 @@ def portada(idioma="es"):
     cuerpo = sin_comentario_inicial((SRC / plantilla).read_text(encoding="utf-8"))
     primer, renovacion = PRECIOS[idioma]
     valores = {"EMAIL": EMAIL, "FAQ": faq_html(FAQS[idioma]), "ANIO": str(HOY.year),
-               "PRECIO_PRIMER_ANIO": primer, "PRECIO_RENOVACION": renovacion}
+               "PRECIO_ENTRADA": primer, "PRECIO_RENOVACION": renovacion}
     if idioma == "es":
         valores.update({
             "TIENDAS": marca.insignias(),

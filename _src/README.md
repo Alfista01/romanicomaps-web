@@ -37,7 +37,7 @@ nocturna (o lanzándola a mano). No copies esos valores en otro fichero.
    regenerar, que es lo que pasó el 2026-07-06.
 3. Las **preguntas frecuentes** están en la lista `FAQ` de `_build_site.py`:
    de ahí salen a la vez el texto visible y el esquema `FAQPage`.
-4. El **precio de Premium** está en `PRECIO_PRIMER_ANIO` y `PRECIO_RENOVACION`.
+4. El **precio de Premium** está en `PRECIO_ENTRADA` y `PRECIO_RENOVACION`.
    Cámbialo solo ahí y solo cuando cambie en las tiendas.
 5. El **dominio canónico** es `https://romanicomaps.com` (sin `www`; `www`
    redirige). El generador rechaza cualquier `www.romanicomaps.com`.
