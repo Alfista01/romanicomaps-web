@@ -46201,6 +46201,19 @@
   "upscaled": true,
   "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/4229-50970126f1573911.jpg"
  },
+ "423": {
+  "bytes": 100504,
+  "final": "850x605",
+  "hash": "b0c00c5af811677b",
+  "objectPath": "portadas/423-373dff8842c93156.jpg",
+  "origen": "792x564",
+  "sourceAttachmentId": "attMmqyhqKH3vgsQh",
+  "sourceFilename": "Asturias-AVILÉS-Antigua Iglesia de San Nicolás de Bari-Icon_Map.png",
+  "sourceFingerprint": "373dff8842c93156",
+  "sourceSize": 876389,
+  "upscaled": true,
+  "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/423-373dff8842c93156.jpg"
+ },
  "4230": {
   "bytes": 122282,
   "final": "850x602",
@@ -46473,6 +46486,19 @@
   "sourceSize": 202216,
   "upscaled": true,
   "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/4249-e52b31a40d8d3e07.jpg"
+ },
+ "425": {
+  "bytes": 96196,
+  "final": "850x794",
+  "hash": "a44650e3a144297a",
+  "objectPath": "portadas/425-477fcc67b2ef5757.jpg",
+  "origen": "792x740",
+  "sourceAttachmentId": "attdxzi8cwNYcbXtu",
+  "sourceFilename": "Asturias-AVILÉS-Convento de San Francisco del Monte-Icon_Map.png",
+  "sourceFingerprint": "477fcc67b2ef5757",
+  "sourceSize": 894003,
+  "upscaled": true,
+  "url": "https://pghrrhyoohmjivulbtbw.supabase.co/storage/v1/object/public/fichas-web/portadas/425-477fcc67b2ef5757.jpg"
  },
  "4250": {
   "bytes": 148304,
