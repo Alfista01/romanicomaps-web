@@ -163,22 +163,44 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
   // ── Datos de la tabla ──
   var BASE = ['Nombre', 'Ciudad', 'Provincia', 'Siglo', 'Activa', 'ID_UNICO'];
   var YO, IG = [], POR = {}, COL = {}, vista = [], orden = { c: 'id_code', s: 1 }, cargadas = {}, SEL = null;
-  var cols = leeLocal('cols', ['Nombre', 'Ciudad', 'Provincia', 'Siglo', 'Activa', 'Tipo de iglesia', 'Ruina']);
+  // La tabla enseña todos los campos, en el orden de la ficha. Solo se guarda lo que se oculta: un campo nuevo sale sin tocar nada.
+  var cols = [], ocultas = leeLocal('ocultas', []), cargando = {}, GEN = 0;
+  function todas() { var L = [].concat.apply([], SECC.map(function (s) { return s[1] || descripcion(); })).concat(YO.campos.iglesias); return L.filter(function (c, i) { return YO.campos.iglesias.indexOf(c) >= 0 && L.indexOf(c) === i; }); }
+  function ponCols() { cols = todas().filter(function (c) { return ocultas.indexOf(c) < 0; }); }
   function leeLocal(k, d) { try { return JSON.parse(localStorage.getItem('catalogo.' + k)) || d; } catch (e) { return d; } }
   function ponLocal(k, v) { try { localStorage.setItem('catalogo.' + k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
-  async function cargaCols(lista) {
-    var faltan = lista.filter(function (c, i) { return c.charAt(0) !== '#' && !cargadas[c] && lista.indexOf(c) === i; });
-    for (var i = 0; i < faltan.length; i += 12) {
-      var lote = faltan.slice(i, i + 12), d = await pide('tabla', { campos: lote });
-      d.filas.forEach(function (f) {
-        var g = POR[f[0]]; if (!g) { g = POR[f[0]] = { id: f[0], v: {} }; IG.push(g); }
-        g.id_code = f[1]; g.mod = f[2]; g.por = f[3]; g.fotos = f[4]; d.campos.forEach(function (c, k) { g.v[c] = f[5] && f[5][k]; });
-        if (g.v.Nombre !== undefined) g.b = norma([g.v.Nombre, g.v.Ciudad, g.v.Provincia, g.v.ID_UNICO, g.id_code].join(' '));
-      });
-      d.campos.forEach(function (c) { cargadas[c] = true; });
+  async function traeLote(lote) { // hasta 12 campos de todas las iglesias
+    var gen = GEN, ini = Date.now(), d = await pide('tabla', { campos: lote }); if (gen !== GEN) return;
+    d.filas.forEach(function (f) {
+      var g = POR[f[0]]; if (!g) { g = POR[f[0]] = { id: f[0], v: {}, ed: {} }; IG.push(g); }
+      g.id_code = f[1]; g.fotos = f[4]; if (!(g.t > ini)) { g.mod = f[2]; g.por = f[3]; }
+      d.campos.forEach(function (c, k) { if (!(g.ed[c] > ini)) g.v[c] = f[5] && f[5][k]; }); // lo guardado mientras se cargaba manda
+      if (g.v.Nombre !== undefined) g.b = norma([g.v.Nombre, g.v.Ciudad, g.v.Provincia, g.v.ID_UNICO, g.id_code].join(' '));
+    });
+    d.campos.forEach(function (c) { cargadas[c] = true; });
+  }
+  async function cargaCols(lista, paso) {
+    var gen = GEN, C = cargando;
+    while (gen === GEN) {
+      var faltan = lista.filter(function (c, i) { return c.charAt(0) !== '#' && !cargadas[c] && lista.indexOf(c) === i; }), lote = faltan.filter(function (c) { return !C[c]; }).slice(0, 12);
+      if (!faltan.length) return;
+      if (!lote.length) { await C[faltan[0]]; continue; }
+      var p = traeLote(lote); lote.forEach(function (c) { C[c] = p; });
+      try { await p; } finally { lote.forEach(function (c) { delete C[c]; }); }
+      if (paso && gen === GEN) paso();
     }
   }
-  async function recargar() { $('n').textContent = 'Cargando…'; IG = []; POR = {}; cargadas = {}; await cargaCols(BASE.concat(cols, camposFiltro())); provincias(); filtrar(); }
+  async function recargar() {
+    GEN++; $('n').textContent = 'Cargando…'; IG = []; POR = {}; cargadas = {}; cargando = {};
+    await cargaCols(BASE.concat(camposFiltro(), YO.campos.iglesias.indexOf(orden.c) >= 0 ? orden.c : [])); provincias(); filtrar(); resto();
+  }
+  async function resto() { // los demás campos, por detrás y de izquierda a derecha
+    var gen = GEN; try { await cargaCols(cols, function () { cuenta(); pintaFilas(); }); } catch (e) { if (gen === GEN) $('n').textContent = 'Faltan campos por cargar. Pulsa Recargar'; toast(e.message); }
+  }
+  function cuenta() {
+    var f = cols.filter(function (c) { return !cargadas[c]; }).length;
+    $('n').textContent = vista.length.toLocaleString('es-ES') + ' de ' + IG.length.toLocaleString('es-ES') + (f ? ' · cargando campos: ' + (cols.length - f) + ' de ' + cols.length : '');
+  }
   function provincias() {
     var c = {}; IG.forEach(function (g) { c[g.v.Provincia || '(sin provincia)'] = (c[g.v.Provincia || '(sin provincia)'] || 0) + 1; });
     var v = $('prov').value; $('prov').replaceChildren(el('option', { value: '' }, 'Todas las provincias'));
@@ -269,7 +291,7 @@ table.hist{width:100%;border-collapse:collapse;background:#fff;border:1px solid 
     vista = IG.filter(function (g) { return ps.every(function (p) { return g.b.indexOf(p) >= 0; }) && (!pr || (g.v.Provincia || '(sin provincia)') === pr) && (!ac || (g.v.Activa || 'No') === ac) && pasa(g, filtro); });
     var c = orden.c, val = function (g) { return c === 'id_code' ? g.id_code : c === 'fotos' ? g.fotos : c === 'mod' ? g.mod : txt(g.v[c]); };
     vista.sort(function (a, b) { var x = val(a), y = val(b); return orden.s * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'es', { numeric: true })); });
-    $('n').textContent = vista.length.toLocaleString('es-ES') + ' de ' + IG.length.toLocaleString('es-ES'); pintaCab(); pintaFilas();
+    cuenta(); pintaCab(); pintaFilas();
 var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c); }).filter(function (x, i, a) { return a.indexOf(x) === i; });
     $('bfiltro').textContent = L.length ? 'Filtrado por ' + L.slice(0, 2).join(', ') + (L.length > 2 ? ' y ' + (L.length - 2) + ' más' : '') : 'Filtro'; $('bfiltro').classList.toggle('puesto', !!L.length);
   }
@@ -278,15 +300,15 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
   function pintaCab() {
     var t = [['id_code', 'ID Code']].concat(cols.map(function (c) { return [c, c]; }), [['fotos', 'Fotos'], ['mod', 'Modificada'], [null, 'Por']]);
     $('cab').style.gridTemplateColumns = plantilla();
-    $('cab').replaceChildren.apply($('cab'), t.map(function (x) { return el('div', { title: x[1], onclick: function () { if (!x[0]) return; orden = { c: x[0], s: orden.c === x[0] ? -orden.s : 1 }; filtrar(); } }, x[1] + (orden.c === x[0] ? (orden.s > 0 ? ' ↑' : ' ↓') : '')); }));
+    $('cab').replaceChildren.apply($('cab'), t.map(function (x) { return el('div', { title: x[1], onclick: async function () { if (!x[0]) return; if (cols.indexOf(x[0]) >= 0 && !cargadas[x[0]]) { try { await cargaCols([x[0]]); } catch (e) { toast(e.message); return; } } orden = { c: x[0], s: orden.c === x[0] ? -orden.s : 1 }; filtrar(); } }, x[1] + (orden.c === x[0] ? (orden.s > 0 ? ' ↑' : ' ↓') : '')); }));
   }
   function pintaFilas() {
-    var T = $('tabla'), a = Math.max(0, Math.floor(T.scrollTop / ALTO) - 8), z = Math.min(vista.length, a + Math.ceil(T.clientHeight / ALTO) + 18), F = $('filas'), fr = document.createDocumentFragment();
+    var T = $('tabla'), a = Math.max(0, Math.floor(T.scrollTop / ALTO) - 8), z = Math.min(vista.length, a + Math.ceil(T.clientHeight / ALTO) + 18), F = $('filas'), fr = document.createDocumentFragment(), pl = plantilla();
     F.style.height = vista.length * ALTO + 'px'; F.style.width = $('cab').offsetWidth + 'px';
     for (var i = a; i < z; i++) (function (g, i) {
       var f = el('div', { class: 'fila' + (g.v.Activa !== 'Sí' ? ' no' : '') + (g.id === SEL ? ' sel' : ''), tabindex: 0, onclick: function () { abrir(g.id); }, onkeydown: function (e) { if (e.key === 'Enter') abrir(g.id); } });
-      f.style.top = i * ALTO + 'px'; f.style.gridTemplateColumns = plantilla();
-      f.append(el('div', {}, String(g.id_code))); cols.forEach(function (c) { var v = txt(g.v[c]); f.append(el('div', { title: v.slice(0, 600) }, v)); });
+      f.style.top = i * ALTO + 'px'; f.style.gridTemplateColumns = pl;
+      f.append(el('div', {}, String(g.id_code))); cols.forEach(function (c) { var v = cargadas[c] ? txt(g.v[c]) : '…'; f.append(el('div', { title: v.slice(0, 600) }, v)); });
       f.append(el('div', {}, String(g.fotos)), el('div', {}, fecha(g.mod)), el('div', { title: autor(g.por) }, autor(g.por))); fr.append(f);
     })(vista[i], i);
     F.replaceChildren(fr);
@@ -369,7 +391,7 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
         var g = grupos[k], r = await pide('editar', g);
         if (!r.ok) { for (var c in r.conflictos) conflictos[clave(g.tabla, g.id, c)] = r.conflictos[c]; pintaFicha(); toast('No se ha guardado: alguien cambió algún campo'); return; }
         for (var c2 in g.cambios) delete cambios[clave(g.tabla, g.id, c2)];
-        if (g.tabla === 'iglesias') { var f = POR[g.id]; if (f) { Object.keys(g.cambios).forEach(function (c) { f.v[c] = g.cambios[c]; }); f.mod = new Date().toISOString(); f.por = YO.id; f.b = norma([f.v.Nombre, f.v.Ciudad, f.v.Provincia, f.v.ID_UNICO, f.id_code].join(' ')); } }
+        if (g.tabla === 'iglesias') { var f = POR[g.id]; if (f) { Object.keys(g.cambios).forEach(function (c) { f.v[c] = g.cambios[c]; f.ed[c] = Date.now(); }); f.t = Date.now(); f.mod = new Date().toISOString(); f.por = YO.id; f.b = norma([f.v.Nombre, f.v.Ciudad, f.v.Provincia, f.v.ID_UNICO, f.id_code].join(' ')); } }
       }
       var y = $('fcuerpo').scrollTop; F = await pide('ficha', { id: F.id }); pintaFicha(); $('fcuerpo').scrollTop = y; toast('Guardado');
     } catch (e) { estado(); toast('No se ha guardado: ' + e.message); }
@@ -445,7 +467,14 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
   function dialogo(tit, cuerpo, boton, hacer) { var D = $('dlg'); D.replaceChildren(el('h3', {}, tit), cuerpo, el('div', { class: 'acc' }, [el('button', { class: 'btn', onclick: function () { D.close(); } }, 'Cancelar'), el('button', { class: 'btn ok', onclick: async function (e) { var b = e.target; b.disabled = true; try { if (await hacer() !== false) D.close(); } finally { b.disabled = false; } } }, boton)])); D.showModal(); }
   $('bfiltro').onclick = function () { abrePanel($('pfiltro').hidden); };
   document.addEventListener('mousedown', function (e) { if (!$('pfiltro').hidden && !$('pfiltro').contains(e.target) && e.target !== $('bfiltro')) abrePanel(false); });
-  $('bcols').onclick = function () { var g = el('div', { class: 'colgrid' }, YO.campos.iglesias.map(function (c) { return el('label', {}, [el('input', { type: 'checkbox', value: c, checked: cols.indexOf(c) >= 0 }), ' ' + c]); })); dialogo('Columnas de la tabla', g, 'Aplicar', async function () { cols = [].map.call(g.querySelectorAll('input:checked'), function (i) { return i.value; }); if (!cols.length) cols = ['Nombre']; ponLocal('cols', cols); await cargaCols(cols); filtrar(); }); };
+  $('bcols').onclick = function () {
+    var g = el('div', { class: 'colgrid' }, todas().map(function (c) { return el('label', {}, [el('input', { type: 'checkbox', value: c, checked: cols.indexOf(c) >= 0 }), ' ' + c]); }));
+    var marca = function (si) { return function () { g.querySelectorAll('input').forEach(function (i) { i.checked = si; }); }; };
+    dialogo('Columnas de la tabla', el('div', {}, [el('div', { style: 'display:flex;gap:8px;margin-bottom:10px' }, [el('button', { class: 'btn mini', onclick: marca(true) }, 'Marcar todas'), el('button', { class: 'btn mini', onclick: marca(false) }, 'Desmarcar todas')]), g]), 'Aplicar', function () {
+      ocultas = [].map.call(g.querySelectorAll('input:not(:checked)'), function (i) { return i.value; }); if (ocultas.length === g.querySelectorAll('input').length) ocultas = ocultas.filter(function (c) { return c !== 'Nombre'; });
+      ponLocal('ocultas', ocultas); ponCols(); filtrar(); resto();
+    });
+  };
   $('bnueva').onclick = function () {
     var p = el('select', {}, YO.opciones['NOMBRES-vFinal'].Provincia.map(function (x) { return el('option', {}, x); })), c = el('input', { placeholder: 'Ciudad' }), n = el('input', { placeholder: 'Nombre' });
     dialogo('Nueva iglesia', el('div', { style: 'display:grid;gap:8px' }, [p, c, n, el('small', {}, 'Se crea como no activa: no sale en la app hasta que pongas Activa = Sí.')]), 'Crear', async function () { try { var r = await pide('crear', { campos: { Provincia: p.value, Ciudad: c.value.trim(), Nombre: n.value.trim() } }); if (!r.ok) throw new Error(r.error); await recargar(); abrir(r.id); } catch (e) { toast(e.message); return false; } });
@@ -466,7 +495,7 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
     });
   }
   $('bdup').onclick = function () { if (SEL) duplicar(SEL); }; $('fdup').onclick = function () { duplicar(F.id); };
-  $('bcsv').onclick = function () { var q = function (v) { return '"' + txt(v).replace(/"/g, '""') + '"'; }, L = [['ID Code', 'id'].concat(cols, ['Fotos', 'Modificada']).map(q).join(';')].concat(vista.map(function (g) { return [g.id_code, g.id].concat(cols.map(function (c) { return g.v[c]; }), [g.fotos, g.mod]).map(q).join(';'); })); var a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv' })), download: 'catalogo.csv' }); a.click(); };
+  $('bcsv').onclick = async function () { try { await cargaCols(cols); } catch (e) { toast(e.message); return; } var q = function (v) { return '"' + txt(v).replace(/"/g, '""') + '"'; }, L = [['ID Code', 'id'].concat(cols, ['Fotos', 'Modificada']).map(q).join(';')].concat(vista.map(function (g) { return [g.id_code, g.id].concat(cols.map(function (c) { return g.v[c]; }), [g.fotos, g.mod]).map(q).join(';'); })); var a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + L.join('\r\n')], { type: 'text/csv' })), download: 'catalogo.csv' }); a.click(); };
 
   // ── Eventos ──
   var tb; $('buscar').oninput = function () { clearTimeout(tb); tb = setTimeout(function () { $('tabla').scrollTop = 0; filtrar(); }, 120); };
@@ -490,7 +519,7 @@ var L = conds(filtro).filter(completa).map(function (f) { return nombreCampo(f.c
     var s = (await sb.auth.getSession()).data.session; if (!s) return entrar(); if (arrancado) return; arrancado = true;
     $('yo').textContent = s.user.email; $('salir').hidden = false;
     try { YO = await pide('yo'); } catch (e) { arrancado = false; return entrar(e.message); }
-    cols = cols.filter(function (c) { return YO.campos.iglesias.indexOf(c) >= 0; }); $('login').hidden = true; $('app').hidden = false;
+    ponCols(); $('login').hidden = true; $('app').hidden = false;
     try { await recargar(); } catch (e) { $('n').textContent = 'No se ha podido cargar: ' + e.message; }
     if (/^#rec\w+$/.test(location.hash)) abrir(location.hash.slice(1));
   }
