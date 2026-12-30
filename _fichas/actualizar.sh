@@ -25,7 +25,7 @@ trap 'rm -rf "$TMP"' EXIT
 
 # 1. Export del catálogo con el exportador de la app (solo lectura de ese repo).
 cd "$APP"
-python3 scripts/exportar_catalogo.py --output "$TMP/export.json"
+python3 scripts/exportar_catalogo.py --output "$TMP/export.json" --textos "$TMP/textos"
 
 # 2. Portadas: solo altas y fotos cambiadas (huella del adjunto de Airtable).
 cd "$WEB"
@@ -40,7 +40,7 @@ python3 _fichas/generar_fichas_web.py --completa --export "$TMP/export.json" \
 cp "$TMP/manifiesto.json" _fichas/estado/manifiesto_portadas.json
 # Cambios del día para la sincronización de la app (1.7.16+): romanicomaps.com/sync/
 python3 _fichas/generar_sync.py --export "$TMP/export.json" --salida "$WEB/sync" \
-  --huellas _fichas/estado/sync_huellas.json | tee -a "$TMP/fichas.txt"
+  --huellas _fichas/estado/sync_huellas.json --textos "$TMP/textos" | tee -a "$TMP/fichas.txt"
 DETALLE="$(grep -E 'altas|abiertas|^sync' "$TMP/fichas.txt" | sed 's/^ *//' | tr '\n' ' ' | tr -d '"|')"
 
 # 4. ¿Cambia algo frente a lo publicado?

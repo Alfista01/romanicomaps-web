@@ -87,5 +87,43 @@ class IdiomasTest(unittest.TestCase):
             self.assertEqual(json.loads((Path(d) / "idiomas.json").read_text()), {})
 
 
+class TextosTest(unittest.TestCase):
+    """Textos traducidos por idioma y provincia (app 1.8.3)."""
+
+    def setUp(self):
+        self.salida = Path(tempfile.mkdtemp()) / "sync"
+        self.dir = self.salida / "textos" / "pt"
+
+    def pub(self, fecha="2027-01-01T22:40:00Z", **provincias):
+        return MOD.publicar_textos({"idioma": "pt", "generado": fecha, "provincias": {
+            p.replace("_", " "): {"huella": h, "textos": {"rec1": {"datacion": h}}} for p, h in provincias.items()}}, self.salida)
+
+    def manifiesto(self):
+        return json.loads((self.dir / "manifiesto.json").read_text(encoding="utf-8"))
+
+    def test_publica_un_fichero_por_provincia(self):
+        self.pub(Ávila="a", A_Coruña="c")
+        m = self.manifiesto()
+        self.assertEqual(m["provincias"]["Ávila"], {"fichero": "avila.json", "huella": "a"})
+        self.assertEqual(json.loads((self.dir / "a-coruna.json").read_text())["huella"], "c")
+
+    def test_sin_cambios_no_toca_nada(self):
+        self.pub(Soria="s")
+        antes = (self.dir / "manifiesto.json").read_text()
+        self.assertIn("sin cambios", self.pub("2027-01-02T22:40:00Z", Soria="s"))
+        self.assertEqual((self.dir / "manifiesto.json").read_text(), antes)
+
+    def test_solo_reescribe_lo_que_cambia(self):
+        self.pub(Soria="s", Burgos="b")
+        (self.dir / "soria.json").write_text("marca")
+        self.assertIn("1 provincias publicadas de 2", self.pub("2027-01-02T22:40:00Z", Soria="s", Burgos="b2"))
+        self.assertEqual((self.dir / "soria.json").read_text(), "marca")
+
+    def test_si_desaparecen_provincias_no_publica(self):
+        self.pub(Soria="s", Burgos="b")
+        self.assertIn("no se publica", self.pub(Soria="s"))
+        self.assertEqual(len(self.manifiesto()["provincias"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

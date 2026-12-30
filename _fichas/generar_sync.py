@@ -21,6 +21,15 @@ Antonio, 2026-11-18): una desactivada deja de salir en el export y llega como
 baja. La URL firmada de la portada (`image01`) cambia en cada export, así que
 no cuenta para la huella; un cambio de foto se detecta por el id de adjunto.
 
+Textos traducidos (app 1.8.3+, `--textos`): además publica, por idioma y provincia,
+
+  sync/textos/<idioma>/<provincia>.json   {"huella", "textos": {id: {campo: texto}}}
+  sync/textos/<idioma>/manifiesto.json    {"version": 1, "generado", "provincias":
+                                           {nombre: {"fichero", "huella"}}}
+
+La app compara las huellas con las suyas y baja solo las provincias que cambian: no
+hay historial ni huecos. Las versiones anteriores no miran esa carpeta.
+
     python3 _fichas/generar_sync.py --export export.json --salida sync \\
         --huellas _fichas/estado/sync_huellas.json
 """
@@ -28,6 +37,8 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 DIAS_CONSERVADOS = 45
@@ -102,6 +113,7 @@ def main() -> None:
     ap.add_argument("--export", required=True, type=Path)
     ap.add_argument("--salida", required=True, type=Path)
     ap.add_argument("--huellas", required=True, type=Path)
+    ap.add_argument("--textos", type=Path, help="carpeta con <idioma>.json de exportar_catalogo.py --textos")
     a = ap.parse_args()
     export = json.loads(a.export.read_text(encoding="utf-8"))
     if not export.get("iglesias") or not export.get("exportDate"):
@@ -114,6 +126,42 @@ def main() -> None:
     huellas, dia = calcular(export, anterior)
     print(publicar(dia, huellas, a.salida, a.huellas))
     print(publicar_idiomas(export.get("idiomas") or {}, a.salida))
+    for ruta in sorted(a.textos.glob("*.json")) if a.textos else []:
+        print(publicar_textos(json.loads(ruta.read_text(encoding="utf-8")), a.salida))
+
+
+def fichero_provincia(nombre: str) -> str:
+    plano = unicodedata.normalize("NFKD", nombre).encode("ascii", "ignore").decode("ascii").lower()
+    return (re.sub(r"[^a-z0-9]+", "-", plano).strip("-") or "sin-provincia") + ".json"
+
+
+def publicar_textos(textos: dict, salida: Path) -> str:
+    """Textos de un idioma. Solo reescribe las provincias cuya huella cambia, para
+    no generar commits vacíos. No lanza si faltan muchas: no publica ese idioma y
+    lo dice, sin tirar las fichas web ni la sincronización de esa noche."""
+    idioma, nuevas = textos["idioma"], textos["provincias"]
+    carpeta = salida / "textos" / idioma
+    ruta = carpeta / "manifiesto.json"
+    previo = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {"provincias": {}}
+    if len(nuevas) < 0.9 * len(previo["provincias"]):
+        return f"AVISO textos {idioma}: {len(nuevas)} provincias, antes {len(previo['provincias'])}; no se publica"
+    ficheros = {p: fichero_provincia(p) for p in nuevas}
+    if len(set(ficheros.values())) != len(ficheros):
+        return f"AVISO textos {idioma}: dos provincias con el mismo fichero; no se publica"
+    provincias = {p: {"fichero": ficheros[p], "huella": d["huella"]} for p, d in nuevas.items()}
+    if ruta.exists() and provincias == previo["provincias"]:
+        return f"textos {idioma}: sin cambios ({len(provincias)} provincias)"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    cambiadas = [p for p in provincias if previo["provincias"].get(p) != provincias[p]]
+    for p in cambiadas:
+        (carpeta / ficheros[p]).write_text(json.dumps(nuevas[p], ensure_ascii=False, separators=(",", ":")),
+                                           encoding="utf-8")
+    for p, d in previo["provincias"].items():
+        if p not in provincias:
+            (carpeta / d["fichero"]).unlink(missing_ok=True)
+    ruta.write_text(json.dumps({"version": 1, "generado": iso(textos["generado"]), "provincias": provincias},
+                               ensure_ascii=False, sort_keys=True, indent=1), encoding="utf-8")
+    return f"textos {idioma}: {len(cambiadas)} provincias publicadas de {len(provincias)}"
 
 
 def publicar_idiomas(idiomas: dict, salida: Path) -> str:
